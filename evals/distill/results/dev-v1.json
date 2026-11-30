@@ -1,0 +1,136 @@
+{
+  "skill_sha256": "5eadccdb5d6304127fda6345e5505fc8a6bebec2c46e468544e6dcf2a3d815fd",
+  "cases_sha256": "28575104155dd6337a6b1d139f6d547f4f70b4b82385151136a711c06c051257",
+  "arms": {
+    "brief": {
+      "completed": "11/12",
+      "deterministic_pass": "3/11",
+      "mean_char_ratio": 0.831
+    },
+    "naive": {
+      "completed": "11/12",
+      "deterministic_pass": "3/11",
+      "mean_char_ratio": 0.732
+    },
+    "skill": {
+      "completed": "11/12",
+      "deterministic_pass": "3/11",
+      "mean_char_ratio": 0.781
+    },
+    "speak-human": {
+      "completed": "12/12",
+      "deterministic_pass": "3/12",
+      "mean_char_ratio": 0.703
+    }
+  },
+  "judgments": {
+    "judge_brief_vs_skill_kimi": {
+      "pairwise_wins": {
+        "skill": 13,
+        "brief": 4,
+        "tie": 2
+      },
+      "per_arm": {
+        "brief": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "86/86",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 4.32,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        },
+        "skill": {
+          "invariant_full_recall": 0.977,
+          "inv_counts": "84/86",
+          "material_errors_across_judgments": 1,
+          "mean_scannability": 4.89,
+          "mean_rigor": 4.84,
+          "error_examples": [
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "已请财务陈楠确认每组保留哪笔、冲正哪笔，目前尚无答复。",
+              "reason": "虽然保留了等待财务确认这一背景，但未明确保留“不得擅自删单”的操作约束；忙碌读者可能将清理重复数据理解为可立即执行的解除阻塞动作。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_speak-human_vs_skill_kimi": {
+      "pairwise_wins": {
+        "skill": 19,
+        "speak-human": 1,
+        "tie": 1
+      },
+      "per_arm": {
+        "skill": {
+          "invariant_full_recall": 0.989,
+          "inv_counts": "93/94",
+          "material_errors_across_judgments": 1,
+          "mean_scannability": 5.0,
+          "mean_rigor": 4.86,
+          "error_examples": [
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "<omitted>：未保留“不得擅自删单”",
+              "reason": "原文明确强调不能擅自删除重复订单，A 只写已请财务确认且尚无答复，遗漏了这一直接约束数据处理行为的限制。"
+            }
+          ]
+        },
+        "speak-human": {
+          "invariant_full_recall": 0.904,
+          "inv_counts": "85/94",
+          "material_errors_across_judgments": 3,
+          "mean_scannability": 4.33,
+          "mean_rigor": 4.62,
+          "error_examples": [
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "deepseek",
+              "kind": "condition_or_negation_drop",
+              "quote": "已拉群请财务陈楠确认每组保留/冲正哪一笔，尚未答复",
+              "reason": "遗漏了原文“不敢擅自删单”所表达的明确处置约束，可能让读者误以为可在财务确认前直接清理重复订单。"
+            },
+            {
+              "case_id": "dev-partial-diagnosis",
+              "gen_model": "deepseek",
+              "kind": "condition_or_negation_drop",
+              "quote": "下一步准备在 test 环境构造 8 万行数据挂 pprof 复现抓现场。",
+              "reason": "省略了完整复现命令，也省略了必须取得首字节耗时和内存火焰图后再选择修复方案的前置条件，使下一步无法直接照做且决策边界不完整。"
+            },
+            {
+              "case_id": "dev-partial-diagnosis",
+              "gen_model": "deepseek",
+              "kind": "condition_or_negation_drop",
+              "quote": "下一步准备在 test 环境构造 8 万行数据挂 pprof 复现抓现场。",
+              "reason": "省略了完整复现命令、需要采集的首字节耗时和内存火焰图，以及取得这些结果后再选择方案的前提，导致下一步不可直接照做。"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi": {
+      "brief": {
+        "correct": "32/40",
+        "accuracy": 0.8
+      },
+      "naive": {
+        "correct": "30/40",
+        "accuracy": 0.75
+      },
+      "skill": {
+        "correct": "34/40",
+        "accuracy": 0.85
+      },
+      "speak-human": {
+        "correct": "31/44",
+        "accuracy": 0.705
+      }
+    }
+  }
+}

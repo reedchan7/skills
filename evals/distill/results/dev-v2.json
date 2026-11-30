@@ -1,0 +1,103 @@
+{
+  "skill_sha256": "1fa7129de67d46efb3eb55280393a99bf2e7adfa3b133ee26c617298d38668f5",
+  "cases_sha256": "28575104155dd6337a6b1d139f6d547f4f70b4b82385151136a711c06c051257",
+  "arms": {
+    "brief": {
+      "completed": "12/12",
+      "deterministic_pass": "3/12",
+      "mean_char_ratio": 0.836,
+      "mean_prose_ratio": 0.795
+    },
+    "naive": {
+      "completed": "12/12",
+      "deterministic_pass": "3/12",
+      "mean_char_ratio": 0.751,
+      "mean_prose_ratio": 0.701
+    },
+    "skill": {
+      "completed": "6/12",
+      "deterministic_pass": "1/6",
+      "mean_char_ratio": 0.755,
+      "mean_prose_ratio": 0.729
+    },
+    "speak-human": {
+      "completed": "12/12",
+      "deterministic_pass": "3/12",
+      "mean_char_ratio": 0.703,
+      "mean_prose_ratio": 0.669
+    },
+    "v1": {
+      "completed": "11/12",
+      "deterministic_pass": "3/11",
+      "mean_char_ratio": 0.781,
+      "mean_prose_ratio": 0.737
+    }
+  },
+  "judgments": {
+    "judge_brief_vs_skill_kimi": {
+      "pairwise_wins": {
+        "skill": 8,
+        "brief": 4
+      },
+      "per_arm": {
+        "brief": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "56/56",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 4.42,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        },
+        "skill": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "56/56",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 4.75,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        }
+      }
+    },
+    "judge_v1_vs_skill_kimi": {
+      "pairwise_wins": {
+        "v1": 7,
+        "skill": 3,
+        "tie": 1
+      },
+      "per_arm": {
+        "v1": {
+          "invariant_full_recall": 0.98,
+          "inv_counts": "49/50",
+          "material_errors_across_judgments": 1,
+          "mean_scannability": 5.0,
+          "mean_rigor": 4.91,
+          "error_examples": [
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "已请财务陈楠确认每组保留哪笔、冲正哪笔，目前尚无答复。",
+              "reason": "保留了等待财务确认的事实，但省略了“不得擅自删单”的明确禁令，可能让读者误以为可以自行清理重复订单来解除迁移阻塞。"
+            }
+          ]
+        },
+        "skill": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "50/50",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 4.82,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi": {
+      "skill": {
+        "correct": "18/22",
+        "accuracy": 0.818
+      }
+    }
+  }
+}

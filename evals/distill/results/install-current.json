@@ -1,0 +1,118 @@
+{
+  "skill": "distill",
+  "version": "1.0.0",
+  "source_sha256": "1b70955033d7bf04155ef74bdb8a8797da383319a1ebc1baefccc470cd11c594",
+  "hub_match": true,
+  "agent_roots_verified": "21/21",
+  "claude_code_slash_discovered": true,
+  "claude_code_builtin_simplify_preserved": true,
+  "kimi_native_skill_load_verified": true,
+  "kimi_native_excerpt": "• 1. Lock invariants before cutting\n  2. Cut mass via single-home placement and clause fusion\n  3. Shape for layer-cake scanning\n  4. Bidirectional audit before output",
+  "roots": [
+    {
+      "agent_dir": "~/.claude/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.codex/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.grok/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.zcode/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.kimi-code/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.kimi/agent/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.pi/agent/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.reasonix/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.gemini/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.gemini/config/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.gemini/antigravity/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.gemini/antigravity-cli/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.gemini/antigravity-ide/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.dsh/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.cursor/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.agy/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.openclaw/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.iflow/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.qwen/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.trae/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    },
+    {
+      "agent_dir": "~/.continue/skills/distill",
+      "exists": true,
+      "sha256_match": true
+    }
+  ]
+}

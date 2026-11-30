@@ -1,0 +1,123 @@
+{
+  "skill_sha256": "1b70955033d7bf04155ef74bdb8a8797da383319a1ebc1baefccc470cd11c594",
+  "cases_sha256": "28575104155dd6337a6b1d139f6d547f4f70b4b82385151136a711c06c051257",
+  "arms": {
+    "brief": {
+      "completed": "6/6",
+      "deterministic_pass": "1/6",
+      "mean_char_ratio": 0.923,
+      "mean_prose_ratio": 0.866
+    },
+    "naive": {
+      "completed": "6/6",
+      "deterministic_pass": "2/6",
+      "mean_char_ratio": 0.768,
+      "mean_prose_ratio": 0.714
+    },
+    "skill": {
+      "completed": "6/6",
+      "deterministic_pass": "1/6",
+      "mean_char_ratio": 0.803,
+      "mean_prose_ratio": 0.771
+    },
+    "speak-human": {
+      "completed": "6/6",
+      "deterministic_pass": "1/6",
+      "mean_char_ratio": 0.758,
+      "mean_prose_ratio": 0.704
+    },
+    "v1": {
+      "completed": "6/6",
+      "deterministic_pass": "1/6",
+      "mean_char_ratio": 0.817,
+      "mean_prose_ratio": 0.763
+    },
+    "v2": {
+      "completed": "6/6",
+      "deterministic_pass": "1/6",
+      "mean_char_ratio": 0.755,
+      "mean_prose_ratio": 0.729
+    }
+  },
+  "judgments": {
+    "judge_brief_vs_skill_agy": {
+      "pairwise_wins": {
+        "skill": 8,
+        "brief": 1
+      },
+      "per_arm": {
+        "brief": {
+          "invariant_full_recall": 0.976,
+          "inv_counts": "41/42",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 3.89,
+          "mean_rigor": 4.89,
+          "error_examples": []
+        },
+        "skill": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "42/42",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 4.89,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        }
+      }
+    },
+    "judge_v1_vs_skill_kimi": {
+      "pairwise_wins": {
+        "v1": 7,
+        "skill": 2,
+        "tie": 3
+      },
+      "per_arm": {
+        "skill": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "56/56",
+          "material_errors_across_judgments": 0,
+          "mean_scannability": 4.42,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        },
+        "v1": {
+          "invariant_full_recall": 0.964,
+          "inv_counts": "54/56",
+          "material_errors_across_judgments": 3,
+          "mean_scannability": 5.0,
+          "mean_rigor": 4.83,
+          "error_examples": [
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "不清理就无法执行唯一索引迁移。已请财务陈楠确认每组保留哪笔、冲正哪笔，目前尚无答复。",
+              "reason": "省略了原文明确的不得擅自删单限制，只写等待财务确认，可能让读者误以为可以自行清理重复订单来解除阻塞。"
+            },
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "不清理就无法执行唯一索引迁移。已请财务陈楠确认每组保留哪笔、冲正哪笔，目前尚无答复。",
+              "reason": "省略了原文明确提出的不得擅自删单约束，可能让读者误以为可以先行自行清理重复订单，再补齐财务确认。"
+            },
+            {
+              "case_id": "dev-incident-rca",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "今晚开 5% 灰度目前不具备条件：必须先完成财务确认及 19 组数据清理、测试环境迁移……",
+              "reason": "省略了灰度与正式流量共用同一套数据库这一关键因果条件，削弱了测试库重复数据为何会直接阻塞灰度的解释；不过其暂缓灰度的结论方向仍然正确。"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi": {
+      "skill": {
+        "correct": "17/22",
+        "accuracy": 0.773
+      }
+    }
+  }
+}

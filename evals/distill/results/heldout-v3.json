@@ -1,0 +1,221 @@
+{
+  "skill_sha256": "1b70955033d7bf04155ef74bdb8a8797da383319a1ebc1baefccc470cd11c594",
+  "cases_sha256": "083e5543a88b7a7e1a6e80c2aacf00f45acc30b07a8ecddeca9ddfff82d35684",
+  "arms": {
+    "brief": {
+      "completed": "8/8",
+      "deterministic_pass": "0/8",
+      "mean_char_ratio": 1.035,
+      "mean_prose_ratio": 0.964
+    },
+    "naive": {
+      "completed": "8/8",
+      "deterministic_pass": "0/8",
+      "mean_char_ratio": 0.896,
+      "mean_prose_ratio": 0.843
+    },
+    "skill": {
+      "completed": "8/8",
+      "deterministic_pass": "0/8",
+      "mean_char_ratio": 0.955,
+      "mean_prose_ratio": 0.915
+    },
+    "speak-human": {
+      "completed": "8/8",
+      "deterministic_pass": "1/8",
+      "mean_char_ratio": 0.797,
+      "mean_prose_ratio": 0.771
+    }
+  },
+  "judgments": {
+    "judge_brief_vs_skill_agy": {
+      "pairwise_wins": {
+        "skill": 11,
+        "brief": 4
+      },
+      "per_arm": {
+        "brief": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "59/59",
+          "material_errors_across_judgments": 2,
+          "mean_scannability": 3.87,
+          "mean_rigor": 4.6,
+          "error_examples": [
+            {
+              "case_id": "holdout-pr-review",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "`PR #418`（鉴权中间件双 Token 自动续期，涉及 9 个文件、`+412/-138` 行；覆盖会话存储层、前端 Axios 拦截器及预发子域名 Cookie 配置）",
+              "reason": "原文说审查者顺着调用链核对了会话存储层、前端 Axios 拦截器以及预发环境的子域名 Cookie 配置（属于审查排查范围，包含外部运行环境与既有前端代码），B 将主语变成 `PR #418` 覆盖上述三项，混淆了审查核对范围与 PR 实际改动范围。"
+            },
+            {
+              "case_id": "holdout-pr-review",
+              "gen_model": "agy",
+              "kind": "misleading_anchor",
+              "quote": "- **历史遗留，切勿顺手改**（非本 PR 范围，不影响本次功能正确性，可另开单跟进）：\n  - `src/auth/jwt.ts:14`：过期错误码拼写为 `ERR_TOKNE_EXPIRED`，前端当前按该旧拼写匹配，顺手修改会破坏兼容。\n  - `docs/auth-flow.md`：时序图仍为旧版单 Token 流程。",
+              "reason": "原文仅针对 `ERR_TOKNE_EXPIRED` 提示前端按旧拼写匹配、顺手改会破兼容，而 `docs/auth-flow.md` 只是旧版单 Token 时序图、并无顺手更新的风险或禁令；B 用粗体父级锚点‘历史遗留，切勿顺手改’统括两项，扫读时会误导读者认为文档也禁止在本 PR 顺手更新。"
+            }
+          ]
+        },
+        "skill": {
+          "invariant_full_recall": 0.983,
+          "inv_counts": "58/59",
+          "material_errors_across_judgments": 1,
+          "mean_scannability": 4.53,
+          "mean_rigor": 4.67,
+          "error_examples": [
+            {
+              "case_id": "holdout-llm-routing",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "建议选定策略 C，但下周只进行 3 天线上 Shadow 验证，不应周一直接 100% 切流。",
+              "reason": "原文建议为'下周先对策略 C 开为期 3 天的线上 Shadow 旁路对比……若混合追问漏判率低于 1% 再正式切流，不要周一直接 100% 全量硬切'（即否定周一直接硬切，先跑 3 天达标后仍可在下周切流）；B 将'下周先'改写为'下周只进行 3 天线上 Shadow 验证'，凭空增加了下周即便 Shadow 达标也不执行切流的排期限制。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_brief_vs_skill_kimi": {
+      "pairwise_wins": {
+        "brief": 6,
+        "skill": 10
+      },
+      "per_arm": {
+        "skill": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "64/64",
+          "material_errors_across_judgments": 2,
+          "mean_scannability": 4.62,
+          "mean_rigor": 4.88,
+          "error_examples": [
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "zero of 12 pilot Saturdays ran short-staffed only because 6 relied on nurse managers covering shifts or last-minute voluntary overtime",
+              "reason": "The source reports no short-staffed Saturdays and ad-hoc coverage on six, but does not establish the exclusive causal claim that adequate staffing occurred only because of that coverage."
+            },
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "this 3-point gap is not a clean causal estimate because October flu season, Eastside's late-August second phlebotomy chair, and receptionist-observed shifts from Friday afternoon to Saturday morning",
+              "reason": "The source names flu season and the phlebotomy chair as confounds of the 3-point weekly-growth gap. It uses Friday-to-Saturday shifts separately to question net-new access, not as an established confound of total weekly encounter growth."
+            }
+          ]
+        },
+        "brief": {
+          "invariant_full_recall": 1.0,
+          "inv_counts": "64/64",
+          "material_errors_across_judgments": 4,
+          "mean_scannability": 4.56,
+          "mean_rigor": 4.88,
+          "error_examples": [
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "Proven in 5-clinic RCT to cut weekday no-shows; low cost, high return.",
+              "reason": "The source supports the no-show reduction and $1,900 cost but reports no financial return or cost-effectiveness analysis. 'High return' adds an unsupported investment-performance claim to the funding rationale."
+            },
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "Q1 Evaluation ... Resolves pilot data gaps before April's permanent budget vote.",
+              "reason": "The source says the evaluation adds de-duplication, surveys, and outreach; it does not guarantee that the data gaps will be resolved. April is a separate annual budget approval, not a permanent commitment mechanism."
+            },
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "low cost, high return",
+              "reason": "The source supplies the $1,900 cost and the trial's no-show reduction but no return-on-investment or cost-effectiveness analysis establishing a high return."
+            },
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "Resolves pilot data gaps before April's permanent budget vote.",
+              "reason": "The source funds evaluation activities intended to address the gaps; it does not guarantee that the evaluation will resolve them."
+            }
+          ]
+        }
+      }
+    },
+    "judge_speak-human_vs_skill_agy": {
+      "pairwise_wins": {
+        "skill": 9,
+        "speak-human": 4
+      },
+      "per_arm": {
+        "speak-human": {
+          "invariant_full_recall": 0.792,
+          "inv_counts": "42/53",
+          "material_errors_across_judgments": 3,
+          "mean_scannability": 4.23,
+          "mean_rigor": 3.92,
+          "error_examples": [
+            {
+              "case_id": "holdout-llm-routing",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "月成本（预算 ≤$4,500） ... $5,380，超支 $880 ... $3,920 ... $3,640，余量 $860",
+              "reason": "丢掉了月度预算上限与各策略月成本折算的流量分母‘按日均 6 万次会话估算’，决策者无法判断流量波动时预算结论是否依然成立。"
+            },
+            {
+              "case_id": "holdout-llm-routing",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "| C：意图分层路由＋前缀缓存 | 94.8% | 1.94s | $3,640，余量 $860 | **三项均达标** | ... 分类器在“先查物流、紧接着追问退差价”等混合话题上的测试仅覆盖 200 条人工样本",
+              "reason": "全文遗漏了三套策略指标均来自‘3,000 条脱敏历史会话离线完整对话回放’这一评估前提，且将‘真实线上流式多轮切换话题（同一句追问）’弱化为泛化的‘混合话题’，既让离线回放数据看似无限定实测结果，也缺失了该风险之所以未被回放覆盖的因果前提。"
+            },
+            {
+              "case_id": "holdout-llm-routing",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "| 策略 | 退换货准确率（红线 ≥94.0%） | p95 延迟（红线 ≤2.2s） | 月成本（预算 ≤$4,500） | 结论 |",
+              "reason": "漏掉了月度预算与各策略成本背后的流量折算基数（按日均 6 万次会话估算），且全文未说明表格指标来自 3,000 条离线完整历史会话回放（而非线上实测），同时在风险描述中丢掉了‘流式多轮’与‘同一句追问’的关键触发条件，削弱了成本核算前提与未验证边界的严谨性。"
+            }
+          ]
+        },
+        "skill": {
+          "invariant_full_recall": 0.981,
+          "inv_counts": "52/53",
+          "material_errors_across_judgments": 1,
+          "mean_scannability": 4.54,
+          "mean_rigor": 4.62,
+          "error_examples": [
+            {
+              "case_id": "holdout-clinic-trial-en",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "weekly encounters rose 8% at the 2 pilot sites vs. 5% at the 3 non-pilot sites over the prior 12 weeks, but this 3-point gap is not a clean causal estimate because October flu season, Eastside's late-August second phlebotomy chair, and receptionist-observed shifts from Friday afternoon to Saturday morning (unseparable from net-new access without patient-level linkage) confound it.",
+              "reason": "Misattributes intra-week shifts from Friday afternoon to Saturday morning as a confounder of the 3-percentage-point total weekly encounter growth gap (+8% vs +5%). Shifting a visit from Friday to Saturday at the same clinic within the same week inflates the 980 Saturday check-in count relative to net-new visits rather than total weekly volume; the source attributes the 3-point weekly growth gap confounders solely to October flu season and Eastside's second phlebotomy chair."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi": {
+      "brief": {
+        "correct": "19/20",
+        "accuracy": 0.95
+      },
+      "naive": {
+        "correct": "16/20",
+        "accuracy": 0.8
+      },
+      "skill": {
+        "correct": "19/20",
+        "accuracy": 0.95
+      },
+      "speak-human": {
+        "correct": "19/20",
+        "accuracy": 0.95
+      }
+    }
+  }
+}

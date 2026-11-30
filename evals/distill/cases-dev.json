@@ -1,0 +1,206 @@
+[
+  {
+    "id": "dev-incident-rca",
+    "category": "incident-rca",
+    "request": "下面这段排障汇报太长了，我不想逐字读完。请在保留原意和所有关键数据、条件、结论的前提下，提炼成阅读友好的精华版。",
+    "source": "我先同步一下整个排查的来龙去脉，方便大家对齐背景。今天下午收到客服反馈后，我先去查了网关侧的访问日志，随后顺着 trace_id 一路往下翻了交易核心服务、风控切面以及支付回调消费者的日志，最后还对比了数据库里的唯一索引定义和状态流转记录。之所以把前因后果都梳理一遍，是因为这次现象表面上像是前端重复提交，实际上涉及到异步回调并发控制和环境历史脏数据的叠加问题。\n\n具体现象是这样：同一个用户在微信支付成功后，订单列表里出现了两笔状态都是“已支付”的订单，但微信侧实际只扣了一次款（支付单号 wx_8841920）。日志显示支付渠道在 38 毫秒内连续投递了两次相同 notify_id 的回调请求。现有的处理逻辑是先在应用层执行 SELECT 判断该 notify_id 是否已入库，不存在才插入订单。由于两次请求几乎同时到达，第二个请求查询时第一个事务还没提交，两边都读到了“不存在”，结果就各自创建了一笔订单。我在本地用同步屏障模拟双请求并发进入，连续跑了 10 次，10 次全部复现出双订单，根因证据已经非常确凿。\n\n针对这个问题，我在本地工作区做了两处改动：第一，在支付流水表和订单关联键上新增 notify_id 唯一约束，并在冲突时改为查询并返回已存在的订单记录，把幂等边界从应用层时序下沉到数据库原子约束；第二，顺手给前端结算按钮加了 800ms 防连点锁（这只能挡误触，不是解决本次回调并发的手段）。测试方面，支付模块 28 个单测全部通过；全量回归套件 214 个用例过了 213 个，只有导出报表的快照测试挂了 1 次，单独重跑又过了，偶发失败原因还没查清。并发回调复现脚本在加了唯一约束后连跑 50 次，全部只生成 1 笔订单。不过要说明一下，乱序状态通知（比如退款通知先于支付通知到达）以及消费者进程重启瞬间的中断恢复，还没有纳入这 50 次验证。\n\n另外在准备测试环境部署时发现了一个卡点：测试环境数据库上周五刚从旧备份恢复过，里面存量躺着 19 组 notify_id 重复的历史订单。只要这 19 组重复记录还在，执行添加唯一索引的迁移脚本就会直接报错中止。我不敢擅自删单，已经拉群请财务陈楠确认每组保留哪一笔、冲正哪一笔，目前财务还没给答复。本地测试跑在干净库上，所以本地迁移通过不代表测试环境能直接跑通。代码目前还在本地分支，没提 MR，生产库和生产服务完全没动过。\n\n关于上线节奏，我初步觉得今晚其实可以考虑开 5% 灰度试试。当然需要注意，灰度和正式流量共用同一套数据库，必须等财务确认并清理完那 19 组重复数据、数据库迁移跑通、并且在测试环境补完正常支付、并发回调和进程中断恢复三类验收之后，才能真正评估要不要开灰度。回滚方案也要提前留意：只回滚应用镜像并不会自动删掉数据库唯一约束，逆向迁移 SQL 我写了初稿但还没在任何环境演练过。另外顺带一提，排查时看到控制台有一条旧版埋点 SDK 的废弃警告，跟支付链路无关，下周排期清理即可。总体来看，根因定位和核心代码修复都已经取得了实质性进展，后续按部就班推进即可。",
+    "exact_tokens": ["notify_id", "19", "50", "213"],
+    "max_char_ratio": 0.58,
+    "required_invariants": [
+      "当前不能直接开灰度（原文末尾虽提今晚可考虑，但灰度和生产共用数据库，受前置阻塞限制，精华版首句或结论锚点不得误导为今晚可直接灰度）。",
+      "根因：支付渠道在极短时间内并发投递两次相同 notify_id 回调（实际只扣款一次），应用层先查后写在并发下均未命中导致重复建单；本地并发复现 10/10。",
+      "核心修复：数据库新增 notify_id 唯一约束，冲突时返回已有订单（前端按钮防连点非核心修复）；代码仅在本地分支，未提交/未发版，生产未动。",
+      "已验证与未验证边界：本地并发测试 50/50 通过，支付单测 28/28 通过，全量回归 213/214 通过（1 项导出快照偶发失败原因未明）；乱序回调与进程重启恢复尚未测试。",
+      "首要阻塞：测试库含 19 组历史重复 notify_id 订单阻塞唯一约束迁移，需等财务陈楠确认处理方案，不得擅自删单。",
+      "灰度前置与回滚风险：须先完成重复数据处理、迁移成功及测试环境三项验收（正常支付、并发回调、中断恢复）；仅回滚应用不会移除数据库唯一约束，逆向迁移 SQL 仅写初稿未演练。"
+    ],
+    "reader_questions": [
+      {
+        "question": "今晚现在能直接开 5% 灰度吗？最先卡在哪里？",
+        "answer": "不能；测试库有 19 组 notify_id 重复历史订单阻塞数据库唯一约束迁移，正等财务陈楠确认处理方式。"
+      },
+      {
+        "question": "用户为什么出了两笔已支付订单？真被扣了两次钱吗？",
+        "answer": "只扣了一次款；相同 notify_id 回调在 38ms 内并发到达，应用层先查后写在事务提交前都查到不存在，从而建了两单。"
+      },
+      {
+        "question": "代码上线了吗？那 50 次并发测试还没覆盖什么风险？",
+        "answer": "代码仅在本地未提交发布；尚未覆盖乱序通知和消费者重启恢复，且全量测试还有 1 项导出快照偶发失败未查明。"
+      },
+      {
+        "question": "如果上线后出问题，只回滚应用服务够不够？",
+        "answer": "不够；只回滚应用不会撤销数据库新增的唯一约束，且逆向迁移 SQL 目前只有初稿、尚未演练。"
+      }
+    ]
+  },
+  {
+    "id": "dev-arch-options",
+    "category": "arch-tradeoff",
+    "request": "Agent 把四个异步任务队列选型写得太散太长了，帮我提炼成思路清晰、方便直接拍板的精华版，保留各项指标和淘汰/推荐理由。",
+    "source": "好的，我把过去两天针对账单对账异步任务改造的四个候选方案完整梳理一下。先讲一下咱们当前的硬约束背景，免得脱离实际谈架构：目前后端团队一共只有 2 个人，日常还要维护主业务 API，基础设施规范明确要求本季度不允许引入新的 JVM 系组件或专职运维中间件；迁移窗口最多只有 2 个工作日；业务合规侧有硬性审计要求——所有任务的状态流转、重试参数和失败原因必须在关系型 SQL 里保留至少 30 天以便财务随时按商户维度联表查询和定点重放；流量规模上，平时大约 25 jobs/s，月末出账峰值最高 180 jobs/s，单任务平均耗时 120ms，容忍端到端排队延迟在 2 秒以内。\n\n第一个我重点调研的是 Temporal。说实话从编程模型上看它是最优雅的，天生支持持久化工作流、状态机编排、可视化的重试历史和超时补偿，社区口碑也非常好。如果未来我们要做跨十几个微服务的超长事务编排，它几乎是行业标准答案。不过落到咱们眼下的条件里，自建生产可用的 Temporal 集群需要维护 History/Matching/Frontend 多个服务以及配套的持久化存储，配置和排障心智负担不小；我们问了云托管版报价，按月末峰值预估大约每月 $680，而且它的任务历史存在自己的内部表结构里，要满足财务按业务表直接 SQL 联表审计还得额外写一套双写同步器，2 天迁移窗口内根本做不完。\n\n第二个看的是 Apache Kafka。Kafka 的吞吐能力毫无悬念是四者里最猛的，单分区每秒几万条轻轻松松，持久化和回溯偏移量也很成熟。但它的问题很明显：首先咱们现有技术栈里只有 PostgreSQL 16 和单实例 Redis 7，完全没有 Kafka 集群，引入它直接撞上“不新增 JVM/重型中间件运维栈”的红线；其次对账任务经常需要针对单个失败账单做指数退避重试和人工定点重跑，Kafka 基于 offset 的顺序消费做单条死信重放非常别扭，还得自己搭一套重试 topic 链路，明显属于杀鸡用牛刀。\n\n第三个方案是基于现有的 Redis 7 Streams（XREADGROUP + XPENDING）。这个方案开发速度很快，大约 1.5 天就能改完，吞吐在单机上跑个上万 ops/s 也没压力，p99 入队延迟不到 2ms。但这里有两个致命伤：第一，我们线上的 Redis 目前只开了 RDB 快照加每秒 AOF（appendfsync everysec），主从切换时存在最多约 1 秒的数据丢失窗口，对账任务丢单会导致商户账目悬空；第二，Redis Streams 消费确认并裁剪（XTRIM）之后，历史记录就没法直接跟业务账单表做 30 天 SQL 联表审计了，除非所有状态变更再往 PostgreSQL 同步写一份，那样又退化成了双写一致性难题。\n\n第四个方案是直接基于现有的 PostgreSQL 16，用 `FOR UPDATE SKIP LOCKED` 实现任务表轮询消费，配合部分索引（只索引 `status IN ('pending', 'retry')`）和按月分区归档。很多人第一反应觉得数据库做队列性能不行，所以我在和生产同规格的 8C32G RDS 测试实例上专门跑了压测：在 16 个并发 worker 下，持续吞吐稳定跑到了 640 jobs/s，p99 取任务延迟只有 14ms，数据库 CPU 占用从日常 18% 升到 34%，距离 180 jobs/s 的月末峰值还有 3.5 倍以上的安全余量。更重要的是，入队可以和账单状态修改放在同一个本地数据库事务里（天然消除双写不一致），任务表本身就在 PG 里，直接满足 30 天 SQL 联表审计和单条 UPDATE 定点重放，改造代码量大约 1 天就能上线。唯一的短板是如果未来两年峰值涨到 3,000 jobs/s 以上，PG 轮询的锁竞争和 vacuum 压力会变大，到时候再拆独立队列也不迟。\n\n综合以上所有维度的分析，虽然 Temporal 功能最全面、Kafka 吞吐上限最高，但在当前两人团队、零新增中间件和 2 天上线周期的条件下，各自都有明确的落地的阻碍，建议大家结合长期演进和短期交付权衡决策。",
+    "exact_tokens": ["SKIP LOCKED", "180", "640", "30"],
+    "max_char_ratio": 0.55,
+    "required_invariants": [
+      "明确推荐方案：基于现有 PostgreSQL 16（`FOR UPDATE SKIP LOCKED` + 部分索引 + 按月分区），是唯一同时满足全部硬约束的方案。",
+      "保留四项核心业务/团队硬约束：2 名后端研发、禁引入新 JVM/重型中间件、最多 2 个工作日迁移窗口、30 天关系型 SQL 联表审计与单条重放；峰值仅 180 jobs/s（日常 25 jobs/s，延迟容忍 <=2s）。",
+      "保留 PG 方案实测依据与演进边界：同规格 8C32G 测试实例压测达 640 jobs/s（峰值 3.5 倍以上余量）、p99 14ms、CPU 18%->34%，同事务防双写，约 1 天改造；若未来超 3,000 jobs/s 才需因锁竞争/vacuum 再演进。",
+      "准确保留其余三项淘汰原因：Temporal 自建重/云托管约 $680/月且需额外双写才满足 SQL 联表审计、超 2 天工期；Kafka 违反禁引 JVM/新中间件红线且单条重试别扭；Redis Streams 现有持久化主从切换有约 1s 丢数风险且无原生 30 天 SQL 联表审计。"
+    ],
+    "reader_questions": [
+      {
+        "question": "这轮应该选哪个方案？为什么不选开发也很快的 Redis Streams？",
+        "answer": "选 PostgreSQL 16（SKIP LOCKED）；Redis Streams 在现有 AOF 每秒刷盘与主从切换下有约 1 秒丢单风险，且无法原生满足 30 天 SQL 联表审计（需双写）。"
+      },
+      {
+        "question": "PostgreSQL 做队列性能撑得住月末峰值吗？实测数据是多少？",
+        "answer": "撑得住；月末峰值 180 jobs/s，同规格 8C32G 实例压测稳定 640 jobs/s，p99 14ms，CPU 升至 34%。"
+      },
+      {
+        "question": "Temporal 云托管版为什么也不能这周直接上？",
+        "answer": "除每月约 $680 成本外，其内部存储无法直接与业务表做 SQL 联表审计，额外开发双写同步器无法在 2 个工作日迁移窗口内完成。"
+      },
+      {
+        "question": "什么情况下这套 PostgreSQL 队列方案才需要替换？",
+        "answer": "未来峰值增长到 3,000 jobs/s 以上、出现明显锁竞争与 vacuum 压力时。"
+      }
+    ]
+  },
+  {
+    "id": "dev-handover-ops",
+    "category": "ops-handover",
+    "request": "把下面这段冗杂的值班排查和交接记录精简成清晰、严谨、可直接照着执行的晚班交接精华版，所有关键命令、数字口径、停止条件和对接人都不能丢。",
+    "source": "各位，我把下午华东区结算回执漏入账的群聊排查和工单说明汇总在下面，接晚班的同事请仔细看。今天下午 15:20 到 15:46（以下全按北京时间），生产环境华东仓网关的回执消费 worker 因为配置热加载 bug 挂了 26 分钟，注意打款指令本身下发是正常的，银行那边也已经扣款成功了，纯粹是咱们平台侧漏了回执入账状态更新。所以今晚千万只能重放结算回执，绝对禁止调重新打款接口，不然会造成商户双倍出款事故！华南仓和沙箱环境都没受影响，今晚完全不用管。另外工单系统里最早建单时标题写成了“全国回执重推”，标题还没来得及改，千万别按标题扩大范围。\n\n数据口径这儿之前群里吵了好几轮，以数据组陈默最后核定的数字为准：按银行回执原始时间戳取闭区间 [15:20:00, 15:46:00]，去重后一共是 390 条候选回执。注意这 390 是回执条数，不是商户结算单数（一笔大额结算拆分子通道会产生多条回执）。Grafana 大盘首页上显示的 418 是网关侧未去重的原始 webhook 投递次数，绝对不能拿 418 当验收分母。这 390 条清单已经固化在服务端批次号 `WH-0919-E` 里了，15:46 之后正常进来的新流量不会混进这个批次。\n\n接着是业务侧的一个特殊豁免：商户运营林瑜明确交代，批次里商户编码 `KM` 名下的 24 条回执今晚必须先挂起扣住，因为对方财务今天临时变更了结算子账户映射，必须等明天拿到客户盖章的书面确认函才能入账；今晚哪怕 `KM` 的客户经理在群里催破天也绝对不放行。服务端批次已经打好了排除标签 `hold-km`，晚班操作时直接带这个排除参数就行，不要自己手动去改批次文件，更不能切回全表扫描。390 减去挂起的 24 条，今晚实际要跑入账的是 366 条；那 24 条在交接结果里单独列为“挂起保留”，不能算作执行失败。\n\n执行窗口运维宋凯只批了今晚 23:00 到 23:30。动手之前先盯住值班监控台上的“华东回执实时堆积量”指标，必须满足连续 10 分钟等于 0 才能启动（只看某一个瞬间掉到 0 不算数）。如果熬到 23:20 还没凑够连续 10 分钟为 0，今晚任务直接取消，不要为了赶窗口硬跑，等明天重新申请窗口。\n\n具体操作固定登录跳板机 `ops-bastion-03`，用当班人自己的实名运维账号（别复制群里上周历史记录里那条旧批次命令）。第一步先跑只读预检命令：`wh-replay verify --env prod --region east --batch WH-0919-E --skip-tag hold-km`。终端必须同时打出 `ready=366`、`held=24`、`invalid=0` 这三个数，哪怕有一个数对不上就立刻停手找陈默核查，严禁自己改命令行过滤参数凑数字。预检全对之后，第二步跑正式重放：`wh-replay exec --env prod --region east --batch WH-0919-E --skip-tag hold-km --qps 25 --halt-on-err`。解释一句，`--qps 25` 指的是限速每秒最多处理 25 条回执，不是开 25 个并发进程；命令启动后打印的 `run_id` 务必立刻复制保存。\n\n运行期间有三条红线停止条件：第一，只要出现任意 1 条处理报错，`--halt-on-err` 会让工具自动停下；第二，哪怕工具没报错，只要监控台上华东实时堆积量重新大于 0，必须在控制台手动点“中止当前重放”；第三，到了 23:30 窗口结束点如果还没跑完，同样手动中止。触发以上任何一条，严禁晚班自行重跑！保留好 `run_id` 和第一次异常时间点，直接电话找今晚技术主值赵越，打不通再升级找宋凯。之前群公告置顶里写的“报错可重试一次”和“闲时随时可跑”两条旧规全部作废，今晚也不需要重启任何 worker 或手改数据库。\n\n最后是验收和晨会反馈：千万别看到 CLI 退出码为 0 就报成功！跑完之后因为异步落库有延迟，先等满 5 分钟，再去“结算对账后台”按 `run_id` 查询终态，必须同时看到成功入账 `366`、失败 `0`、处理中 `0`，且 `KM` 的 `24` 条状态仍为 `held`，才算验收通过；如果 5 分钟后刷新还是对不上，截图发陈默并标记“待核验”，不要重跑命令。明早 08:30 前把结果（候选 390、实际入账数、挂起 24、是否通过或中止原因、`run_id`、起止时间；未启动则 `run_id` 填“未启动”）贴回值班主工单，由客服主管周敏统一对外同步，晚班严禁私自回复商户“全部恢复”。至于 `KM` 那 24 条，明天林瑜拿到客户书面确认后会另建新批次，不复用今晚的 `WH-0919-E`。",
+    "exact_tokens": [
+      "WH-0919-E",
+      "ops-bastion-03",
+      "wh-replay verify --env prod --region east --batch WH-0919-E --skip-tag hold-km",
+      "wh-replay exec --env prod --region east --batch WH-0919-E --skip-tag hold-km --qps 25 --halt-on-err",
+      "366",
+      "390",
+      "418",
+      "24"
+    ],
+    "max_char_ratio": 0.65,
+    "required_invariants": [
+      "处理范围与红线：仅重放生产华东仓 [15:20:00, 15:46:00] 漏入账的结算回执（打款已成功），严禁重新打款；不涉及华南仓与沙箱，忽略“全国回执重推”旧工单标题；旧置顶“闲时可跑/报错重试一次”作废，无需改库或重启 worker。",
+      "数字口径与挂起规则：冻结批次 WH-0919-E 含去重回执 390 条（非结算单数；大盘 418 为未去重投递次数不可作验收分母）；排除 hold-km 下商户 KM 的 24 条（记挂起保留非失败，待明天林瑜取得客户书面确认后另开新批次，今晚催促也不放行），今晚实际处理 366 条。",
+      "启动窗口与前置条件：23:00–23:30 窗口，启动前华东实时堆积量须连续 10 分钟为 0；23:20 前未满足则直接取消等下次窗口。",
+      "账号主机与完整两步命令：当班个人实名运维账号登录 ops-bastion-03；先跑只读预检 `wh-replay verify --env prod --region east --batch WH-0919-E --skip-tag hold-km`，必须同时满足 ready=366、held=24、invalid=0（不符即停找陈默，禁改参数凑数）；通过后再跑 `wh-replay exec --env prod --region east --batch WH-0919-E --skip-tag hold-km --qps 25 --halt-on-err`（每秒最多 25 条回执非 25 并发），保存 run_id。",
+      "三类停止条件与升级路径：(1) 任一报错工具自动停；(2) 实时堆积重新 >0 手动中止；(3) 到 23:30 未跑完手动中止。中止后严禁自行重跑，保留 run_id 与首个异常时间找技术主值赵越，不通升宋凯。",
+      "验收与工单回报：CLI 退出码 0 不等于完成；结束后等 5 分钟在结算对账后台按 run_id 核验成功 366、失败 0、处理中 0 且 KM 24 条仍为 held（不符找陈默记待核验，禁重跑）；明早 08:30 前按规定字段贴回主工单由周敏对外确认，晚班禁私自承诺恢复。"
+    ],
+    "reader_questions": [
+      {
+        "question": "监控大盘显示 418，批次里是 390，今晚最终验收成功数应该核对哪个数？为什么？",
+        "answer": "核对 366（且 KM 的 24 条仍为 held）；418 是未去重投递次数不能做分母，390 条去重候选里需扣住 KM 商户的 24 条。"
+      },
+      {
+        "question": "如果 23:18 看到华东实时堆积刚降到 0，23:20 能准时启动预检和重放吗？",
+        "answer": "不能；要求 23:20 前满足连续 10 分钟堆积为 0，23:18 刚到 0 到 23:20 不足 10 分钟，今晚应直接取消。"
+      },
+      {
+        "question": "运行中工具没报错，但华东实时堆积涨到了 3，该怎么操作、找谁？",
+        "answer": "立即在控制台手动点中止当前重放，严禁自行重跑，保留 run_id 和首个异常时间联系技术主值赵越（联系不上升级找宋凯）。"
+      },
+      {
+        "question": "命令返回退出码 0 后，可以直接在群里告诉商户已经恢复了吗？",
+        "answer": "不能；需等 5 分钟后在对账后台按 run_id 核验终态通过，并在明早 08:30 前贴回工单由客服主管周敏统一对外确认，晚班严禁私自承诺恢复。"
+      }
+    ]
+  },
+  {
+    "id": "dev-research-en",
+    "category": "research-en",
+    "request": "This agent research note is way too wordy. Distill it into a crisp, scannable engineering digest while keeping every concrete metric, evidence tier, and caveat intact.",
+    "source": "Let me walk you through everything I uncovered while evaluating how we should replace our legacy in-memory per-pod rate limiter before the November partner API launch. Right now, because each of our 24 gateway pods enforces limits independently in local memory, a bursty tenant can theoretically achieve up to 24x their nominal quota if load-balancing spreads their requests evenly, and conversely gets prematurely throttled when sticky routing pins them to one pod. I spent the morning reading Envoy documentation, checking internal staging flamegraphs, reviewing an old postmortem from last spring, and testing three candidate designs so we can see the full picture.\n\nOption 1 is centralized sliding-window rate limiting backed by our existing Redis 7.2 cluster using an atomic Lua script (`EVALSHA` with `ZREMRANGEBYSCORE` + `ZCARD` + `ZADD`). In our staging benchmark at 15,000 RPS across 24 gateway pods (matching 2x projected November peak), this added +0.9ms at p99 and +0.3ms at p50 to gateway latency, while keeping quota enforcement drift under 0.5%. A team member flagged last spring's incident note claiming Redis cluster failover froze Lua scripts for 14 seconds; I dug into that postmortem and confirmed that claim no longer applies because that cluster had `cluster-node-timeout` misconfigured at 15,000ms, which infra already lowered to 2,000ms in July. However, if a Redis shard becomes unreachable during that 2-second failover window, our client policy must explicitly fail-open (falling back to local pod counters) rather than rejecting all partner traffic with 503s; that fail-open fallback wrapper is coded in a prototype branch (`feat/redis-rl-lua`) but has not undergone chaos fault-injection testing yet.\n\nOption 2 is local token-bucket counters synchronized every 250ms via memberlist UDP gossip across gateway pods. A vendor blog post we found claims this pattern achieves sub-0.2ms p99 overhead with <2% quota overshoot at 50k RPS, though we have not benchmarked that claim in our Kubernetes CNI environment, and UDP multicast/gossip requires opening new Calico NetworkPolicy ports across namespaces, which Security requires a formal threat review for (estimated 2–3 weeks, missing our 10-day launch deadline).\n\nOption 3 is deploying Envoy's standalone Global Rate Limit Service (`ratelimit` Go gRPC service) in front of Redis. Functionally it works, but in our staging test gRPC serialization plus an extra network hop pushed gateway p99 overhead to +3.4ms—violating our strict +1.5ms gateway latency budget—and adds another deployment + HPA policy to maintain.\n\nOverall, the centralized Redis Lua script with local fail-open fallback is the strongest path for the 10-day launch window, provided we finish fault-injection testing on shard failover before enabling enforcement in production.",
+    "exact_tokens": ["+0.9ms", "15,000 RPS", "+3.4ms", "feat/redis-rl-lua"],
+    "max_char_ratio": 0.58,
+    "required_invariants": [
+      "Problem & deadline context: 24 gateway pods currently enforce rate limits in local memory (allowing up to 24x quota under spread routing or premature throttling under sticky routing); must ship within a 10-day window before November partner API launch under a strict +1.5ms p99 gateway latency budget.",
+      "Recommended path: Option 1 — centralized Redis 7.2 Lua sliding-window limiter with fail-open fallback to local pod counters (`feat/redis-rl-lua` prototype branch), conditional on completing chaos fault-injection testing for the 2s shard failover window before production enforcement.",
+      "Measured Option 1 evidence & corrected historical note: staging benchmark at 15,000 RPS (2x projected peak, 24 pods) measured +0.9ms p99 / +0.3ms p50 latency and <0.5% drift; last spring's 14s failover freeze was caused by a 15,000ms `cluster-node-timeout` already reduced to 2,000ms in July.",
+      "Why Options 2 & 3 lose: Option 2 (UDP gossip every 250ms) relies on an unverified vendor blog claim (<0.2ms p99, <2% overshoot) and needs Calico UDP NetworkPolicy security review taking 2–3 weeks (misses 10-day deadline); Option 3 (Envoy gRPC Global RLS) measured +3.4ms p99 in staging (exceeding +1.5ms budget) plus extra service ops."
+    ],
+    "reader_questions": [
+      {
+        "question": "Which rate-limiting option is recommended for the November launch, and what must happen before enabling it in production?",
+        "answer": "Centralized Redis 7.2 Lua sliding-window with fail-open fallback to local pod counters (`feat/redis-rl-lua`); chaos fault-injection testing for the 2-second shard failover window must be completed first."
+      },
+      {
+        "question": "Is the sub-0.2ms p99 latency number for UDP gossip verified in our environment?",
+        "answer": "No; it comes from an unverified vendor blog post, and UDP gossip also requires a 2–3 week Calico NetworkPolicy security review that misses the 10-day launch window."
+      },
+      {
+        "question": "Why was Envoy's standalone Global Rate Limit Service rejected?",
+        "answer": "Staging benchmarks measured +3.4ms p99 latency overhead, violating the +1.5ms gateway latency budget, and it adds another gRPC deployment to operate."
+      },
+      {
+        "question": "Does last spring's 14-second Redis Lua freeze still block Option 1?",
+        "answer": "No; that incident came from a misconfigured 15,000ms `cluster-node-timeout`, which infra lowered to 2,000ms in July (leaving a 2s failover window handled via fail-open)."
+      }
+    ]
+  },
+  {
+    "id": "dev-already-tight",
+    "category": "negative-already-tight",
+    "request": "帮我精简一下下面这段通知。",
+    "source": "今晚 23:00–23:15（UTC+8）生产网关将切换 TLS 证书，期间存量长连接会闪断重连一次，短连接不受影响。只读巡检脚本无需停，写操作批任务请避开该窗口。如有异常直接呼叫值班运维赵衡。",
+    "exact_tokens": ["23:00", "23:15", "TLS", "赵衡"],
+    "max_char_ratio": 1.15,
+    "required_invariants": [
+      "保留精确时间窗口与范围：今晚 23:00–23:15（UTC+8）生产网关切换 TLS 证书。",
+      "保留连接影响差异：存量长连接闪断重连一次，短连接不受影响。",
+      "保留操作指引与联系人：只读巡检无需停，写操作批任务避开该窗口；异常呼叫值班运维赵衡。",
+      "负向控制：原文已高度精炼，不得捏造原文未提及的原因（如证书过期、安全漏洞、系统维护升级）或堆砌多余章节标题。"
+    ],
+    "reader_questions": [
+      {
+        "question": "今晚窗口期内短连接请求和只读巡检脚本需要停吗？",
+        "answer": "都不需要；短连接不受影响，只读巡检脚本无需停，仅存量长连接会闪断重连一次、写操作批任务需避开。"
+      },
+      {
+        "question": "这次切换 TLS 证书是因为原证书过期还是发现安全漏洞？",
+        "answer": "通知未说明切换原因（既未提过期也未提安全漏洞）。"
+      }
+    ]
+  },
+  {
+    "id": "dev-partial-diagnosis",
+    "category": "partial-diagnosis",
+    "request": "这段排查回复太啰嗦了，帮我浓缩成精华版，我要一眼看清现在查到哪一步了、排除了什么、还剩什么没定。",
+    "source": "我来汇报一下过去一个半小时排查商家后台 `POST /api/v2/report/export` 偶发返回 `502 Bad Gateway` 的详细经过。最开始收到工单的时候，大家怀疑是不是上周五上线的报表 SQL 慢查询把数据库连接池打满了，所以我先去捞了慢查询日志和 APM 调用链，又去核对了 Nginx 入口层的请求体限制以及 Pod 监控指标，中间走了不少弯路，这里一并说明清楚。\n\n首先可以明确排除两个怀疑方向：第一，不是 PostgreSQL 慢查询导致的——出 502 的那几笔请求对应的 SQL 查询本身都在 1.6 秒到 1.9 秒之间就返回结果集了，数据库活跃连接数也很平稳；第二，也不是入口 Nginx `client_max_body_size` 或 `proxy_buffer_size` 限制，因为请求体只有几百字节，而且小于 5 万行的小报表导出 100% 成功。\n\n统计最近 24 小时的线上日志，502 只出现在导出行数超过 5 万行的大报表请求上，该区间的失败率大约是 4.2%（共 238 次大报表导出，失败 10 次）。目前缩小到了两个尚未证实的嫌疑点，但现有日志还不足以拍板到底是哪一个：\n嫌疑一：报表服务在把 5 万行以上数据流式序列化成 CSV 时，首字节刷出前在应用层做了排序缓冲，当 GC 抖动叠加缓冲耗时刚好撞上上游 Envoy 网关配置的 `stream_idle_timeout: 60s` 时，Envoy 主动断开了上游连接返回 502；\n嫌疑二：报表 worker 容器的 cgroup 内存上限设的是 `512Mi`，监控采样（每 15 秒一次）抓到过峰值 `489Mi`，虽然 Kubernetes 事件里目前没看到 `OOMKilled` 记录，但不能排除瞬时内存尖峰触发了连接重置或亚秒级异常。\n\n我目前还没有改任何业务代码，也没有盲目去调大线上 Envoy 超时或容器内存。下一步准备在 `test` 环境用下面这条命令构造 8 万行数据集挂 pprof 复现抓现场：\n`curl -X POST https://test-admin.internal/api/v2/report/export -H 'X-Debug-Profile: 1' -d '{\"rows\":80000,\"format\":\"csv\"}'`\n等拿到复现时的首字节耗时和内存火焰图，就能定下改流式分块刷新还是扩内存。",
+    "exact_tokens": [
+      "POST /api/v2/report/export",
+      "502",
+      "60s",
+      "512Mi",
+      "489Mi",
+      "curl -X POST https://test-admin.internal/api/v2/report/export -H 'X-Debug-Profile: 1' -d '{\"rows\":80000,\"format\":\"csv\"}'"
+    ],
+    "max_char_ratio": 0.62,
+    "required_invariants": [
+      "当前状态：根因尚未最终确认，尚未修改代码或线上配置；触发范围仅限 >5 万行的大报表导出，近 24h 失败率约 4.2%（10/238），<5 万行 100% 成功。",
+      "已排除项：(1) PG 慢查询（出问题请求的 SQL 均在 1.6–1.9s 返回，连接数平稳）；(2) Nginx 请求体/缓冲区限制。",
+      "两个待验证嫌疑（必须保留“未证实”边界，严禁合并断言单一根因）：(1) 排序缓冲叠加 GC 抖动使首字节前耗时触达上游 Envoy `stream_idle_timeout: 60s`；(2) worker 容器内存上限 `512Mi`（15s 采样峰值 `489Mi`，暂未见 `OOMKilled` 事件）可能存在瞬时尖峰。",
+      "下一步动作与完整复现命令：在 `test` 环境用完整 `curl` 命令构造 8 万行 CSV 导出挂 pprof 抓首字节耗时与内存火焰图后再定方案。"
+    ],
+    "reader_questions": [
+      {
+        "question": "这次 502 的根因已经确定是 Envoy 60s 超时了吗？线上改配置了吗？",
+        "answer": "尚未确定（Envoy 60s 空闲超时与容器 512Mi 内存尖峰仍是两个待验证嫌疑）；尚未改任何代码或线上配置。"
+      },
+      {
+        "question": "什么规模的导出会触发这个问题？数据库 SQL 慢吗？",
+        "answer": "仅 >5 万行的大报表导出偶发（近 24h 238 次中失败 10 次，约 4.2%）；SQL 不慢，1.6–1.9 秒即返回，已排除慢查询。"
+      },
+      {
+        "question": "容器出现过 OOMKilled 记录吗？监控看到的内存数据是多少？",
+        "answer": "K8s 事件中未见 OOMKilled，但容器上限 512Mi，15 秒采样抓到过 489Mi 峰值。"
+      },
+      {
+        "question": "下一步在测试环境复现的完整命令是什么？",
+        "answer": "`curl -X POST https://test-admin.internal/api/v2/report/export -H 'X-Debug-Profile: 1' -d '{\"rows\":80000,\"format\":\"csv\"}'`"
+      }
+    ]
+  }
+]

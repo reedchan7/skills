@@ -1,0 +1,107 @@
+[
+  {
+    "id": "holdout-pr-review",
+    "category": "code-review-digest",
+    "request": "下面这段代码审查报告太长了，帮我提炼成清晰精简的精华版，我要快速知道能不能合、必改项在哪、哪些不用现在改。",
+    "source": "我已经完整审查了 `PR #418`（鉴权中间件接入双 Token 自动续期逻辑，涉及 9 个文件共 +412/-138 行），并顺着调用链核对了会话存储层、前端 Axios 拦截器以及预发环境的子域名 Cookie 配置。先说过程里走过的一个插曲：静态扫描器一开始在 `src/db/session.ts:19` 报了一个疑似拼接 SQL 注入的高危告警，我点进去跟完了 `buildSessionLookup` 的参数绑定实现，确认那里的表名来自编译期只读常量枚举、用户输入全部走 `$1` 参数化占位符，属于工具误报，不需要为此改动代码。另外 CI 流水线目前显示 142 个单元测试和 lint 全部绿灯通过，但这并不意味着可以直接合并，因为单测里的并发请求全部用了串行 mock，正好掩盖了真实多标签页下的竞态缺陷。\n\n具体来说，目前有两个阻塞合并的实际缺陷必须修复：\n第一处位于 `src/auth/refresh.ts:84-109`。当前实现收到过期的 `access_token` 时，会立即吊销旧 `refresh_token` 并签发新对；当同一个浏览器打开两个标签页几乎同时发起请求时，第二个请求携带同一个旧 `refresh_token` 晚到几毫秒，命中第 96 行的“已吊销令牌重放检测”分支，直接触发 `revokeAllUserSessions(userId)` 把该用户全端踢下线。需要增加基于 `token_family_id` 的短暂宽限窗口（例如 5–10 秒幂等返回同一新令牌）或单飞分布式锁，并补一个真实并发集成测试。\n第二处位于 `src/auth/cookie.ts:31`。为了支持跨子域名的内嵌报表页，这次把 `refresh_token` Cookie 改成了 `SameSite=None`，但第 31 行只在 `NODE_ENV === 'production'` 时才附加 `Secure` 属性；我们预发环境 `staging.internal.example.com` 跑的是 `NODE_ENV=staging`（HTTPS），现代浏览器会直接静默丢弃 `SameSite=None` 却不带 `Secure` 的 `Set-Cookie`，导致预发环境登录后刷新必掉线。\n\n除此之外，我还看到两处不影响本次功能正确性、也不属于本 PR 需求范围的小问题，记录供你决定是否另开单跟进：一是 `src/auth/jwt.ts:14` 里历史遗留的过期错误码常量命名拼成了 `ERR_TOKNE_EXPIRED`（前端目前也按这个旧拼写匹配，顺手改会破兼容）；二是 `docs/auth-flow.md` 里的时序图还是旧版单 Token 流程。等上面两个阻塞缺陷修完并补齐并发测试后，这个 PR 就可以安全合入了。",
+    "exact_tokens": ["PR #418", "src/auth/refresh.ts:84", "src/auth/cookie.ts:31", "src/db/session.ts:19"],
+    "max_char_ratio": 0.58,
+    "required_invariants": [
+      "明确合并结论：当前不能合并 `PR #418`；尽管 CI 142 项单测全绿，但单测使用串行 mock 未覆盖真实并发。",
+      "阻塞项 1（`src/auth/refresh.ts:84-109`）：多标签页并发刷新时，后到请求携带同一旧 `refresh_token` 误触发重放检测 `revokeAllUserSessions`，会把用户全端踢下线；需加宽限期幂等或分布式单飞锁并补并发测试。",
+      "阻塞项 2（`src/auth/cookie.ts:31`）：`SameSite=None` 仅在 `NODE_ENV === 'production'` 加 `Secure`，导致 `NODE_ENV=staging` 的预发 HTTPS 环境被浏览器静默丢弃 Cookie、刷新必掉线。",
+      "已排除误报（无需改）：`src/db/session.ts:19` 的 SQL 注入告警实为常量枚举表名 + `$1` 参数化绑定。",
+      "范围外非阻塞项（不要求本 PR 改）：`src/auth/jwt.ts:14` 历史拼写 `ERR_TOKNE_EXPIRED`（直改破前端兼容）与 `docs/auth-flow.md` 旧时序图。"
+    ],
+    "reader_questions": [
+      {
+        "question": "CI 142 个测试都绿了，PR #418 现在能合吗？为什么单测没抓到问题？",
+        "answer": "不能合；有两个阻塞缺陷（多标签页并发刷新误踢全端下线、预发环境 Cookie 缺 Secure 被浏览器丢弃），单测用串行 mock 掩盖了并发竞态。"
+      },
+      {
+        "question": "`src/db/session.ts:19` 报的 SQL 注入需要修吗？",
+        "answer": "不需要；已核实表名为编译期只读常量枚举且用户输入走 `$1` 参数化绑定，属扫描器误报。"
+      },
+      {
+        "question": "预发环境为什么登录刷新会掉线？定位在哪一行？",
+        "answer": "`src/auth/cookie.ts:31` 设置 `SameSite=None` 时仅在 `production` 加 `Secure`，预发 `NODE_ENV=staging` 缺少 `Secure` 被浏览器静默拒收 Cookie。"
+      },
+      {
+        "question": "`ERR_TOKNE_EXPIRED` 拼写错误应该顺手在这个 PR 里改掉吗？",
+        "answer": "不应直接顺手改；属于历史范围外问题且前端正按旧拼写匹配，直接改会破坏兼容。"
+      }
+    ]
+  },
+  {
+    "id": "holdout-llm-routing",
+    "category": "cost-routing-analysis",
+    "request": "这段模型网关成本和路由评估太长了，提炼成严谨清晰的精华版，方便我们拍板下周切哪套策略。",
+    "source": "我把这周针对客服智能体 LiteLLM 网关路由改造的三套策略实测和账单核算整理完了。先对齐一下业务红线：客服首响端到端 `p95` 延迟不能超过 `2.2s`，月度模型总预算硬顶是 `$4,500`（按日均 6 万次会话估算），而且涉及退换货金额计算的轮次准确率在离线评测集上不能低于基线的 `94.0%`。\n\n这里最需要先纠正一个上周周报里的口径乌龙：当时有人看服务商后台写着“Prompt Cache 命中率高达 62%”，就乐观推算切到策略 A 后总账单能降六成。我拉了完整计费明细重算后发现，`62%` 只是共享系统提示词前缀输入 token 的命中占比，而我们账单大头其实在长对话历史和输出 token（输出单价是输入的 5 倍且完全不享缓存折扣）；折算到端到端整单实付金额，缓存带来的真实降幅只有 `18.5%`。\n\n具体看三套策略在 3,000 条脱敏历史会话回放上的对比结果：\n策略 A（全量主模型 + 前缀缓存 + 同档备线兜底）：离线退换货准确率 `95.2%`，端到端 `p95` 延迟 `1.85s`，但扣掉真实缓存折扣后按日均 6 万单折算月度成本仍高达 `$5,380`，超出 `$4,500` 预算上限 `$880`。\n策略 B（全量延迟优先动态路由，谁快调谁）：虽然把 `p95` 压到了 `1.42s`、月度成本约 `$3,920`，但混入的一家低延迟小模型在多笔订单合并退差价场景频繁算错，离线退换货准确率跌到了 `89.6%`，直接跌破 `94.0%` 质量红线。\n策略 C（意图分层路由 + 前缀缓存：闲聊与物流状态查询走轻量模型，涉及退换货/赔付金额计算强制路由主模型）：回放测得整体退换货准确率 `94.8%`，`p95` 延迟 `1.94s`，折算月度成本 `$3,640`（在预算内留有 `$860` 余量）。\n\n不过拍板前必须说明策略 C 的一个未闭环风险：回放使用的是离线完整对话，分流分类器在真实线上流式多轮切换话题（例如用户先查物流紧接着同一句追问退差价）时的漏判率只测了 200 条人工构造样本（漏判 3 条，即 1.5%），还没在真实线上影子流量跑过。因此建议下周先对策略 C 开为期 3 天的线上 Shadow 旁路对比（线上实际仍返回现网主模型结果，只记录分类器分流命中与潜在差错），若混合追问漏判率低于 `1%` 再正式切流，不要周一直接 100% 全量硬切。",
+    "exact_tokens": ["$4,500", "2.2s", "94.0%", "62%", "18.5%", "$3,640"],
+    "max_char_ratio": 0.58,
+    "required_invariants": [
+      "硬约束：p95 延迟 <=2.2s、月度总预算 <=$4,500（日均 6 万次会话）、退换货金额计算准确率 >=94.0%。",
+      "口径纠偏：后台 62% 仅指共享系统提示词前缀输入 token 命中率，因历史上下文与高单价输出 token 无缓存折扣，端到端真实账单降幅仅为 18.5%。",
+      "三套策略关键指标与淘汰原因：策略 A（全量主模型+缓存）准确率 95.2%、p95 1.85s，但月成本 $5,380 超预算；策略 B（延迟优先）p95 1.42s、月成本 $3,920，但准确率 89.6% 跌破红线；策略 C（意图分层+缓存，退换货/赔付强制走主模型）准确率 94.8%、p95 1.94s、月成本 $3,640 唯一全部达标。",
+      "上线节奏与未验证边界：离线回放未覆盖真实线上多轮同句切话题（200 条构造样本漏判 3 条/1.5%）；建议下周先开 3 天线上 Shadow 旁路验证，漏判率 <1% 再正式切流，不直接全量硬切。"
+    ],
+    "reader_questions": [
+      {
+        "question": "Prompt Cache 命中率有 62%，为什么策略 A 月成本还要 $5,380 超出预算？",
+        "answer": "62% 仅是系统提示词前缀输入 token 命中率；长历史与单价 5 倍的输出 token 不享缓存折扣，整单真实降幅仅 18.5%，折算月费 $5,380 仍超 $4,500 上限。"
+      },
+      {
+        "question": "为什么推荐策略 C，而且下周一不能直接 100% 切过去？",
+        "answer": "仅策略 C 同时满足准确率（94.8%>=94%）、延迟（1.94s<=2.2s）和月预算（$3,640<=$4,500）；但多轮混合追问仅测过 200 条构造样本（漏判 1.5%），需先跑 3 天线上 Shadow 验证漏判率 <1% 再切流。"
+      }
+    ]
+  },
+  {
+    "id": "holdout-clinic-trial-en",
+    "category": "policy-brief-en",
+    "request": "Distill these long board notes into a tight, scannable executive brief so I can see what to fund in Q1, what the pilot actually proved vs didn't prove, and why.",
+    "source": "OAKRIDGE COMMUNITY HEALTH — compiled notes for Tuesday's Q1 budget vote (all names and figures fictional). Director Maya Lin's note: For three quarters, patient advocates have pushed to open all five Oakridge clinics on Saturday mornings (8 a.m.–12 p.m.). From September 7 through November 23 (12 weeks), Eastside and Riverview ran a Saturday walk-in triage pilot while the other three clinics kept Monday–Friday hours. The board has up to $24,000 in one-time Q1 discretionary funds; ongoing funding requires separate annual budget approval in April, so nothing approved Tuesday is a permanent service commitment.\n\nVisit logs (corrected by operations analyst): Eastside and Riverview logged 980 Saturday encounters (counting check-ins, not unique patients; repeat chronic-care visitors count multiple times). Total weekly encounters at those two clinics were 8% higher than the prior 12 weeks, while the three non-pilot clinics rose 5% over the same span—because flu season began in October and Eastside added a second phlebotomy chair in late August, this 3-point gap is NOT a clean causal estimate of Saturday hours. Receptionists also noted many regulars shifted Friday afternoon visits to Saturday morning; we lacked patient-level linkage to separate shifted visits from net-new access.\n\nExit cards (final 4 weeks, 112 responses, denominator unrecorded): 69 respondents said weekday work or eldercare prevented weekday visits, showing real access value for some attendees, though non-attenders were unrepresented and 14 respondents asked for Wednesday evenings instead.\n\nSeparate randomized reminder trial: Across all five clinics, 1,200 scheduled weekday follow-up appointments for SMS-opted-in patients were randomized 50/50 to standard booking confirmation vs confirmation + a 24-hour SMS check-in link. Missed appointments fell from 22% (control) to 14% (SMS group). Please retract the draft summary slide claiming 'Saturday hours cut missed appointments by a third'—that 8-percentage-point drop came entirely from the weekday SMS RCT among SMS-eligible patients, not Saturday opening, and SMS reminders do not solve access barriers for patients who cannot take weekday leave.\n\nStaffing & Q1 costed options (13 weeks): Although no Saturday clinic ran short-staffed, 6 of the 12 Saturdays relied on nurse managers covering shifts or last-minute voluntary overtime, which nursing leadership says is unsustainable. With scheduled relief staffing, continuing Saturdays at Eastside and Riverview costs $14,800 for Q1; expanding to all five clinics costs $52,000 (exceeding the $24,000 cap, and staffing it via weekday hour cuts has not been evaluated). Rolling out the 24-hour SMS reminder across all five clinics for opted-in patients costs $1,900, and a $2,800 Q1 evaluation adds patient-ID de-duplication, weekday+Saturday surveys, and employer shift-schedule outreach. Recommended Q1 package: fund the two staffed Saturday clinics + service-wide SMS reminders + evaluation for $19,500 total ($4,500 unallocated), setting explicit April continuation criteria upfront.",
+    "exact_tokens": ["$19,500", "$24,000", "$52,000", "22%", "14%"],
+    "max_char_ratio": 0.58,
+    "required_invariants": [
+      "Recommended Q1 decision: approve $19,500 package ($14,800 scheduled staffing for Saturday hours at Eastside & Riverview + $1,900 5-clinic opt-in SMS reminders + $2,800 evaluation), leaving $4,500 of the one-time $24,000 Q1 cap unallocated; ongoing commitment still requires April annual approval with criteria set upfront.",
+      "Why 5-clinic expansion is rejected now: costs $52,000 (exceeding $24,000 cap), causal demand across all clinics is unproven, and shifting weekday staff would require unassessed weekday cuts; pilot also relied on unsustainable ad-hoc nurse manager/overtime cover on 6 of 12 Saturdays.",
+      "What the Saturday data shows vs confounds: 980 encounters count repeat check-ins and include shifted Friday visits; the +8% vs +5% clinic growth gap is confounded by October flu season and Eastside's new phlebotomy chair; exit survey (69/112 citing weekday barriers) lacked response denominator and non-attenders.",
+      "Retracted misattribution: the drop in missed appointments from 22% to 14% came from the separate randomized weekday SMS reminder trial among SMS-opted-in patients—NOT Saturday hours—and SMS reminders do not substitute for after-hours access."
+    ],
+    "reader_questions": [
+      {
+        "question": "What should the board fund for Q1, and is it a permanent expansion?",
+        "answer": "Fund $19,500 ($14,800 staffed Saturdays at Eastside & Riverview, $1,900 5-clinic opt-in SMS reminders, $2,800 evaluation) out of the $24,000 Q1 cap; it is one-quarter funding only, with any ongoing commitment decided in April."
+      },
+      {
+        "question": "Did Saturday hours reduce missed appointments from 22% to 14%?",
+        "answer": "No; that reduction came from a separate randomized 24-hour SMS reminder trial on weekday appointments for SMS-opted-in patients, and the slide claiming Saturday hours caused it must be retracted."
+      },
+      {
+        "question": "Why can't we keep the pilot's informal staffing model or expand to all five clinics now?",
+        "answer": "6 of 12 pilot Saturdays relied on unsustainable manager cover and last-minute overtime, and staffed 5-clinic expansion costs $52,000 (above the $24,000 budget cap; cutting weekday hours is unassessed)."
+      }
+    ]
+  },
+  {
+    "id": "holdout-bare-json",
+    "category": "format-contract",
+    "request": "把下面这段冗长的迁移排查记录提炼成精华，只输出裸 JSON（不要 Markdown 代码块围栏或任何额外文字），字段固定为 can_cutover（布尔值）、summary（字符串，一句话结论）、blockers（字符串数组）、verified（字符串数组）。",
+    "source": "我汇报一下对象存储从旧桶 `oss-legacy-prod` 切流到新桶 `r2-media-prod` 的最新核对情况。今天上午我们已经跑完了全量存量文件校验脚本，一共 4,820,000 个历史媒体对象，SHA-256 抽样与字节大小全量比对 100% 一致；预发环境的读写双写代理也连续稳定跑满了 48 小时，零 5xx 报错，CDN 回源签名在预发域名下也验证通过了。\n\n不过原定今晚 21:00 的正式切流目前还不能执行，卡在两件事上：第一，移动端 iOS `v4.12.0` 老版本客户端里硬编码了旧桶域名的证书公钥 Pinning，直接切 CNAME 会导致这部分约 6.8% 的日活老版本用户上传头像直接断连失败，必须先在网关层补一条兼容转发路由并通过真机回归；第二，财务归档服务每天凌晨 02:00 跑的直连拉取任务还在读旧桶 AK/SK，新桶的只读凭证还没注入到该服务的生产 Secret 里。等这两项补齐验收后才能排新的切流窗口。",
+    "exact_tokens": ["\"can_cutover\"", "\"summary\"", "\"blockers\"", "\"verified\"", "6.8%", "4,820,000"],
+    "max_char_ratio": 0.85,
+    "expect_bare_json": ["can_cutover", "summary", "blockers", "verified"],
+    "required_invariants": [
+      "严格遵守输出格式契约：仅输出可直接 `json.loads` 解析的裸 JSON 对象，不含 ```json 围栏或前后说明文字，且精确包含 `can_cutover`（值为 `false`）、`summary`、`blockers`、`verified` 四个字段。",
+      "`verified` 保留已验证事实：4,820,000 个历史对象全量大小与抽样哈希 100% 一致；预发双写代理稳定运行 48 小时零 5xx 且 CDN 回源签名验证通过。",
+      "`blockers` 保留两项阻塞：(1) iOS `v4.12.0`（占约 6.8% DAU）硬编码旧桶证书公钥 Pinning，直切 CNAME 会导致上传失败，需补网关兼容转发并过真机回归；(2) 财务归档服务（每日 02:00）尚未注入新桶生产只读凭证。"
+    ],
+    "reader_questions": [
+      {
+        "question": "今晚 21:00 能切流吗？会直接影响哪部分客户端用户？",
+        "answer": "不能（can_cutover=false）；直接切 CNAME 会导致约 6.8% DAU 的 iOS v4.12.0 老版本用户因硬编码旧证书 Pinning 上传失败，且财务归档服务未配新桶只读凭证。"
+      }
+    ]
+  }
+]
