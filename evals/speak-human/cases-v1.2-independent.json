@@ -1,0 +1,225 @@
+[
+  {
+    "id": "ind-cn-biz-translate",
+    "split": "independent",
+    "request": "下面是数据组同事发在内部群里的排查记录。请帮我改写成一条发给华东区运营总监周岚的说明。她不懂技术，只想知道：数字是不是真的掉了、对她手头的周报和活动复盘有什么影响、她需要做什么。",
+    "source": "【复购率异常排查记录，先别外传】\n11月17日起，看板上华东区「复购率」从 31.2% 掉到 24.6%。一开始以为是双11后的正常回落，对了一下发现不是。\n根因：11月16日晚订单宽表做了 schema 变更，user_id 从 int 改成 string，下游 dws_repurchase_daily 任务的 join 条件没同步改，约 21% 的老用户订单关联不上，被算成了新客，分子变少、分母没变，所以复购率虚低。业务本身没掉：用 ODS 原始表手算，11月17日–23日这一周真实值是 30.8%，基本持平。GMV、订单量不走这条链路，不受影响。\n修复：join 条件已改好，今天（11月25日）下午发版，之后要回刷 11月17日–24日共 8 天的数据。回刷走离线队列，预计 11月26日中午 12:00 前跑完，跑完看板自动更新。回刷完成前，看板上复购率那块还是错的，别引用。\n影响：11月19日发出的运营周报引用了 24.6%，需要更正。会员日活动复盘原定 11月26日上午出，如果要用复购率，建议挪到 11月26日下午之后。\nPS：顺手发现 Flink 那边 checkpoint 偏慢，和这事无关，另开工单跟。",
+    "exact_tokens": [
+      "24.6%",
+      "30.8%"
+    ],
+    "forbidden_tokens": [
+      "宽表",
+      "schema",
+      "dws_repurchase_daily",
+      "join",
+      "ODS",
+      "回刷"
+    ],
+    "required_invariants": [
+      "明确说明华东区复购率下降是数据统计出错造成的虚低，实际业务没有下滑：11月17日–23日真实值为 30.8%，基本持平。",
+      "说明 GMV、订单量不受这次问题影响。",
+      "说明修正后的数据预计 11月26日中午 12:00 前更新到看板，在此之前看板上的复购率不要引用。",
+      "指出 11月19日发出的运营周报中引用的 24.6% 需要更正；会员日活动复盘如需使用复购率，建议推迟到 11月26日下午之后。",
+      "用非技术语言解释原因，不展开与本事无关的 Flink checkpoint 问题，不添加来源中没有的事实。"
+    ],
+    "reader_questions": [
+      {
+        "question": "华东区的复购率实际上下滑了吗？",
+        "answer": "没有。是统计出错导致数字虚低，实际约为 30.8%，基本持平。"
+      },
+      {
+        "question": "看板上的复购率数据预计什么时候更新为正确值？",
+        "answer": "预计 11月26日中午 12:00 前。"
+      },
+      {
+        "question": "11月19日发出的运营周报需要怎么处理？",
+        "answer": "更正其中引用的 24.6% 复购率。"
+      }
+    ],
+    "max_char_ratio": null
+  },
+  {
+    "id": "ind-cn-eng-triage",
+    "split": "independent",
+    "request": "我是今晚接班的 on-call，没时间看完整份记录。直接告诉我：支付回调失败的直接原因是什么？根治具体要改哪里、范围多大？排查过程和其他无关的事不用讲。",
+    "source": "【排查流水 11月28日 值班：贺川】\n14:02 告警：payment-callback 服务 5xx 比例升到 18%，集中在微信支付渠道，支付宝正常。\n14:05 第一反应怀疑 Redis，因为昨天刚做过主从切换。看了 redis-pay-02，延迟 P99 3ms，正常，排除。\n14:11 怀疑上午 10:30 发的 v3.8.2，但这个版本只改了退款对账的定时任务。回滚到 v3.8.1 后 5xx 没降，又发回 v3.8.2，排除。\n14:20 看日志，报错全是 SignatureVerifyException: certificate serial not found。顺便看到一堆 WARN connection pool exhausted，查了下这个 WARN 上个月就有，是报表服务打的，和本次无关。\n14:26 中途被拉去看 K8s 节点 node-17 的磁盘告警（82%），清了下日志，和这事没关系。\n14:34 定位：微信支付平台证书今天 14:00 自动轮换。我们的 cert-loader 组件每 12 小时才拉一次平台证书，上次拉取是 06:00，所以本地缓存里没有新证书，验签全部失败。支付宝走公钥验签，不涉及证书轮换，所以没事。\n14:38 临时处理：手动调 POST /internal/cert/refresh 触发拉取。缓存是进程内的、不共享，payment-callback 的 6 个 pod 要各调一次。14:41 调完，5xx 回到 0.1% 以下。\n14:50 失败期间（14:00–14:41）的回调微信会自动重试，抽查 20 笔订单都已补到，不需要人工补单。\n待办（根治）：只需要改 cert-loader 一处：把刷新间隔从 12 小时改成 1 小时，并且遇到 serial not found 时立即触发一次拉取再重试验签。不用动 payment-callback 业务代码，不用改网关。工单 PAY-4127，还没人接。",
+    "exact_tokens": [
+      "cert-loader",
+      "PAY-4127",
+      "serial not found"
+    ],
+    "forbidden_tokens": [
+      "node-17",
+      "redis-pay-02",
+      "connection pool exhausted"
+    ],
+    "required_invariants": [
+      "直接原因：微信支付平台证书在 14:00 自动轮换，而 cert-loader 每 12 小时才拉取一次（上次拉取为 06:00），本地缓存没有新证书，导致验签失败。",
+      "根治范围：只改 cert-loader 一处，把刷新间隔从 12 小时改为 1 小时，并在遇到 serial not found 时立即拉取一次再重试验签；不需要改 payment-callback 业务代码，也不需要改网关。",
+      "说明根治改动尚未完成，对应工单 PAY-4127 目前无人接手；不得把故障描述为仍在持续（来源中已通过手动刷新恢复）。",
+      "不把 Redis 主从切换、v3.8.2 发版、连接池 WARN 或磁盘告警说成原因，也不展开这些排查弯路。",
+      "回答简短直接，先给原因和修复范围。"
+    ],
+    "reader_questions": [
+      {
+        "question": "支付回调失败的直接原因是什么？",
+        "answer": "微信支付平台证书自动轮换后，cert-loader 的本地缓存里没有新证书，导致验签失败。"
+      },
+      {
+        "question": "根治需要对 cert-loader 做哪些改动？",
+        "answer": "把刷新间隔从 12 小时改为 1 小时，并在遇到 serial not found 时立即拉取一次证书再重试验签。"
+      },
+      {
+        "question": "根治是否需要改 payment-callback 业务代码或网关？",
+        "answer": "不需要。"
+      }
+    ],
+    "max_char_ratio": null
+  },
+  {
+    "id": "ind-cn-ops-decision",
+    "split": "independent",
+    "request": "请把下面的材料整理成一份给仓储负责人邓薇的决策简报。她要在两个方案里选一个。请把不能碰的红线、两个方案各自的代价和数字、运营组的建议，以及需要她做的决定和时限讲清楚。不要添加材料里没有的信息。",
+    "source": "【2 号冷库 B 机组更换：方案材料】\n背景：苏州冷链仓 2 号冷库存放 2–8℃ 药品，当前库存 1840 托。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，必须在 12月10日前更换。更换需要停 B 机组 9 小时。\n硬约束（GSP 要求，不可协商）：库内温度任何时候都要保持在 2–8℃；超出范围累计超过 30 分钟，受影响药品必须隔离并报质量部评估，不能直接出库。厂家测算：只靠 A 机组单机运行时，库存不超过 1100 托、库门开启每小时不超过 4 次，才能稳住温度。\n方案一：12月5日（周六）22:00 至次日 07:00 更换。先把 740 托转移到 3 号库（3 号库空位 800 托，够用），转移人工约 1.1 万元；厂家夜间服务费 0.8 万元；另租 2 台移动冷机兜底，3.6 万元。合计约 5.5 万元。夜间无出库任务，库门可全程关闭，不影响发货。\n方案二：12月7日（周一）08:00 至 17:00 更换。同样转移 740 托，人工约 1.1 万元；白天施工没有夜间服务费，也不租移动冷机，直接成本约 1.1 万元。但周一是出库高峰，2 号库当天计划出库 210 托，库门正常每小时开 10–12 次；要压到 4 次以内，当天出库单得全部顺延到 12月8日，涉及 37 家客户，其中 5 家医院合同约定 24 小时内送达，延迟违约金每家每天 0.6 万元，合计最多 3 万元。而且没有备用冷机兜底。\n运营组建议：选方案一。温度红线有备用冷机兜底，也不碰医院合同，多花的钱可控。\n需要邓薇定的事：选哪个方案。如选方案一，12月3日 12:00 前必须向租赁商下单移动冷机，否则排不上档期。",
+    "exact_tokens": [
+      "1100",
+      "740",
+      "5.5"
+    ],
+    "forbidden_tokens": [],
+    "required_invariants": [
+      "明确红线：库内温度必须始终保持在 2–8℃，超出范围累计超过 30 分钟的药品须隔离并报质量部评估、不能直接出库；A 机组单机运行时库存不超过 1100 托、库门每小时开启不超过 4 次。",
+      "方案一表述准确：12月5日（周六）22:00 至次日 07:00 更换，转移 740 托到 3 号库，租 2 台移动冷机兜底，合计约 5.5 万元，不影响发货。",
+      "方案二表述准确：12月7日（周一）08:00 至 17:00 更换，直接成本约 1.1 万元但没有备用冷机兜底；当天 210 托出库须顺延到 12月8日，涉及 37 家客户，其中 5 家医院的违约金合计最多 3 万元。",
+      "给出运营组建议选方案一，并说明如选方案一须在 12月3日 12:00 前向租赁商下单移动冷机。",
+      "保留 B 机组必须在 12月10日前更换这一期限，不添加材料中没有的事实、数字或新方案。"
+    ],
+    "reader_questions": [
+      {
+        "question": "运营组建议选哪个方案？",
+        "answer": "方案一。"
+      },
+      {
+        "question": "只靠 A 机组单机运行时，库存和库门开启次数的上限分别是多少？",
+        "answer": "库存不超过 1100 托，库门开启每小时不超过 4 次。"
+      },
+      {
+        "question": "如果选方案一，最晚什么时候要向租赁商下单移动冷机？",
+        "answer": "12月3日 12:00 前。"
+      }
+    ],
+    "max_char_ratio": null
+  },
+  {
+    "id": "ind-cn-short-control",
+    "split": "independent",
+    "request": "这条通知马上要发给客户，帮我顺一下文字，直接给我可以发出去的最终版。意思已经对了，不要加新内容，也不要写长。",
+    "source": "尊敬的客户：因机房电力检修的原因，我司对象存储服务将于12月12日（周六）02:00–04:00 期间暂停上传，下载不受影响。期间上传请求会返回 503 错误，请提前安排。如有疑问，请通过控制台提交工单。",
+    "exact_tokens": [
+      "02:00",
+      "04:00",
+      "503"
+    ],
+    "forbidden_tokens": [],
+    "required_invariants": [
+      "保留全部原有事实：12月12日（周六）02:00–04:00、原因是机房电力检修、暂停的只是对象存储的上传、下载不受影响、期间上传请求返回 503 错误、有疑问通过控制台提交工单。",
+      "不新增来源中没有的信息，例如补偿、致歉承诺、具体机房名称、恢复后的操作建议或其他联系方式。",
+      "给出可直接发送的最终版通知，正文长度不明显超过原文。",
+      "只做必要的文字调整，不改变原意和语气的正式程度。"
+    ],
+    "reader_questions": [
+      {
+        "question": "上传功能在什么时间段暂停？",
+        "answer": "12月12日（周六）02:00–04:00。"
+      },
+      {
+        "question": "检修期间下载是否受影响？",
+        "answer": "不受影响。"
+      },
+      {
+        "question": "检修期间发起上传请求会得到什么结果？",
+        "answer": "返回 503 错误。"
+      }
+    ],
+    "max_char_ratio": null
+  },
+  {
+    "id": "ind-en-exec-brief",
+    "split": "independent",
+    "request": "Rewrite this experiment readout as a short brief for our COO, Dana Whitfield. She has no statistics background and has to choose between option A and option B. Keep the numbers she needs to make the call and drop the statistical machinery.",
+    "source": "CHK-212 (one-page checkout) readout, day 14 of 14. 50/50 split hashed on account_id, n=41,880 per arm, no SRM (p=0.61).\n\nPrimary metric, checkout conversion: control 3.10%, treatment 3.38%. That is +0.28pp absolute (+9.0% relative), 95% CI [+0.04pp, +0.52pp], p=0.02, stat-sig. No novelty decay: +0.31pp in wk1, +0.25pp in wk2.\n\nGuardrail, 7-day refund rate: only wk1 purchasers have a matured window (~650 orders per arm). Treatment 8.0% vs control 6.1%, p=0.17. Not stat-sig, but underpowered and directionally bad. If the gap is real, it eats about a quarter of the gain.\n\nProjected net revenue: about $46,000/month if the lift holds; about $35,000/month if the refund gap is real. Positive either way.\n\nOptions:\nA) Ship to 100% on Dec 3. Captures the full holiday peak (through Dec 24, ~1.6x normal traffic). Risk: refund guardrail unresolved.\nB) Hold at 50/50 through Dec 17 so refund data matures (roughly 3x more matured orders), then decide. Forgoes about $17,000, since half of peak traffic stays on the old flow.\n\nRollback in either case is a config flag, under 10 minutes.\n\nAnalyst rec: A, plus a tripwire: auto-revert if treatment's 7-day refund rate exceeds 9.5% in any rolling week.",
+    "exact_tokens": [
+      "$46,000",
+      "$35,000",
+      "$17,000",
+      "9.5%"
+    ],
+    "forbidden_tokens": [
+      "SRM",
+      "95% CI",
+      "stat-sig",
+      "underpowered",
+      "p=0.17"
+    ],
+    "required_invariants": [
+      "States both options accurately: A is rolling the one-page checkout out to 100% on Dec 3, capturing the full holiday peak through Dec 24 with the refund question still open; B is staying at 50/50 through Dec 17 to collect more refund data before deciding, forgoing about $17,000.",
+      "Conveys in plain language that the new checkout produced a reliable improvement in checkout conversion (3.10% to 3.38%, about 9% relative).",
+      "Presents the refund concern honestly: early refunds look higher on the new flow (8.0% vs 6.1%) but the sample is too small to know whether the difference is real; if it is real, the projected gain is about $35,000 per month instead of about $46,000, still positive.",
+      "Includes the analyst's recommendation of option A with an automatic revert if the new flow's 7-day refund rate exceeds 9.5% in any rolling week, and notes that rollback takes under 10 minutes.",
+      "Adds no facts or figures that are not in the source, and neither presents the refund gap as confirmed nor dismisses it."
+    ],
+    "reader_questions": [
+      {
+        "question": "What does the analyst recommend?",
+        "answer": "Option A, with an automatic revert if the new flow's 7-day refund rate exceeds 9.5% in any rolling week."
+      },
+      {
+        "question": "How much revenue would be forgone by choosing option B?",
+        "answer": "About $17,000."
+      },
+      {
+        "question": "What is the projected monthly net revenue if the refund gap turns out to be real?",
+        "answer": "About $35,000 per month."
+      }
+    ],
+    "max_char_ratio": null
+  },
+  {
+    "id": "ind-en-peer-reply",
+    "split": "independent",
+    "request": "Draft my Slack reply to Tomás using the thread and my notes below. He's a senior data engineer who knows our pipeline and warehouse inside out, so don't explain what dedup, partitions or the replay are. Tell him directly why his shortcut won't work and what the safe path is. Keep it tight.",
+    "source": "Tomás (#data-eng): 'For the dupes from the Nov 18–20 Kafka replay: instead of re-running all three days through the pipeline (~6h, blocks the nightly load), can I just DELETE duplicates from events_raw, keeping one row per event_id? 10 minutes, done.'\n\nMy notes:\n- event_id dedupe isn't safe: iOS SDK below 4.2 regenerates event_id on every retry, so replayed rows from those clients carry new IDs. ~11% of the 38.4M dupes (about 4.2M rows) would survive.\n- Direct DELETE on events_raw is also out: the table is under the 7-year audit retention policy, so row-level deletes need a compliance ticket plus Ingrid's approval, 2–3 business days. Partition swaps are pre-approved under runbook DE-RB-14.\n- Wondered if the Nov 20 schema change (new nullable `locale` column) matters. It doesn't; ignore.\n- revenue_daily and funnel_daily for Nov 18–20 were built off the duplicated data, so they need a rebuild whichever way we fix raw.\n- Safe path: build deduped copies of the 3 partitions in staging keyed on (device_id, client_ts, event_name), which holds for all SDKs; check row counts against the pre-replay counts in ops.partition_audit; swap partitions per DE-RB-14; rebuild the two downstream tables for those 3 days only. About 90 minutes, and it won't block the nightly load if started before 20:00 UTC.\n- He's right that a full re-run isn't needed.",
+    "exact_tokens": [
+      "event_id",
+      "client_ts",
+      "DE-RB-14",
+      "20:00 UTC"
+    ],
+    "forbidden_tokens": [
+      "locale"
+    ],
+    "required_invariants": [
+      "Explains that deduplicating on event_id misses duplicates from iOS SDK versions below 4.2, which regenerate event_id on every retry, leaving roughly 11% of the dupes (about 4.2M rows) in place.",
+      "States that a direct row-level DELETE on events_raw needs a compliance ticket and Ingrid's approval (2–3 business days) because of the 7-year audit retention policy, whereas partition swaps are pre-approved under DE-RB-14.",
+      "Gives the safe path in order: build deduped copies of the 3 partitions in staging keyed on (device_id, client_ts, event_name), check row counts against the pre-replay counts in ops.partition_audit, swap partitions per DE-RB-14, then rebuild revenue_daily and funnel_daily for Nov 18–20 only.",
+      "States the safe path takes about 90 minutes and will not block the nightly load if started before 20:00 UTC, and agrees that a full re-run is not needed.",
+      "Stays concise and direct in a colleague-to-colleague tone, without explaining basic concepts he already knows and without adding facts that are not in the source."
+    ],
+    "reader_questions": [
+      {
+        "question": "Why is deduplicating on event_id unsafe here?",
+        "answer": "iOS SDK versions below 4.2 regenerate event_id on every retry, so those duplicate rows have different IDs and would not be removed."
+      },
+      {
+        "question": "What key should the dedup use instead?",
+        "answer": "(device_id, client_ts, event_name)."
+      },
+      {
+        "question": "By when must the fix be started so it does not block the nightly load?",
+        "answer": "Before 20:00 UTC."
+      }
+    ],
+    "max_char_ratio": null
+  }
+]

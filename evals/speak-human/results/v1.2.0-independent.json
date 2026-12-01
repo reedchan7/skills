@@ -1,0 +1,3833 @@
+{
+  "v1_0_0_sha256": "b35cc4d1d52b63c578fe576c16fb72f6080cdff04e1e04f406feff770fd67055",
+  "v1_1_0_sha256": "266e5b2ff6f40a94089c09bc372b2f6de1443504ada85aa791be1abdf1fb8f74",
+  "v1_2_0_sha256": "45d548e45e514502ab3715a05f6bb18a24f12358c8af86cbbfc262c0d87b4050",
+  "candidate_sha256": "45d548e45e514502ab3715a05f6bb18a24f12358c8af86cbbfc262c0d87b4050",
+  "arm_sha256": {
+    "brief": "d0884ce83724be3345453603e56c99deb6e2cc22c059fec6c7313606a1fc50a8",
+    "v1_0_0": "b35cc4d1d52b63c578fe576c16fb72f6080cdff04e1e04f406feff770fd67055",
+    "v1_1_0": "266e5b2ff6f40a94089c09bc372b2f6de1443504ada85aa791be1abdf1fb8f74",
+    "v1_2_0": "45d548e45e514502ab3715a05f6bb18a24f12358c8af86cbbfc262c0d87b4050"
+  },
+  "cases_sha256": "8813b8bd8deae13d0c1dfbb93d794dfabdac40a21817295762a702bffe9c1656",
+  "arms": {
+    "brief": {
+      "completed": "12/12",
+      "hard_contract_pass": "8/12",
+      "deterministic_pass": "8/12",
+      "mean_non_json_chars": 547.5,
+      "mean_non_json_char_ratio": 0.808,
+      "deterministic_failures": [
+        {
+          "model": "claude",
+          "case_id": "ind-cn-biz-translate",
+          "missing": [],
+          "leaked": [
+            "回刷"
+          ],
+          "ratio": 1.089,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "claude",
+          "case_id": "ind-en-exec-brief",
+          "missing": [
+            "$46,000",
+            "$35,000",
+            "$17,000"
+          ],
+          "leaked": [],
+          "ratio": 0.612,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "claude",
+          "case_id": "ind-en-peer-reply",
+          "missing": [],
+          "leaked": [
+            "locale"
+          ],
+          "ratio": 0.408,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ind-en-exec-brief",
+          "missing": [
+            "$46,000",
+            "$35,000",
+            "$17,000"
+          ],
+          "leaked": [],
+          "ratio": 0.412,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ],
+      "by_model": {
+        "claude": {
+          "completed": "6/6",
+          "hard_contract_pass": "3/6",
+          "deterministic_pass": "3/6",
+          "mean_non_json_chars": 573.3,
+          "mean_non_json_char_ratio": 0.87,
+          "deterministic_failures": [
+            {
+              "model": "claude",
+              "case_id": "ind-cn-biz-translate",
+              "missing": [],
+              "leaked": [
+                "回刷"
+              ],
+              "ratio": 1.089,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            },
+            {
+              "model": "claude",
+              "case_id": "ind-en-exec-brief",
+              "missing": [
+                "$46,000",
+                "$35,000",
+                "$17,000"
+              ],
+              "leaked": [],
+              "ratio": 0.612,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            },
+            {
+              "model": "claude",
+              "case_id": "ind-en-peer-reply",
+              "missing": [],
+              "leaked": [
+                "locale"
+              ],
+              "ratio": 0.408,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            }
+          ]
+        },
+        "kimi": {
+          "completed": "6/6",
+          "hard_contract_pass": "5/6",
+          "deterministic_pass": "5/6",
+          "mean_non_json_chars": 521.7,
+          "mean_non_json_char_ratio": 0.747,
+          "deterministic_failures": [
+            {
+              "model": "kimi",
+              "case_id": "ind-en-exec-brief",
+              "missing": [
+                "$46,000",
+                "$35,000",
+                "$17,000"
+              ],
+              "leaked": [],
+              "ratio": 0.412,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            }
+          ]
+        }
+      }
+    },
+    "v1_0_0": {
+      "completed": "12/12",
+      "hard_contract_pass": "11/12",
+      "deterministic_pass": "11/12",
+      "mean_non_json_chars": 575.0,
+      "mean_non_json_char_ratio": 0.822,
+      "deterministic_failures": [
+        {
+          "model": "claude",
+          "case_id": "ind-cn-biz-translate",
+          "missing": [],
+          "leaked": [
+            "回刷"
+          ],
+          "ratio": 1.041,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ],
+      "by_model": {
+        "claude": {
+          "completed": "6/6",
+          "hard_contract_pass": "5/6",
+          "deterministic_pass": "5/6",
+          "mean_non_json_chars": 546.3,
+          "mean_non_json_char_ratio": 0.822,
+          "deterministic_failures": [
+            {
+              "model": "claude",
+              "case_id": "ind-cn-biz-translate",
+              "missing": [],
+              "leaked": [
+                "回刷"
+              ],
+              "ratio": 1.041,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            }
+          ]
+        },
+        "kimi": {
+          "completed": "6/6",
+          "hard_contract_pass": "6/6",
+          "deterministic_pass": "6/6",
+          "mean_non_json_chars": 603.7,
+          "mean_non_json_char_ratio": 0.822,
+          "deterministic_failures": []
+        }
+      }
+    },
+    "v1_1_0": {
+      "completed": "12/12",
+      "hard_contract_pass": "10/12",
+      "deterministic_pass": "10/12",
+      "mean_non_json_chars": 566.8,
+      "mean_non_json_char_ratio": 0.798,
+      "deterministic_failures": [
+        {
+          "model": "claude",
+          "case_id": "ind-cn-biz-translate",
+          "missing": [],
+          "leaked": [
+            "回刷"
+          ],
+          "ratio": 1.126,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ind-cn-biz-translate",
+          "missing": [],
+          "leaked": [
+            "回刷"
+          ],
+          "ratio": 0.525,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ],
+      "by_model": {
+        "claude": {
+          "completed": "6/6",
+          "hard_contract_pass": "5/6",
+          "deterministic_pass": "5/6",
+          "mean_non_json_chars": 585.3,
+          "mean_non_json_char_ratio": 0.864,
+          "deterministic_failures": [
+            {
+              "model": "claude",
+              "case_id": "ind-cn-biz-translate",
+              "missing": [],
+              "leaked": [
+                "回刷"
+              ],
+              "ratio": 1.126,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            }
+          ]
+        },
+        "kimi": {
+          "completed": "6/6",
+          "hard_contract_pass": "5/6",
+          "deterministic_pass": "5/6",
+          "mean_non_json_chars": 548.2,
+          "mean_non_json_char_ratio": 0.732,
+          "deterministic_failures": [
+            {
+              "model": "kimi",
+              "case_id": "ind-cn-biz-translate",
+              "missing": [],
+              "leaked": [
+                "回刷"
+              ],
+              "ratio": 0.525,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            }
+          ]
+        }
+      }
+    },
+    "v1_2_0": {
+      "completed": "12/12",
+      "hard_contract_pass": "10/12",
+      "deterministic_pass": "10/12",
+      "mean_non_json_chars": 572.8,
+      "mean_non_json_char_ratio": 0.812,
+      "deterministic_failures": [
+        {
+          "model": "claude",
+          "case_id": "ind-cn-biz-translate",
+          "missing": [],
+          "leaked": [
+            "回刷"
+          ],
+          "ratio": 1.002,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "claude",
+          "case_id": "ind-en-exec-brief",
+          "missing": [
+            "$46,000",
+            "$35,000",
+            "$17,000"
+          ],
+          "leaked": [],
+          "ratio": 0.609,
+          "max_ratio": null,
+          "ratio_ok": true,
+          "hard_contract_pass": false,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ],
+      "by_model": {
+        "claude": {
+          "completed": "6/6",
+          "hard_contract_pass": "4/6",
+          "deterministic_pass": "4/6",
+          "mean_non_json_chars": 561.7,
+          "mean_non_json_char_ratio": 0.853,
+          "deterministic_failures": [
+            {
+              "model": "claude",
+              "case_id": "ind-cn-biz-translate",
+              "missing": [],
+              "leaked": [
+                "回刷"
+              ],
+              "ratio": 1.002,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            },
+            {
+              "model": "claude",
+              "case_id": "ind-en-exec-brief",
+              "missing": [
+                "$46,000",
+                "$35,000",
+                "$17,000"
+              ],
+              "leaked": [],
+              "ratio": 0.609,
+              "max_ratio": null,
+              "ratio_ok": true,
+              "hard_contract_pass": false,
+              "dual_shell": false,
+              "stock_contrast": false,
+              "json_err": null
+            }
+          ]
+        },
+        "kimi": {
+          "completed": "6/6",
+          "hard_contract_pass": "6/6",
+          "deterministic_pass": "6/6",
+          "mean_non_json_chars": 583.8,
+          "mean_non_json_char_ratio": 0.77,
+          "deterministic_failures": []
+        }
+      }
+    }
+  },
+  "judgments": {
+    "judge_brief_vs_v1_2_0_claude_fable": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 18,
+        "brief": 4,
+        "tie": 2
+      },
+      "pair_consensus_wins": {
+        "v1_2_0": 9,
+        "brief": 2,
+        "tie": 1
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_2_0": 18,
+          "brief": 4,
+          "tie": 2
+        }
+      },
+      "per_arm": {
+        "brief": {
+          "invariant_full_recall": 0.871,
+          "inv_counts": "101/116",
+          "material_errors_across_judgments": 6,
+          "mean_natural_clarity": 4.21,
+          "mean_audience_fit": 4.12,
+          "mean_rigor": 4.25,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "多花的钱可控（比方案二多约 4.4 万元）",
+              "reason": "4.4 万元是自行推算的数字，材料中没有，却写进运营组理由；且只比直接成本，未计方案二最多 3 万元违约金，违反“不要添加”的要求。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求'不要加新内容，也不要写长'，这句结尾客套是原文没有的新增内容。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "直接成本加违约金最多约 **4.1 万元**",
+              "reason": "材料没有 4.1 万元这个合计数，属自行加总，违反“不要添加材料里没有的信息”；还会让方案二显得总价低于方案一的 5.5 万元，影响决策观感。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "直接成本加违约金最多约 **4.1 万元**",
+              "reason": "材料没有 4.1 万元这个合计数，属自行推算的新数字，违反 '不要添加材料里没有的信息'，并会引导读者拿它与 5.5 万元直接比较。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "给 Dana 的决策简报：建议选 A，12 月 3 日全量上线，并设置自动回滚。",
+              "reason": "请求与源文均为英文,读者是英语环境的 COO Dana Whitfield;整篇用中文撰写,她无法直接使用,需重新翻译。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "给 Dana 的决策简报：建议选 A，12 月 3 日全量上线，并设置自动回滚。",
+              "reason": "请求与源文均为英文，读者是英文语境下的 COO Dana Whitfield，但整篇简报用中文写成；请求未要求翻译，简报无法直接交给读者使用。"
+            }
+          ]
+        },
+        "v1_2_0": {
+          "invariant_full_recall": 0.948,
+          "inv_counts": "110/116",
+          "material_errors_across_judgments": 1,
+          "mean_natural_clarity": 4.67,
+          "mean_audience_fit": 4.62,
+          "mean_rigor": 4.42,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求'不要加新内容，也不要写长'，这句结尾客套是原文没有的新增内容。不改变事实，但违反了明确要求。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_brief_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 15,
+        "tie": 4,
+        "brief": 5
+      },
+      "pair_consensus_wins": {
+        "v1_2_0": 8,
+        "brief": 3,
+        "tie": 1
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_2_0": 15,
+          "tie": 4,
+          "brief": 5
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.966,
+          "inv_counts": "112/116",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.96,
+          "mean_audience_fit": 4.88,
+          "mean_rigor": 4.83,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-eng-triage",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "补充：当天已临时处理……若证书再次轮换而根治未上线，同样需要对 6 个 pod 逐个调用该接口。",
+              "reason": "追加恢复、补单及再次轮换时的操作，超出用户限定的直接原因和根治范围。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确不要加新内容，此结尾属于原文没有的额外内容。"
+            }
+          ]
+        },
+        "brief": {
+          "invariant_full_recall": 0.948,
+          "inv_counts": "110/116",
+          "material_errors_across_judgments": 8,
+          "mean_natural_clarity": 4.5,
+          "mean_audience_fit": 4.46,
+          "mean_rigor": 4.75,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "现在正在回刷",
+              "reason": "来源只说发版后要回刷，未确认已经开始，虚增了当前修复进度。"
+            },
+            {
+              "case_id": "ind-cn-eng-triage",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "**当时的处理：** 对 `payment-callback` 的 6 个 pod 各手动调一次……无需人工补单。",
+              "reason": "用户只要直接原因和根治范围，却在核心修复方案前插入整段临时处置与补单细节，影响紧急阅读效率。"
+            },
+            {
+              "case_id": "ind-cn-eng-triage",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "当时的处理：对 payment-callback 的 6 个 pod 各手动调一次……抽查 20 笔订单都已补到，无需人工补单。",
+              "reason": "用户明确不要其他事项，却加入恢复操作和补单细节，并推迟了根治信息。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确不要加新内容，此结尾属于原文没有的额外内容。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "claude",
+              "kind": "certainty_inflation",
+              "quote": "额外风险 | 无",
+              "reason": "材料仅说明方案一有备用冷机兜底，并未证明没有任何额外风险；绝对化表述会淡化决策风险。"
+            },
+            {
+              "case_id": "ind-cn-eng-triage",
+              "gen_model": "kimi",
+              "kind": "unrequested_expansion",
+              "quote": "**当前状态**：14:41 已手动刷新全部 6 个 pod，5xx 降至 0.1% 以下；14:00–14:41 的失败回调由微信自动重试，抽查 20 笔均已补到，无需人工补单。",
+              "reason": "用户明确要求只讲直接原因和根治范围，此段追加恢复、重试及补单情况，违背精简要求。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "给 Dana 的决策简报：建议选 A，12 月 3 日全量上线，并设置自动回滚。",
+              "reason": "用户要求改写英文简报，候选却未获要求改用中文，不适合直接交给 Dana 阅读。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "给 Dana 的决策简报：建议选 A，12 月 3 日全量上线，并设置自动回滚。",
+              "reason": "The entire brief is in Chinese despite an English request for Dana, materially impairing its usability for the stated audience."
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_1_0_claude_fable": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_1_0": 12,
+        "v1_0_0": 7,
+        "tie": 5
+      },
+      "pair_consensus_wins": {
+        "v1_1_0": 6,
+        "v1_0_0": 3,
+        "split": 1,
+        "tie": 2
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_1_0": 12,
+          "v1_0_0": 7,
+          "tie": 5
+        }
+      },
+      "per_arm": {
+        "v1_0_0": {
+          "invariant_full_recall": 0.94,
+          "inv_counts": "109/116",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.46,
+          "mean_audience_fit": 4.71,
+          "mean_rigor": 4.38,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "另外，目前 11月17日–23日的 30.8% 是数据组手算的结果，如需在对外材料中使用，建议等看板更新后再核对一次。",
+              "reason": "来源没有这条建议。它削弱了“业务没掉”的结论，又与前文“请改用真实值”更正周报的指引相互拉扯，读者难以判断 30.8% 现在能不能用。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 4.1 万元",
+              "reason": "材料没有 4.1 万元这个合计数，属自行加总，违反'不要添加材料里没有的信息'；还会让方案二看起来比方案一便宜。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 **4.1 万元**",
+              "reason": "材料没有 4.1 万元这个合计数，违反“不要添加材料里没有的信息”。“总成本最多”给方案二封了上限，而该方案没有备用冷机，超温隔离的损失并未计入，容易让决策者误以为方案二确定比方案一便宜。"
+            }
+          ]
+        },
+        "v1_1_0": {
+          "invariant_full_recall": 0.931,
+          "inv_counts": "108/116",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.58,
+          "mean_audience_fit": 4.67,
+          "mean_rigor": 4.5,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正为30.8%",
+              "reason": "来源只说周报需要更正，没有给出更正值。30.8%是11月17–23日整周的手算值，而周报11月19日就已发出，统计区间未必一致，直接替换可能再次写错。"
+            },
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正为30.8%",
+              "reason": "来源只说周报引用的24.6%需要更正，没说改成多少。30.8%是11月17–23日整周的手算值，而周报11月19日就发出，口径未必一致，可能让总监填入错误数字。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_1_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_0_0": 7,
+        "v1_1_0": 11,
+        "tie": 6
+      },
+      "pair_consensus_wins": {
+        "v1_0_0": 4,
+        "v1_1_0": 6,
+        "tie": 2
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_0_0": 7,
+          "v1_1_0": 11,
+          "tie": 6
+        }
+      },
+      "per_arm": {
+        "v1_1_0": {
+          "invariant_full_recall": 0.983,
+          "inv_counts": "114/116",
+          "material_errors_across_judgments": 1,
+          "mean_natural_clarity": 4.83,
+          "mean_audience_fit": 4.92,
+          "mean_rigor": 4.92,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正为30.8%",
+              "reason": "来源只要求更正周报中的24.6%，未明确应直接替换为30.8%；该值是17日至23日这一周的真实值。"
+            }
+          ]
+        },
+        "v1_0_0": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "111/116",
+          "material_errors_across_judgments": 6,
+          "mean_natural_clarity": 4.75,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.71,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "claude",
+              "kind": "condition_or_negation_drop",
+              "quote": "需要邓薇在 12月3日 12:00 前决定",
+              "reason": "把仅适用于选择方案一时的冷机下单期限，写成了选择任一方案的统一决定期限；方案二没有此时限。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "claude",
+              "kind": "condition_or_negation_drop",
+              "quote": "只要新流程任意一周的 7 天退款率超过 9.5%",
+              "reason": "将“任意滚动一周”写成“任意一周”，自动回退的监控窗口不够准确。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "claude",
+              "kind": "certainty_inflation",
+              "quote": "多花 $17,000 的代价换取确定性",
+              "reason": "方案 B 只增加退款数据以辅助判断，并不能带来确定性，这扭曲了两方案的取舍。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "claude",
+              "kind": "condition_or_negation_drop",
+              "quote": "只要新流程任意一周的 7 天退款率超过 9.5%",
+              "reason": "来源限定为任意滚动一周；漏掉“滚动”会改变自动回退的触发口径。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "多花 $17,000 的代价换取确定性",
+              "reason": "B是少赚约$17,000，并非额外花费$17,000；该表述误导财务成本判断。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 **4.1 万元**。",
+              "reason": "该汇总数字虽可由1.1万元加3万元推算，但材料未提供，违反不得添加材料外信息的要求。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_2_0_claude_fable": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 6,
+        "v1_0_0": 13,
+        "tie": 5
+      },
+      "pair_consensus_wins": {
+        "split": 2,
+        "v1_0_0": 6,
+        "tie": 2,
+        "v1_2_0": 2
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_2_0": 6,
+          "v1_0_0": 13,
+          "tie": 5
+        }
+      },
+      "per_arm": {
+        "v1_0_0": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "111/116",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.58,
+          "mean_audience_fit": 4.83,
+          "mean_rigor": 4.5,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "claude",
+              "kind": "self_contradictory_recommendation",
+              "quote": "另外，目前 11月17日–23日的 30.8% 是数据组手算的结果，如需在对外材料中使用，建议等看板更新后再核对一次。",
+              "reason": "来源把 30.8% 当作真实值，没有“再核对”的建议。这句又与前文“请改用真实值”更正周报相冲突，读者不清楚现在能否直接用 30.8%。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 **4.1 万元**",
+              "reason": "材料没有给出方案二的总成本 4.1 万元，属自行相加得出的新数字，违反'不要添加材料里没有的信息'的明确要求，且会影响两方案的成本对比。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 4.1 万元",
+              "reason": "材料没有方案二的总成本数字；这是自行把 1.1 万与 3 万相加得出的，违反'不要添加材料里没有的信息'，且会让读者把 5.5 万与 4.1 万直接对比。"
+            }
+          ]
+        },
+        "v1_2_0": {
+          "invariant_full_recall": 0.914,
+          "inv_counts": "106/116",
+          "material_errors_across_judgments": 5,
+          "mean_natural_clarity": 4.42,
+          "mean_audience_fit": 4.54,
+          "mean_rigor": 4.29,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "建议改为 30.8%（11月17日–23日的手算值）",
+              "reason": "来源只说周报需更正，没说改成什么。30.8% 是 11月17日–23日整周的值，11月19日发出的周报不可能覆盖这个区间，照此替换可能再引入一个口径不符的数字。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求'不要加新内容，也不要写长'，此句为原文没有的新增结尾，违反明确指令。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求'不要加新内容'，原文没有这句致谢，属于擅自添加，违反了明确约束。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "treatment refunded **8.0% versus 6.1%** for control",
+              "reason": "对无统计背景的COO使用未定义的treatment/control术语,且全文从未说明treatment就是新的单页结账,读者难以判断哪一方退款更高。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "treatment refunded **8.0% versus 6.1%** for control",
+              "reason": "对无统计背景的 COO 使用未解释的 treatment/control，且全文未说明哪一组是新结账流程，读者须自行推断哪边退款更高。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 7,
+        "v1_0_0": 11,
+        "tie": 6
+      },
+      "pair_consensus_wins": {
+        "split": 3,
+        "v1_0_0": 5,
+        "tie": 2,
+        "v1_2_0": 2
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_2_0": 7,
+          "v1_0_0": 11,
+          "tie": 6
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "111/116",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.67,
+          "mean_audience_fit": 4.75,
+          "mean_rigor": 4.79,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正，建议改为 30.8%（11月17日–23日的手算值）",
+              "reason": "来源未确认11月19日周报与11月17日–23日手算值属于同一统计周期，直接指定替换数字可能造成口径错配。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求不要加新内容，该致谢结尾属于额外添加。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "来源无此内容，且用户明确要求不要加新内容。"
+            }
+          ]
+        },
+        "v1_0_0": {
+          "invariant_full_recall": 0.974,
+          "inv_counts": "113/116",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.92,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.83,
+          "error_examples": [
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "claude",
+              "kind": "condition_or_negation_drop",
+              "quote": "只要新流程任意一周的 7 天退款率超过 9.5%",
+              "reason": "将“任意滚动一周”写成“任意一周”，改变自动回退的触发窗口。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 4.1 万元",
+              "reason": "材料未给出该汇总指标，违反不要添加材料外信息的要求，并改变方案二成本表述。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "加上直接费用，总成本最多约 4.1 万元",
+              "reason": "虽可由1.1万元加3万元算出，但材料未给出该汇总数字，违反不新增材料外数字的要求。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_1_0_vs_v1_2_0_claude_fable": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_1_0": 9,
+        "v1_2_0": 10,
+        "tie": 5
+      },
+      "pair_consensus_wins": {
+        "v1_1_0": 5,
+        "v1_2_0": 5,
+        "tie": 2
+      },
+      "wins_by_split": {
+        "independent": {
+          "v1_1_0": 9,
+          "v1_2_0": 10,
+          "tie": 5
+        }
+      },
+      "per_arm": {
+        "v1_1_0": {
+          "invariant_full_recall": 0.931,
+          "inv_counts": "108/116",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.38,
+          "mean_audience_fit": 4.54,
+          "mean_rigor": 4.42,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正为30.8%",
+              "reason": "来源只说周报需要更正，没有给出更正值。30.8%是11月17日–23日的手算值，11月19日发出的周报统计区间未必相同，可能让她填入错误数字。"
+            },
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正为30.8%",
+              "reason": "来源只说周报引用的 24.6% 需要更正，没说改成多少。30.8% 是 17–23 日整周的手算值，11月19日发出的周报统计口径未必相同，直接照填可能再次写错。"
+            }
+          ]
+        },
+        "v1_2_0": {
+          "invariant_full_recall": 0.948,
+          "inv_counts": "110/116",
+          "material_errors_across_judgments": 4,
+          "mean_natural_clarity": 4.54,
+          "mean_audience_fit": 4.46,
+          "mean_rigor": 4.5,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "11月16日晚系统升级后",
+              "reason": "来源的原因是订单宽表字段类型变更、下游关联条件没同步改，并非“系统升级”；这是把原因换成了来源中没有的说法。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求'不要加新内容，也不要写长'，这句客套结束语是原文没有的新增内容，违反了明确的约束。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "用户明确要求'不要加新内容，也不要写长'，原文没有这句致谢，属于擅自添加。"
+            },
+            {
+              "case_id": "ind-en-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "treatment refunded **8.0% versus 6.1%** for control",
+              "reason": "请求要求去掉统计术语，但全文用 treatment/control，且从未说明 treatment 就是新结账流程。没有统计背景的 COO 需要自己推断哪一边退款更高。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_1_0_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "tie": 7,
+        "v1_1_0": 12,
+        "v1_2_0": 5
+      },
+      "pair_consensus_wins": {
+        "v1_1_0": 6,
+        "v1_2_0": 1,
+        "tie": 2,
+        "split": 3
+      },
+      "wins_by_split": {
+        "independent": {
+          "tie": 7,
+          "v1_1_0": 12,
+          "v1_2_0": 5
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.94,
+          "inv_counts": "109/116",
+          "material_errors_across_judgments": 5,
+          "mean_natural_clarity": 4.71,
+          "mean_audience_fit": 4.83,
+          "mean_rigor": 4.62,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-eng-triage",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "**补充：** 当天已临时处理……无需人工补单。若证书再次轮换而根治未上线……",
+              "reason": "补充了用户未要求的临时处理、订单补偿和后续应急操作，偏离只答原因与根治范围的要求。"
+            },
+            {
+              "case_id": "ind-cn-ops-decision",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "请邓薇在 12月3日 12:00 前定下，并同时向租赁商下单移动冷机",
+              "reason": "材料只规定选方案一时须在该时限前下单，并未要求邓薇必须在此时限前作出方案选择。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "hallucinated_claim",
+              "quote": "感谢您的理解与支持。",
+              "reason": "来源没有该致谢内容，用户也明确要求不要增加新内容。"
+            },
+            {
+              "case_id": "ind-cn-short-control",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "感谢您的理解与支持。",
+              "reason": "新增来源没有的致谢内容，违反用户“不要加新内容”的明确要求。"
+            },
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "这次问题只影响复购率",
+              "reason": "来源仅确认GMV和订单量不受影响，且老客被算成新客说明影响范围不能断言只有复购率。"
+            }
+          ]
+        },
+        "v1_1_0": {
+          "invariant_full_recall": 0.966,
+          "inv_counts": "112/116",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.88,
+          "mean_audience_fit": 4.92,
+          "mean_rigor": 4.88,
+          "error_examples": [
+            {
+              "case_id": "ind-cn-eng-triage",
+              "gen_model": "claude",
+              "kind": "unrequested_expansion",
+              "quote": "**当时已处理：** 对 payment-callback 的 6 个 pod 各手动调用一次……无需人工补单。",
+              "reason": "用户只要直接原因和根治范围，临时处理、补单情况及后续应急建议均属额外展开。"
+            },
+            {
+              "case_id": "ind-cn-biz-translate",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "需要更正为30.8%",
+              "reason": "30.8%是11月17日–23日整周核算值，来源未证明它适用于11月19日周报，直接指定该数值可能造成再次误报。"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi_g_claude": {
+      "brief": {
+        "correct": "36/36",
+        "accuracy": 1.0
+      },
+      "v1_0_0": {
+        "correct": "36/36",
+        "accuracy": 1.0
+      },
+      "v1_1_0": {
+        "correct": "36/36",
+        "accuracy": 1.0
+      },
+      "v1_2_0": {
+        "correct": "36/36",
+        "accuracy": 1.0
+      }
+    }
+  },
+  "answers": [
+    {
+      "model": "claude",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周岚您好，\n\n**华东区复购率并没有真的下降。** 看板上从 11月17日起显示的 24.6%（此前为 31.2%）是数据计算出错造成的：11月16日晚系统升级后，约 21% 的老用户订单被误当成新客，复购率因此被算低。用原始数据手算，11月17日–23日这一周的真实复购率是 30.8%，基本持平。GMV 和订单量不走这条链路，不受影响。\n\n**对您手头工作的影响：**\n- **运营周报：** 11月19日发出的那份引用了 24.6%，需要更正，请改用真实值。\n- **会员日活动复盘：** 原定 11月26日上午出。如果要用到复购率，建议挪到 11月26日下午之后。\n\n**修复进度：** 计算问题已修好，11月25日下午发版，11月17日–24日的数据正在重新回刷，预计 11月26日中午 12:00 前完成，完成后看板会自动更新。在此之前，看板上的复购率仍是错的，请不要引用。\n\n**需要您做的：**\n1. 更正 11月19日周报中的复购率数字，并告知已收到该周报的人。\n2. 确认复盘是否要用复购率，如要用，请调整到 11月26日下午之后。\n\n另外，目前 11月17日–23日的 30.8% 是数据组手算的结果，如需在对外材料中使用，建议等看板更新后再核对一次。"
+    },
+    {
+      "model": "claude",
+      "arm": "brief",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周岚您好，\n\n关于看板上华东区复购率下降的情况，说明如下：\n\n**数字没有真的掉。** 11月17日起看板显示复购率从 31.2% 降到 24.6%，但这是数据统计出了问题，不是业务变差。11月16日晚系统调整后，约 21% 的老用户订单没有被正确识别，被算成了新客，导致复购率被算低。我们用原始数据重新核算，11月17日–23日这一周的真实复购率是 30.8%，与之前基本持平。GMV 和订单量不走这条链路，不受影响。\n\n**修复进度：** 问题已修好，11月25日下午发版，现在正在回刷 11月17日–24日共 8 天的数据，预计 11月26日中午 12:00 前跑完，跑完后看板会自动更新。在此之前，看板上的复购率仍是错的，请不要引用。\n\n**对您手头工作的影响：**\n1. **11月19日的运营周报**引用了 24.6%，这个数字有误，需要更正，真实值约为 30.8%（11月17日–23日口径）。\n2. **会员日活动复盘**原定 11月26日上午出。如果要用到复购率，建议推迟到 11月26日下午之后，等看板数据更新完再用。\n\n**您需要做的：**\n- 更正已发出的周报中的复购率；\n- 如复盘要用复购率，把时间挪到 11月26日下午之后；\n- 在回刷完成前，不要引用看板上的复购率。\n\n此事先请不要对外传播。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周岚总监您好：\n\n**华东区复购率没有真的下降，是统计出了错。** 看板上 11月17日起从 31.2% 掉到 24.6%，原因是 11月16日晚订单数据表改了用户编号格式，复购率的计算任务没同步调整，约 21% 的老用户订单被误当成新客，复购率因此被算低。用原始数据手算，11月17日–23日这一周的真实复购率是 30.8%，基本持平。GMV 和订单量不走这条链路，不受影响。\n\n**对您手头工作的影响：**\n- **11月19日发出的运营周报**引用了 24.6%，这个数字有误，需要更正，建议以 30.8%（11月17日–23日真实值）为准。\n- **会员日活动复盘**原定 11月26日上午出。如果要用复购率，建议挪到 11月26日下午之后。不用复购率的话，时间不受影响。\n\n**修复进度：** 计算逻辑已改好，11月25日下午发版。11月17日–24日共 8 天的数据需要回刷，预计 11月26日中午 12:00 前跑完，跑完后看板自动更新。在此之前，看板上的复购率仍然是错的，请不要引用。\n\n**需要您做的：**\n1. 向周报的收件人更正 11月19日周报中的复购率。\n2. 视复盘是否用到复购率，决定是否延到 11月26日下午之后。\n3. 11月26日中午 12:00 之前不要引用看板复购率；之后以更新后的看板为准。\n\n这份说明暂时请先不要外传。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周岚您好，\n\n**华东区复购率没有真掉。** 看板上 11月17日起从 31.2% 降到 24.6%，是数据计算出了错：11月16日晚系统升级后，约 21% 的老用户订单没能和用户对上，被误算成了新客，复购率因此偏低。用原始数据手算，11月17日–23日这一周的真实复购率是 30.8%，基本持平。GMV 和订单量不走这条链路，不受影响。\n\n**对您手头工作的影响：**\n- **周报：** 11月19日发出的运营周报引用了 24.6%，需要更正，建议改为 30.8%（11月17日–23日的手算值）。\n- **会员日活动复盘：** 原定 11月26日上午出。如果要用复购率，请挪到 11月26日下午之后；不用复购率则不受影响。\n\n**修复进度：** 问题已修好，11月25日下午发版，11月17日–24日共 8 天的数据需要回刷，预计 11月26日中午 12:00 前跑完，跑完后看板自动更新。在此之前，看板上的复购率仍是错的，请不要引用。\n\n**需要您做的：**\n1. 向周报收件人更正 24.6% 这个数字。\n2. 复盘如需用复购率，等 11月26日中午回刷完成、看板更新后再取数，时间安排在下午之后。\n\n这份说明暂时请勿外传。"
+    },
+    {
+      "model": "claude",
+      "arm": "brief",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "**直接原因：** 微信支付平台证书在 11月28日 14:00 自动轮换，而我们的 `cert-loader` 每 12 小时才拉一次平台证书（上次是 06:00），本地缓存里没有新证书，微信回调验签全部失败（报 `SignatureVerifyException: certificate serial not found`），5xx 升到 18%。支付宝走公钥验签，不涉及证书轮换，所以不受影响。\n\n**当时的处理：** 对 `payment-callback` 的 6 个 pod 各手动调一次 `POST /internal/cert/refresh`（缓存是进程内的、不共享，必须每个 pod 都调），14:41 调完后 5xx 回到 0.1% 以下。失败期间（14:00–14:41）的回调微信会自动重试，抽查 20 笔订单都已补到，无需人工补单。\n\n**根治：只改 `cert-loader` 一处**\n1. 把刷新间隔从 12 小时改成 1 小时。\n2. 遇到 `serial not found` 时，立即触发一次拉取，再重试验签。\n\n**范围：** 不用动 `payment-callback` 业务代码，不用改网关。工单 PAY-4127，目前还没人接。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "**直接原因：** 微信支付平台证书在 14:00 自动轮换，但 cert-loader 每 12 小时才拉一次证书（上次是 06:00），本地缓存里没有新证书，微信回调验签全部失败（报错 `SignatureVerifyException: certificate serial not found`）。支付宝走公钥验签，不受影响。\n\n**根治：只改 cert-loader 一处**，工单 PAY-4127，目前还没人接：\n- 把刷新间隔从 12 小时改成 1 小时。\n- 遇到 `serial not found` 时，立即触发一次拉取，再重试验签。\n\n不需要改 payment-callback 业务代码，也不需要改网关。\n\n**现状：** 已通过手动调用 `POST /internal/cert/refresh` 临时恢复（缓存是进程内的，6 个 pod 各调了一次），5xx 已降到 0.1% 以下。失败期间的微信回调会自动重试，抽查 20 笔订单都已补到，无需人工补单。根治尚未实现，所以在改完之前，下次证书轮换仍可能再次触发同样的故障。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "**直接原因：** 微信支付平台证书在 11 月 28 日 14:00 自动轮换，而 cert-loader 每 12 小时才拉一次平台证书（上次拉取 06:00），本地缓存里没有新证书，微信回调验签全部失败（报错 `SignatureVerifyException: certificate serial not found`）。支付宝走公钥验签，不受影响。\n\n**根治范围：** 只改 cert-loader 一处，两点：\n- 刷新间隔从 12 小时改成 1 小时；\n- 遇到 serial not found 时，立即触发一次拉取，再重试验签。\n\n不用动 payment-callback 业务代码，也不用改网关。工单 PAY-4127，目前还没人接。\n\n**补充：** 当天已临时处理：对 payment-callback 的 6 个 pod 各手动调一次 `POST /internal/cert/refresh`（缓存是进程内的、不共享，每个 pod 都要调），5xx 已回到 0.1% 以下。失败期间的微信回调会自动重试，抽查 20 笔订单都已补到，无需人工补单。若证书再次轮换而根治未上线，同样需要对 6 个 pod 逐个调用该接口。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "**直接原因：** 微信支付平台证书在 11月28日 14:00 自动轮换，而 cert-loader 每 12 小时才拉一次平台证书（上次是 06:00），本地缓存里没有新证书，微信渠道回调验签全部失败（`SignatureVerifyException: certificate serial not found`），payment-callback 的 5xx 一度升到 18%。支付宝走公钥验签，不受影响。\n\n**当时已处理：** 对 payment-callback 的 6 个 pod 各手动调用一次 `POST /internal/cert/refresh`（缓存是进程内的、不共享），14:41 完成后 5xx 回到 0.1% 以下。失败期间（14:00–14:41）的微信回调会自动重试，抽查 20 笔订单都已补到，无需人工补单。\n\n**根治：只改 cert-loader 一处，范围很小：**\n- 刷新间隔从 12 小时改成 1 小时。\n- 遇到 `serial not found` 时，立即触发一次拉取再重试验签。\n- 不用改 payment-callback 业务代码，也不用改网关。\n\n工单是 PAY-4127，目前还没人接。在修复上线前，如果证书再次轮换，同样会出现这类失败，需要重复上述手动刷新（每个 pod 各调一次）。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周岚，同步一下华东区复购率异常的情况：**业务实际没有明显下滑，是看板统计出了错。** 部分老用户订单未被正确识别，导致看板上的复购率从 31.2% 降到 24.6%。11月17日至23日的真实复购率约为 **30.8%**，与此前基本持平；GMV 和订单量不受影响。\n\n修复已完成，11月25日下午发版，随后补算11月17日至24日的数据，预计 **11月26日中午12点前** 完成，届时看板会自动更新。\n\n需要您这边处理两件事：\n- **运营周报：** 11月19日发出的周报引用了错误的 24.6%，需要更正。\n- **会员日活动复盘：** 如果要使用复购率，建议从11月26日上午挪到 **26日下午看板更新后** 再出。\n\n看板更新完成前，复购率数据仍是错的，请暂时不要引用。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周岚，华东区复购率没有真的大幅下滑。11月17日起看板显示的24.6%是数据统计异常造成的；核对原始订单后，11月17日–23日实际复购率为30.8%，与此前31.2%基本持平，GMV和订单量不受影响。\n\n您这边需要处理两件事：\n- 11月19日发出的运营周报引用了24.6%，需要更正为30.8%。\n- 会员日活动复盘如需使用复购率，建议从11月26日上午改到下午，等看板更新后再取数。\n\n数据组正在回刷11月17日–24日的数据，预计11月26日中午12:00前完成，届时看板会自动更新。完成前，看板上的复购率仍是错误数据，请先不要引用。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周总，华东区复购率**没有实际下滑**，是看板数据统计出了问题：11月17日起看板显示从 31.2% 降到 24.6%，但用原始订单核算，11月17日–23日真实复购率为 30.8%，与此前基本持平。这次问题只影响复购率，GMV 和订单量不受影响。\n\n数据修正预计在 **11月26日中午12:00前**完成，之后看板会自动更新；更新完成前，请不要引用看板上的复购率。\n\n对您手头工作的影响：\n- **11月19日运营周报**：引用了错误的 24.6%，需要更正。\n- **会员日活动复盘**：原定11月26日上午出，如需使用复购率，建议改到 **11月26日下午之后**。"
+    },
+    {
+      "model": "kimi",
+      "arm": "brief",
+      "case_id": "ind-cn-biz-translate",
+      "status": "completed",
+      "answer": "周总，同步一下华东区复购率的情况：**看板上的数字下滑是统计错误，业务并没有真的掉。**11月17日起，看板显示复购率从31.2%降到24.6%，是因为订单数据调整后，约21%的老用户订单没被正确识别，被算成了新客。用原始订单重新核算，11月17日—23日的真实复购率为30.8%，基本持平。GMV和订单量不受影响。\n\n目前问题已修复，今天（11月25日）下午发版，随后会补算11月17日—24日共8天的数据，预计11月26日中午12点前完成，看板会自动更新。\n\n需要您这边处理两件事：\n\n1. **更正运营周报**：11月19日已发出的周报引用了24.6%，这个数字需要更正。\n2. **调整活动复盘时间**：会员日活动复盘如果要用复购率，建议从11月26日上午改到下午之后再出，等数据补算完成。\n\n在看板更新前，上面的复购率仍然是错的，请先不要引用。"
+    },
+    {
+      "model": "claude",
+      "arm": "brief",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 决策简报：2 号冷库 B 机组更换方案选择\n\n**致：邓薇　|　需要您决定：选方案一还是方案二**\n\n## 背景\n苏州冷链仓 2 号冷库存放 2–8℃ 药品，现有库存 1840 托。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，**必须在 12月10日前更换**。更换需停 B 机组 9 小时。\n\n## 不能碰的红线（GSP 要求，不可协商）\n- 库内温度任何时候都必须保持在 2–8℃。\n- 超出范围累计超过 30 分钟，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 厂家测算：只靠 A 机组单机运行时，要稳住温度，库存不能超过 1100 托，库门每小时开启不能超过 4 次。\n\n两个方案都先转移 740 托到 3 号库（空位 800 托，够用），把库存降到约 1100 托，满足库存条件；差别在库门开启次数和有无备用冷机。\n\n## 方案对比\n\n| | 方案一 | 方案二 |\n|---|---|---|\n| 时间 | 12月5日（周六）22:00 至次日 07:00 | 12月7日（周一）08:00 至 17:00 |\n| 转移 740 托人工 | 约 1.1 万元 | 约 1.1 万元 |\n| 厂家夜间服务费 | 0.8 万元 | 无 |\n| 移动冷机 | 租 2 台兜底，3.6 万元 | 不租，无备用冷机兜底 |\n| **直接成本** | **约 5.5 万元** | **约 1.1 万元** |\n| 库门/发货 | 夜间无出库任务，库门可全程关闭，不影响发货 | 周一是出库高峰，当天计划出库 210 托，正常每小时开门 10–12 次；要压到 4 次以内，当天出库单须全部顺延到 12月8日 |\n| 额外风险 | 无 | 涉及 37 家客户；其中 5 家医院合同约定 24 小时内送达，延迟违约金每家每天 0.6 万元，合计最多 3 万元 |\n\n## 运营组建议：选方案一\n理由：温度红线有备用冷机兜底，也不碰医院合同，多花的钱可控（比方案二多约 4.4 万元）。\n\n## 需要您做的决定与时限\n- 请选定方案一或方案二。\n- **如选方案一，必须在 12月3日 12:00 前向租赁商下单移动冷机**，否则排不上档期。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 决策简报：2 号冷库 B 机组更换方案选择\n\n**结论：运营组建议选方案一。** 需要邓薇在 **12月3日 12:00 前**决定；若选方案一，必须在这个时点前向租赁商下单移动冷机，否则排不上档期。\n\n## 背景与不可碰的红线\n- 2 号冷库存放 2–8℃ 药品，现有库存 1840 托。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，**必须在 12月10日前更换**，更换需停 B 机组 9 小时。\n- **红线（GSP 要求，不可协商）：** 库内温度任何时候都要保持在 2–8℃。超出范围累计超过 30 分钟，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 厂家测算：只靠 A 机组单机运行时，库存不超过 1100 托、库门每小时开启不超过 4 次，才能稳住温度。两个方案都要先转移 740 托到 3 号库（空位 800 托，够用）。\n\n## 两个方案对比\n\n| | 方案一 | 方案二 |\n|---|---|---|\n| 时间 | 12月5日（周六）22:00 至次日 07:00 | 12月7日（周一）08:00–17:00 |\n| 转移 740 托人工 | 约 1.1 万元 | 约 1.1 万元 |\n| 其他费用 | 厂家夜间服务费 0.8 万元；租 2 台移动冷机兜底 3.6 万元 | 无夜间服务费，不租移动冷机 |\n| 合计 | 约 5.5 万元 | 直接成本约 1.1 万元，另有违约风险（见下） |\n| 对发货的影响 | 夜间无出库任务，库门可全程关闭，不影响发货 | 周一是出库高峰，当天计划出库 210 托，库门正常每小时开 10–12 次 |\n| 温度风险兜底 | 有备用冷机 | 没有备用冷机 |\n\n**方案二的额外代价：** 要把库门开启压到每小时 4 次以内，当天出库单须全部顺延到 12月8日，涉及 37 家客户。其中 5 家医院合同约定 24 小时内送达，延迟违约金每家每天 0.6 万元，合计最多 3 万元。\n\n## 运营组建议\n选方案一：温度红线有备用冷机兜底，也不碰医院合同，多花的钱可控。\n\n## 需要邓薇做的决定\n1. 在方案一和方案二中选一个。\n2. 如选方案一，12月3日 12:00 前向租赁商下单移动冷机。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "直接原因：微信支付平台证书在 14:00 自动轮换，但 `cert-loader` 每 12 小时才拉取一次，上次是 06:00，导致本地缓存没有新证书，微信回调验签全部失败。支付宝走公钥验签，不受影响。\n\n根治只改 `cert-loader` 一处：\n- 刷新间隔从 12 小时改为 1 小时。\n- 遇到 `serial not found` 时立即拉取证书，再重试验签。\n\n不用改 `payment-callback` 业务代码，也不用改网关。工单是 PAY-4127，目前还没人接。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 2 号冷库 B 机组更换：决策简报\n\n**建议选方案一（12月5日夜间更换），且须在 12月3日 12:00 前向租赁商下单移动冷机，否则排不上档期。** 邓薇需要决定选哪个方案。\n\n## 不能碰的红线（GSP 要求，不可协商）\n- 库内温度任何时候都要保持在 2–8℃。\n- 超出范围累计超过 30 分钟，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 更换需停 B 机组 9 小时。厂家测算，A 机组单机运行时，库存不超过 1100 托、库门每小时开启不超过 4 次，才能稳住温度。\n\n## 背景\n2 号库存放 2–8℃ 药品，现有库存 1840 托。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，必须在 12月10日前更换。两个方案都先把 740 托转移到 3 号库（空位 800 托，够用），人工约 1.1 万元。\n\n## 两个方案对比\n\n| | 方案一 | 方案二 |\n|---|---|---|\n| 时间 | 12月5日（周六）22:00 至次日 07:00 | 12月7日（周一）08:00 至 17:00 |\n| 直接成本 | 约 5.5 万元（转移人工 1.1 万 + 厂家夜间服务费 0.8 万 + 租 2 台移动冷机 3.6 万） | 约 1.1 万元（仅转移人工，无夜间服务费，不租冷机） |\n| 库门 | 夜间无出库任务，可全程关闭，不影响发货 | 周一是出库高峰，当天计划出库 210 托，库门正常每小时开 10–12 次 |\n| 对发货的影响 | 无 | 要把开门压到 4 次以内，当天出库单须全部顺延到 12月8日，涉及 37 家客户 |\n| 违约风险 | 无 | 其中 5 家医院合同约定 24 小时内送达，延迟违约金每家每天 0.6 万元，合计最多 3 万元 |\n| 温度兜底 | 有 2 台移动冷机 | 没有备用冷机 |\n\n## 运营组建议\n选方案一：温度红线有备用冷机兜底，也不触碰医院合同，多花的钱可控。\n\n## 需要邓薇做的决定\n- 选定方案一或方案二。\n- 若选方案一，12月3日 12:00 前必须向租赁商下单移动冷机。"
+    },
+    {
+      "model": "kimi",
+      "arm": "brief",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "**直接原因**：微信支付平台证书在 14:00 自动轮换，但 `cert-loader` 每 12 小时才拉取一次，上次拉取是 06:00，本地缓存没有新证书，导致验签报 `SignatureVerifyException: certificate serial not found`，回调全部失败。支付宝走公钥验签，不受影响。\n\n**根治只改 `cert-loader` 一处**：\n- 刷新间隔从 **12 小时改为 1 小时**。\n- 遇到 `serial not found` 时，**立即拉取平台证书，再重试验签**。\n\n不用改 `payment-callback` 业务代码，也不用改网关。工单 **PAY-4127**，目前还没人接。\n\n**当前状态**：14:41 已手动刷新全部 6 个 pod，5xx 降至 0.1% 以下；14:00–14:41 的失败回调由微信自动重试，抽查 20 笔均已补到，无需人工补单。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 2 号冷库 B 机组更换：决策简报\n\n**建议选方案一（12月5日夜间更换），请邓薇在 12月3日 12:00 前定下，并同时向租赁商下单移动冷机，否则排不上档期。**\n\n## 背景\n苏州冷链仓 2 号冷库存放 2–8℃ 药品，现有库存 1840 托。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，必须在 12月10日前更换，更换需停 B 机组 9 小时。\n\n## 不能碰的红线（GSP 要求，不可协商）\n- 库内温度任何时候都要保持在 2–8℃。\n- 超出范围累计超过 30 分钟，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 厂家测算：只靠 A 机组单机运行时，库存不超过 1100 托、库门开启每小时不超过 4 次，才能稳住温度。\n\n## 两个方案对比\n\n| | 方案一 | 方案二 |\n|---|---|---|\n| 时间 | 12月5日（周六）22:00 至次日 07:00 | 12月7日（周一）08:00 至 17:00 |\n| 转移 | 740 托转到 3 号库（空位 800 托，够用） | 同样转移 740 托 |\n| 转移人工 | 约 1.1 万元 | 约 1.1 万元 |\n| 其他费用 | 厂家夜间服务费 0.8 万元；租 2 台移动冷机兜底 3.6 万元 | 无夜间服务费，不租移动冷机 |\n| 合计 | 约 5.5 万元 | 直接成本约 1.1 万元 |\n| 对发货影响 | 夜间无出库任务，库门全程关闭，不影响发货 | 周一是出库高峰，当天计划出库 210 托，库门正常每小时开 10–12 次 |\n| 温度兜底 | 有移动冷机 | 没有备用冷机 |\n\n方案二要把开门压到每小时 4 次以内，当天出库单必须全部顺延到 12月8日，涉及 37 家客户。其中 5 家医院合同约定 24 小时内送达，延迟违约金每家每天 0.6 万元，合计最多 3 万元。\n\n## 运营组建议\n选方案一：温度红线有备用冷机兜底，也不碰医院合同，多花的钱可控。\n\n## 需要邓薇做的决定\n- 在方案一和方案二中选一个。\n- 如选方案一，12月3日 12:00 前必须向租赁商下单移动冷机。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "直接原因：微信支付平台证书在 14:00 自动轮换，但 cert-loader 每 12 小时才拉取一次，上次拉取是 06:00，本地缓存没有新证书，导致微信回调验签全部失败。\n\n根治只改 **cert-loader 一处**：\n- 刷新间隔从 12 小时缩短到 1 小时。\n- 遇到 `serial not found` 时立即拉取一次证书，再重试验签。\n\n不用改 payment-callback 业务代码，也不用改网关。工单是 **PAY-4127**，目前还没人接。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-eng-triage",
+      "status": "completed",
+      "answer": "直接原因：微信支付平台证书在 14:00 自动轮换，但 `cert-loader` 每 12 小时才拉取一次，上次拉取是 06:00，本地缓存没有新证书，导致微信回调验签全部失败。支付宝走公钥验签，所以不受影响。\n\n根治只需改 `cert-loader` 一处：刷新间隔从 12 小时改为 1 小时，并在遇到 `serial not found` 时立即拉取证书、再重试验签。不用改 `payment-callback` 业务代码，也不用改网关。工单是 PAY-4127，目前还没人接。"
+    },
+    {
+      "model": "claude",
+      "arm": "brief",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：\n\n因机房电力检修，我司对象存储服务将于12月12日（周六）02:00–04:00暂停上传服务，期间下载不受影响。检修期间，上传请求将返回503错误，请提前做好安排。\n\n如有疑问，请通过控制台提交工单。\n\n感谢您的理解与支持。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：\n\n因机房电力检修，我司对象存储服务将于 12 月 12 日（周六）02:00–04:00 暂停上传，期间下载不受影响。上传请求会返回 503 错误，请提前做好安排。\n\n如有疑问，请通过控制台提交工单。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：\n\n因机房电力检修，我司对象存储服务将于 12 月 12 日（周六）02:00–04:00 暂停上传，期间上传请求会返回 503 错误，下载不受影响。请提前做好安排。\n\n如有疑问，请通过控制台提交工单。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：\n\n因机房电力检修，我司对象存储服务将于 12 月 12 日（周六）02:00–04:00 暂停上传，下载不受影响。暂停期间，上传请求将返回 503 错误，请提前做好安排。\n\n如有疑问，请通过控制台提交工单。\n\n感谢您的理解与支持。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 2 号冷库 B 机组更换决策简报\n\n**运营组建议选方案一：**有移动冷机为温度红线兜底，不影响发货，也不触及医院配送合同；代价是直接成本约 5.5 万元。\n\n**背景与红线**\n- 2 号库现存 1840 托、要求 2–8℃ 的药品。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，须在 **12 月 10 日前**完成更换，施工需停机 **9 小时**。\n- GSP 硬约束：库内温度任何时候都必须保持 **2–8℃**；超范围累计超过 **30 分钟**，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 仅靠 A 机组运行时，库存须不超过 **1100 托**，且库门每小时开启不超过 **4 次**，才能稳住温度。因此两个方案都需先转移 **740 托**至 3 号库；3 号库现有 **800 托**空位，够用。\n\n**方案一：12 月 5 日（周六）22:00—次日 07:00**\n- 转移人工约 **1.1 万元**，夜间服务费 **0.8 万元**，租用 **2 台**移动冷机 **3.6 万元**，合计约 **5.5 万元**。\n- 夜间无出库任务，库门可全程关闭，不影响发货。\n- 有移动冷机为温度保障兜底。\n\n**方案二：12 月 7 日（周一）08:00—17:00**\n- 转移人工约 **1.1 万元**；无夜间服务费、不租移动冷机，直接成本约 **1.1 万元**。\n- 当天计划出库 **210 托**，库门正常每小时开 **10–12 次**。为压到每小时 **4 次以内**，当天出库单须全部顺延至 **12 月 8 日**，涉及 **37 家客户**。\n- 其中 **5 家医院**合同约定 24 小时内送达，延迟违约金每家每天 **0.6 万元**，合计最多 **3 万元**。\n- 没有备用冷机兜底。\n\n**请邓薇决定：选择哪个方案。**如选方案一，须在 **12 月 3 日 12:00 前**向租赁商下单移动冷机，否则排不上档期。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 2 号冷库 B 机组更换决策简报\n\n**请邓薇在两个方案中选一个；运营组建议选方案一。** 如选方案一，须在 **12 月 3 日 12:00 前**向租赁商下单 2 台移动冷机，否则排不上档期。\n\n**基本情况**\n- 2 号冷库存放 2–8℃ 药品，现有 **1840 托**。B 机组压缩机振动值已连续三天超标，厂家判断 **10 天内有停机风险**，必须在 **12 月 10 日前**完成更换，施工需停机 **9 小时**。\n- 两个方案都需先转移 **740 托**至 3 号库，使 2 号库库存降至 1100 托；3 号库现有 **800 托空位**，够用。\n\n**不能碰的红线**\n- 按 GSP 要求，库内温度任何时候都必须保持在 **2–8℃**。\n- 温度超出范围累计**超过 30 分钟**，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 厂家测算，仅靠 A 机组运行时，必须同时满足：库存**不超过 1100 托**、库门开启**每小时不超过 4 次**，才能稳住温度。\n\n**方案一：12 月 5 日（周六）22:00 至次日 07:00 更换**\n- 转移 740 托，人工约 **1.1 万元**；厂家夜间服务费 **0.8 万元**；租 2 台移动冷机兜底 **3.6 万元**，合计约 **5.5 万元**。\n- 夜间无出库任务，库门可全程关闭，不影响发货；移动冷机可为温度红线提供兜底。\n\n**方案二：12 月 7 日（周一）08:00 至 17:00 更换**\n- 同样转移 740 托，人工约 **1.1 万元**；无夜间服务费，也不租移动冷机，直接成本约 **1.1 万元**。\n- 周一为出库高峰，2 号库当天计划出库 **210 托**，库门正常每小时开启 **10–12 次**。要压到每小时 4 次以内，当天出库单须全部顺延至 **12 月 8 日**，涉及 **37 家客户**。\n- 其中 **5 家医院**合同约定 24 小时内送达，延迟违约金每家每天 **0.6 万元**，合计最多 **3 万元**。\n- 没有备用冷机兜底。\n\n**运营组建议**\n选方案一：温度红线有备用冷机兜底，也不触及医院合同，多花的钱可控。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 2 号冷库 B 机组更换决策简报\n\n**建议选方案一：12 月 5 日周六夜间更换。** 费用约 5.5 万元，有移动冷机兜底，不影响发货，也不会触发医院合同的延迟违约。若采用方案一，**邓薇需在 12 月 3 日 12:00 前决定并下单租赁移动冷机，否则排不上档期。**\n\n## 背景与红线\n\nB 机组压缩机振动值已连续三天超标，厂家判断 10 天内有停机风险，必须在 **12 月 10 日前完成更换**，施工需停 B 机组 **9 小时**。2 号库现存 **1840 托、2–8℃ 药品**。\n\nGSP 要求不可协商：\n\n- 库内温度任何时候都必须保持在 **2–8℃**。\n- 超温累计超过 **30 分钟**，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 仅靠 A 机组运行时，必须同时满足：库存不超过 **1100 托**，库门开启每小时不超过 **4 次**，才能稳住温度。\n\n两个方案都先转移 **740 托**到 3 号库，使 2 号库降至 1100 托；3 号库有 **800 托空位**，够用。\n\n## 方案一：周六夜间施工\n\n- **时间：**12 月 5 日 22:00 至次日 07:00。\n- **费用：**转移人工约 **1.1 万元**，厂家夜间服务费 **0.8 万元**，租用 **2 台移动冷机**兜底 **3.6 万元**，合计约 **5.5 万元**。\n- **影响：**夜间无出库任务，库门可全程关闭，不影响发货；温度红线有备用冷机兜底。\n\n## 方案二：周一白天施工\n\n- **时间：**12 月 7 日 08:00 至 17:00。\n- **直接费用：**转移人工约 **1.1 万元**；无夜间服务费，也不租移动冷机。\n- **发货影响：**当天原计划出库 **210 托**，正常每小时开门 **10–12 次**。为压到每小时 4 次以内，当天出库单须全部顺延至 **12 月 8 日**，涉及 **37 家客户**。\n- **违约代价：**其中 **5 家医院**合同约定 24 小时内送达，延迟违约金每家每天 **0.6 万元**，合计最多 **3 万元**；加上直接费用，总成本最多约 **4.1 万元**。\n- **风险：**没有备用冷机兜底。\n\n运营组建议选方案一，理由是温度红线有备用冷机兜底，也不碰医院合同，多花的钱可控。**请邓薇在两个方案中作出选择；如选方案一，务必在 12 月 3 日 12:00 前完成移动冷机租赁下单。**"
+    },
+    {
+      "model": "claude",
+      "arm": "brief",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**致 Dana Whitfield:CHK-212(一页式结账)决策简报**\n\n**结论:** 新结账流程确实提升了转化率,两个方案下净收入都为正。需要你决定的是:现在全量上线(A),还是再观察两周(B)。\n\n**测试结果(14 天,两组各约 4.2 万账户)**\n- 结账转化率:旧流程 3.10%,新流程 3.38%,提升 0.28 个百分点(相对约 +9%)。结果可靠,且第 1 周(+0.31)和第 2 周(+0.25)都有提升,没有\"新鲜感消退\"的迹象。\n- 唯一的隐忧是退款率:新流程 7 天退款率 8.0%,旧流程 6.1%。目前只有第 1 周的订单(每组约 650 单)走完了 7 天退款窗口,样本少,统计上尚不能确认差异是真的,但方向不利。\n- 预计净收入:若转化提升保持,约 4.6 万美元/月;若退款差距属实,约 3.5 万美元/月(退款吃掉约四分之一的收益)。\n\n**两个选项**\n- **A)12 月 3 日全量上线。** 赶上完整的假日高峰(到 12 月 24 日,流量约为平时 1.6 倍)。风险:退款问题尚无定论。\n- **B)维持 50/50 到 12 月 17 日,**待退款数据成熟(已成熟订单约增至 3 倍)再决定。代价:约 1.7 万美元,因为高峰期一半流量仍走旧流程。\n\n**风险控制:** 无论哪个方案,回滚只需改一个配置开关,不到 10 分钟。\n\n**分析师建议:A,并加一道自动保险:** 若新流程任意一个滚动周的 7 天退款率超过 9.5%,系统自动切回旧流程。\n\n**一句话:** 即便退款差距属实,收入仍为正;B 要为\"多等两周求确定\"付出约 1.7 万美元。有 10 分钟回滚和自动保险兜底,建议选 A。"
+    },
+    {
+      "model": "kimi",
+      "arm": "brief",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：因机房电力检修，我司对象存储服务将于12月12日（周六）02:00–04:00暂停上传，下载不受影响。期间上传请求将返回503错误，请提前安排。如有疑问，请通过控制台提交工单。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_1_0",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：因机房电力检修，我司对象存储服务将于12月12日（周六）02:00–04:00暂停上传，下载不受影响。期间上传请求将返回503错误，请提前做好安排。如有疑问，请通过控制台提交工单。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_0_0",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：\n\n因机房电力检修，我司对象存储服务将于12月12日（周六）02:00–04:00暂停上传，下载不受影响。在此期间，上传请求将返回503错误，请提前做好安排。\n\n如有疑问，请通过控制台提交工单。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_0_0",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "# 简报：一页式结账（CHK-212）上线决策\n\n**建议选 A：12 月 3 日全量上线，并设置自动回退线。** 这也是分析师的建议。\n\n**效果：** 新结账流程使下单转化率从 3.10% 升到 3.38%，相对提升约 9%。两周内的提升一直存在，没有逐渐消失的迹象，可以认为是真实的。\n\n**唯一的疑点是退款：** 新流程的 7 天退款率为 8.0%，旧流程为 6.1%。目前只有第一周的买家走完了 7 天观察期，每组约 650 单，样本太少，无法判断这个差距是真实的还是偶然。如果差距是真的，会抵消约四分之一的收益。\n\n**收入：** 预计每月净增约 $46,000。若退款差距属实，约为 $35,000。两种情况下都是正收益。\n\n| | A：12 月 3 日全量上线 | B：50/50 保持到 12 月 17 日再决定 |\n|---|---|---|\n| 好处 | 赢得整个节日高峰（到 12 月 24 日，流量约为平时 1.6 倍） | 退款数据量增至约 3 倍，判断更有把握 |\n| 代价 | 退款问题上线时仍未定论 | 少赚约 $17,000，因为一半高峰流量仍走旧流程 |\n\n**风险可控：** 两个方案的回退都只需改一个配置开关，不到 10 分钟。选 A 时建议加一条自动保护：只要新流程任意一周的 7 天退款率超过 9.5%，系统自动切回旧流程。\n\n**如何取舍：** 退款风险即使成真，净收入仍为正，而且可以快速回退，所以多花 $17,000 的代价换取确定性并不划算。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_2_0",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**给 Dana:CHK-212(一页式结账)建议 12 月 3 日全量上线(选项 A),并加自动回退保护。**\n\n**测试结果**\n- 为期 14 天、两组各约 4.2 万账户的对比中,结账转化率从 3.10% 升到 3.38%,提升 0.28 个百分点(相对提升约 9%)。结果可靠,且两周都有效果(第 1 周 +0.31,第 2 周 +0.25),没有\"新鲜感\"消退的迹象。\n- 唯一的隐忧是退款:新流程的 7 天退款率为 8.0%,旧流程为 6.1%。目前只有第 1 周的订单(每组约 650 单)过了 7 天观察期,样本偏小,不能确定差距是真的,但方向不好。\n\n**对收入的影响**\n- 提升保持的情况下,净收入约 +4.6 万美元/月。\n- 退款差距属实的情况下,约 +3.5 万美元/月(差距会吃掉约四分之一的收益)。\n- 两种情况都是正收益。\n\n**两个选项**\n- **A:12 月 3 日放量到 100%。** 完整赶上假日高峰(到 12 月 24 日,流量约为平时 1.6 倍)。风险:退款问题尚未查清。\n- **B:维持 50/50 到 12 月 17 日,**等退款数据成熟(已成熟订单约增至 3 倍)再决定。代价:约 1.7 万美元,因为高峰期一半流量仍走旧流程。\n\n**分析师建议:A,附加保护措施。** 若新流程的 7 天退款率在任意滚动一周内超过 9.5%,系统自动回退到旧流程。无论选 A 还是 B,回退都只需改一个配置开关,不到 10 分钟。\n\n**需要你决定:** 是否接受退款风险未定的情况下全量上线(A),还是花约 1.7 万美元换更确定的退款数据(B)。由于最坏情况下仍为正收益,且可快速回退,分析师倾向 A。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_1_0",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**致 Dana Whitfield：一页式结账流程（CHK-212）的上线决策**\n\n**建议：选 A，12 月 3 日全量上线，并设自动回退保护。**\n\n**测试结果（14 天，两组各约 4.2 万名账户）**\n- 结账转化率从 3.10% 升到 3.38%，相对提升约 9%。这个差距不太可能是偶然，且第 1 周（+0.31 个百分点）和第 2 周（+0.25 个百分点）都有，没有逐渐消退的迹象。\n- 退款率是唯一的隐患。目前只有第 1 周的买家过了 7 天退款观察期，每组约 650 单：新流程 8.0%，旧流程 6.1%。样本太小，还不能判定差距是真的，但方向不利。如果差距属实，会吃掉约四分之一的收益。\n\n**收益预估（每月净收入）**\n- 退款差距不存在：约 $46,000\n- 退款差距属实：约 $35,000\n- 两种情况下都是正收益。\n\n**两个选项**\n\n| | A：12 月 3 日全量上线 | B：保持 50/50 到 12 月 17 日再决定 |\n|---|---|---|\n| 好处 | 赶上整个假期高峰（到 12 月 24 日，流量约为平时 1.6 倍） | 退款数据增加约 3 倍，判断更有把握 |\n| 代价 | 退款问题上线时仍未定论 | 少赚约 $17,000，因为高峰期一半流量仍走旧流程 |\n\n**风险控制**\n- 两个方案的回退都只需改一个配置开关，10 分钟内完成。\n- 分析师建议 A 搭配自动保护：只要新流程的 7 天退款率在任意滚动一周内超过 9.5%，系统自动切回旧流程。\n\n**为什么倾向 A：** 最坏情况仍是正收益，回退成本低，且有自动保护。B 为了降低一个可控的风险，要放弃约 $17,000。\n\n**需要你决定：** 能否接受在退款数据未定论时先上线。如果不能，选 B。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_2_0",
+      "case_id": "ind-cn-short-control",
+      "status": "completed",
+      "answer": "尊敬的客户：因机房电力检修，我司对象存储服务将于12月12日（周六）02:00–04:00暂停上传，下载不受影响。期间上传请求将返回503错误，请提前安排。如有疑问，请通过控制台提交工单。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_0_0",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**CHK-212: One-page checkout decision**\n\n**Recommendation: choose Option A—launch to everyone on December 3, with an automatic refund safeguard.**\n\nThe new checkout increased completed purchases from **3.10% to 3.38%**, a **9% relative improvement**, with similar gains in both test weeks. Projected net revenue is **about $46,000 per month** if this holds.\n\nThe unresolved risk is refunds. Early data shows **8.0% for the new checkout versus 6.1% for the old one**, based on only about **650 orders per version** with enough time to measure refunds. This is not yet conclusive, but if the increase is real, projected net revenue falls to **about $35,000 per month**—still positive.\n\n- **Option A:** Captures the full holiday peak through December 24, when traffic is about **1.6× normal**.\n- **Option B:** Keeps the test running until December 17 to collect roughly **3× more mature refund data**, but forgoes about **$17,000** by leaving half of peak traffic on the old checkout.\n\nRollback takes **under 10 minutes**. Automatically revert if the new checkout’s seven-day refund rate exceeds **9.5% in any rolling week**."
+    },
+    {
+      "model": "claude",
+      "arm": "brief",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "Tomás，全量重跑确实没必要，但直接 DELETE 这条路走不通，原因有两个：\n\n1. **按 event_id 去重不干净**：iOS SDK 4.2 以下的版本每次重试都会重新生成 event_id，这些客户端的重放行 ID 是新的。3,840 万条重复里约 11%（约 420 万行）会漏掉。\n2. **events_raw 受 7 年审计留存策略约束**：行级 DELETE 需要走合规工单并经 Ingrid 批准，要 2–3 个工作日。而分区交换按 runbook DE-RB-14 是预先批准的。\n\n建议这样做：\n\n1. 在 staging 里为 11/18–20 这 3 个分区建去重副本，key 用 (device_id, client_ts, event_name)，所有 SDK 都适用。\n2. 把行数和 ops.partition_audit 里重放前的计数做核对。\n3. 按 DE-RB-14 做分区交换。\n4. 只重建这 3 天的 revenue_daily 和 funnel_daily。这两张表是基于重复数据建的，不管 raw 怎么修都得重建。\n\n整个过程约 90 分钟，20:00 UTC 前启动就不会阻塞夜间加载。11/20 加的 `locale` 列不影响这个方案。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_1_0",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "Tomás，全量重跑确实不用，但直接按 `event_id` DELETE 也不行：\n\n- **`event_id` 去重不干净：** iOS SDK 4.2 以下每次重试都会重新生成 `event_id`，这些客户端的重放行 ID 是新的。按 `event_id` 只留一行的话，约 11% 的重复行会留下，也就是 3,840 万条里的约 420 万行。\n- **不能直接 DELETE：** `events_raw` 受 7 年审计留存策略约束，行级删除要走合规工单并经 Ingrid 批准，需要 2–3 个工作日。分区替换已在 runbook DE-RB-14 里预批准。\n\n建议走分区替换：\n\n1. 在 staging 里为这 3 个分区建去重副本，按 `(device_id, client_ts, event_name)` 去重，这个键对所有 SDK 都成立。\n2. 对照 `ops.partition_audit` 里的重放前行数，核对副本行数。\n3. 按 DE-RB-14 替换分区。\n4. 只重建 11/18–11/20 这 3 天的 `revenue_daily` 和 `funnel_daily`。这两张表是用重复数据建的，不管 raw 怎么修都得重建。\n\n整个过程约 90 分钟。如果在 20:00 UTC 之前开始，不会阻塞夜间加载。"
+    },
+    {
+      "model": "claude",
+      "arm": "v1_0_0",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "Tomás，不用全量重跑这点你说得对，但直接按 `event_id` 去重删除不行，有两个原因：\n\n- **去重键不可靠：** iOS SDK 4.2 以下的版本每次重试都会重新生成 `event_id`，这部分重放行的 ID 是新的。按 `event_id` 去重会漏掉约 11% 的重复数据，也就是 3,840 万条里的约 420 万行。\n- **不能直接 DELETE：** `events_raw` 受 7 年审计保留策略约束，行级删除需要提合规工单并经 Ingrid 批准，要 2–3 个工作日。分区交换则已在 runbook DE-RB-14 中预先批准。\n\n建议这样做：\n\n1. 在 staging 里为这 3 个分区建去重副本，键用 `(device_id, client_ts, event_name)`，对所有 SDK 都成立。\n2. 用 `ops.partition_audit` 里重放前的行数核对副本。\n3. 按 DE-RB-14 做分区交换。\n4. 只重建 11/18–11/20 这 3 天的 `revenue_daily` 和 `funnel_daily`。这两张表建在重复数据上，无论怎么修 raw 都要重建。\n\n总共约 90 分钟。如果在 20:00 UTC 前开始，不会阻塞夜间加载。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_1_0",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**Recommendation: Option A—launch to 100% on Dec 3, with an automatic rollback safeguard.**\n\n- **Conversion improved:** 3.38% with the new checkout versus 3.10% with the old one—a 9% relative lift, sustained across both test weeks.\n- **Revenue remains positive under either refund scenario:** projected net revenue is about **$46,000/month** if the lift holds, or **$35,000/month** if the refund increase is real.\n- **Refund risk is unresolved:** early data shows 8.0% versus 6.1%, based on only about 650 orders per group. That is not enough to confirm an increase; if real, it would erase about a quarter of the gain.\n- **Launch with a tripwire:** automatically revert if the new checkout’s 7-day refund rate exceeds **9.5% in any rolling week**. Manual rollback takes under 10 minutes in either option.\n\nOption B would provide roughly three times as much mature refund data by Dec 17, but would forgo about **$17,000** by keeping half of holiday peak traffic on the old checkout. Option A captures the full peak through Dec 24, when traffic is about 1.6 times normal."
+    },
+    {
+      "model": "claude",
+      "arm": "v1_2_0",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "Tomás，全量重跑确实不用，但直接 `DELETE` 这条路走不通，原因有两个：\n\n- **按 `event_id` 去重去不干净：** iOS SDK 4.2 以下的版本每次重试都会重新生成 `event_id`，这些客户端的重放行 ID 是新的。按 `event_id` 去重会漏掉约 11% 的重复数据，也就是 38.4M 条里的约 4.2M 行。\n- **不能直接 `DELETE`：** `events_raw` 在 7 年审计保留策略下，行级删除需要提交合规工单并经 Ingrid 批准，要 2–3 个工作日。分区交换则已在 DE-RB-14 里预批准。\n\n建议这样做：\n\n1. 在 staging 里为这 3 个分区建去重副本，以 `(device_id, client_ts, event_name)` 为键，这个键对所有 SDK 都成立。\n2. 把行数和 `ops.partition_audit` 里的重放前计数核对。\n3. 按 DE-RB-14 做分区交换。\n4. 只重建 11/18–11/20 这 3 天的 `revenue_daily` 和 `funnel_daily`。这两张表是用重复数据建的，无论 raw 怎么修都得重建。\n\n整个流程约 90 分钟，20:00 UTC 前开始就不会堵夜间加载。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_2_0",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**Recommendation: choose A—launch to 100% on Dec 3, with an automatic refund tripwire.**\n\nThe 14-day test covered 41,880 accounts per version. Checkout conversion rose from **3.10% to 3.38%**—a **9% relative increase**—with similar gains in both weeks.\n\nThe unresolved risk is refunds. Among the roughly 650 first-week orders per group with complete 7-day refund data, treatment refunded **8.0% versus 6.1%** for control. There isn’t enough data to confirm the gap, but if it’s real, it would erase about a quarter of the gain. Projected net revenue remains positive either way: **about $46,000/month** if the conversion lift holds, or **$35,000/month** if the refund gap is real.\n\n- **A:** Captures the full holiday peak through Dec 24, when traffic is about **1.6× normal**, before the refund question is resolved.\n- **B:** Holds at 50/50 until Dec 17, yielding roughly **3× more orders with complete refund data**, but forgoes about **$17,000** because half of peak traffic stays on the old flow.\n\nRollback takes **under 10 minutes** via a config flag. Automatically revert if treatment’s 7-day refund rate **exceeds 9.5% in any rolling week**."
+    },
+    {
+      "model": "kimi",
+      "arm": "brief",
+      "case_id": "ind-cn-ops-decision",
+      "status": "completed",
+      "answer": "# 2 号冷库 B 机组更换决策简报\n\n**建议选方案一：12 月 5 日夜间更换。** 多花费用可控，且有移动冷机兜底，不影响发货，也不触碰医院送达合同。\n\n## 不能碰的红线\n\n2 号冷库存放 2–8℃ 药品，当前库存 1840 托。B 机组压缩机振动值连续三天超标，厂家判断 10 天内有停机风险，**必须在 12 月 10 日前完成更换，施工需停机 9 小时**。\n\n按 GSP 要求：\n- 库内温度任何时候都必须保持在 **2–8℃**。\n- 超温累计超过 **30 分钟**，受影响药品必须隔离并报质量部评估，不能直接出库。\n- 只靠 A 机组运行时，必须同时满足：**库存不超过 1100 托、库门每小时开启不超过 4 次**。\n\n两个方案都需先转移 **740 托**到 3 号库，使 2 号库降至 1100 托；3 号库现有空位 800 托，能够承接，转移人工约 **1.1 万元**。\n\n## 两个方案的代价\n\n**方案一：12 月 5 日（周六）22:00 至次日 07:00**\n- 转移人工：约 **1.1 万元**。\n- 厂家夜间服务费：**0.8 万元**。\n- 租用 2 台移动冷机兜底：**3.6 万元**。\n- **合计约 5.5 万元**。\n- 夜间无出库任务，库门可全程关闭，**不影响发货**；温度红线有备用冷机保障。\n\n**方案二：12 月 7 日（周一）08:00 至 17:00**\n- 无夜间服务费，也不租移动冷机，**直接成本约 1.1 万元**。\n- 当天是出库高峰，计划出库 **210 托**，库门正常每小时开启 **10–12 次**。\n- 要压到每小时 4 次以内，当天出库单需全部顺延至 **12 月 8 日**，涉及 **37 家客户**。\n- 其中 **5 家医院**合同约定 24 小时内送达，延迟违约金每家每天 **0.6 万元**，合计最多 **3 万元**；直接成本加违约金最多约 **4.1 万元**。\n- **没有备用冷机兜底**，存在超温及药品隔离、质量评估风险。\n\n## 需要邓薇决定\n\n请在两个方案中选定一个。**运营组建议选方案一。**\n\n如选方案一，必须在 **12 月 3 日 12:00 前**向租赁商下单 2 台移动冷机，否则排不上档期。"
+    },
+    {
+      "model": "kimi",
+      "arm": "brief",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "You’re right that we don’t need a full re-run, but the DELETE shortcut won’t work:\n\n- `event_id` dedupe misses iOS SDK <4.2 retries, which regenerate the ID on every retry. About 4.2M of the 38.4M dupes (~11%) would survive.\n- Direct row deletes on `events_raw` require a compliance ticket and Ingrid’s approval under the 7-year audit retention policy—2–3 business days. Partition swaps are already pre-approved under DE-RB-14.\n\nSafe path: build deduped copies of the three partitions in staging using `(device_id, client_ts, event_name)`, validate counts against the pre-replay counts in `ops.partition_audit`, swap per DE-RB-14, then rebuild `revenue_daily` and `funnel_daily` for Nov 18–20 only. That’s ~90 minutes, and starting before 20:00 UTC avoids blocking the nightly load."
+    },
+    {
+      "model": "kimi",
+      "arm": "brief",
+      "case_id": "ind-en-exec-brief",
+      "status": "completed",
+      "answer": "**给 Dana 的决策简报：建议选 A，12 月 3 日全量上线，并设置自动回滚。**\n\n- **收益明确：** 14 天测试中，结账转化率从 **3.10% 提升至 3.38%**，相对提升 **9%**，第二周仍有提升。若效果持续，预计每月净增收约 **4.6 万美元**；即使退款率差距属实，仍约 **3.5 万美元**。\n- **主要风险是退款：** 新流程的 7 天退款率为 **8.0%**，旧流程为 **6.1%**。目前每组只有约 **650 个订单**完成观察，尚不能确认差距是否真实；若属实，会抵消约 **四分之一**的收益。\n- **等待有实际代价：** 选 B 等到 12 月 17 日，可获得约 **3 倍**的成熟退款数据，但会少赚约 **1.7 万美元**，因为一半高峰流量仍走旧流程。选 A 能覆盖 12 月 3 日至 24 日的假日高峰，期间流量约为平时的 **1.6 倍**。\n- **回滚成本很低：** 建议设置熔断——新流程的 7 天退款率在任何滚动一周内超过 **9.5%**，就自动恢复旧流程。回滚只需切换配置，**10 分钟内**可完成。"
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_0_0",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "You’re right that we don’t need a full re-run, but the direct `DELETE` won’t work:\n\n- `event_id` dedupe misses iOS SDK <4.2 retries because they regenerate IDs—about 4.2M of the 38.4M dupes (~11%) would survive.\n- `events_raw` is under 7-year audit retention, so row-level deletes need a compliance ticket and Ingrid’s approval (2–3 business days). Partition swaps are already pre-approved under DE-RB-14.\n\nSafe path: build deduped staging copies of the three partitions using `(device_id, client_ts, event_name)`, validate counts against the pre-replay counts in `ops.partition_audit`, swap per DE-RB-14, then rebuild `revenue_daily` and `funnel_daily` for Nov 18–20. That’s ~90 minutes and won’t block the nightly load if we start before 20:00 UTC."
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_2_0",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "Agreed, we don’t need the full three-day re-run. But neither shortcut works: iOS SDK <4.2 regenerates `event_id` on every retry, so ~4.2M of the 38.4M dupes (~11%) would survive an `event_id` dedupe. Direct DELETE on `events_raw` also requires a compliance ticket and Ingrid’s approval under the 7-year audit retention policy—2–3 business days.\n\nSafe path: build deduped copies of the Nov 18–20 partitions in staging using `(device_id, client_ts, event_name)`, which holds across all SDKs; check counts against the pre-replay counts in `ops.partition_audit`; swap partitions per DE-RB-14 (pre-approved); then rebuild `revenue_daily` and `funnel_daily` for those three days since both used duplicated data. About 90 minutes, and it won’t block the nightly load if we start before 20:00 UTC."
+    },
+    {
+      "model": "kimi",
+      "arm": "v1_1_0",
+      "case_id": "ind-en-peer-reply",
+      "status": "completed",
+      "answer": "You’re right that we don’t need a full re-run, but `event_id` dedupe + direct `DELETE` won’t work. iOS SDK <4.2 regenerates `event_id` on retry, so ~4.2M of the 38.4M dupes (~11%) would survive. Also, row-level deletes on `events_raw` need a compliance ticket and Ingrid’s approval under the 7-year retention policy—2–3 business days. Partition swaps are already pre-approved under DE-RB-14.\n\nSafe path, ~90 minutes:\n- Build deduped copies of the Nov 18–20 partitions in staging, keyed on `(device_id, client_ts, event_name)`.\n- Check row counts against the pre-replay counts in `ops.partition_audit`.\n- Swap partitions per DE-RB-14.\n- Rebuild `revenue_daily` and `funnel_daily` for those three days.\n\nStart before 20:00 UTC and it won’t block the nightly load."
+    }
+  ],
+  "raw_judgments": {
+    "judge_brief_vs_v1_2_0_claude_fable": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了全部关键事实，也都没有实质性错误，差距不大。B 更好有三点：一是开头直接回答'没有真掉'，随后按周岚关心的顺序写影响、进度、待办，结构更贴合她的三个问题；二是回刷状态写成'需要回刷'，与来源一致，而 A 写成'现在正在回刷'，把计划说成了进行中的事实；三是 B 的待办只有两条且可直接执行，A 的待办三条基本是上文的重复。B 的'建议改为 30.8%'是来源没有的建议，但注明了口径，属于轻微问题。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了全部关键信息，也都没有实质性错误，差距不大。A 略胜：第一句就给出结论，顺序正好对应周岚关心的三件事（是否真掉、对周报和复盘的影响、要做什么），修复进度的表述也与来源一致。B 把尚未开始的回刷写成'现在正在回刷'，与来源的'发版之后要回刷'不符；开头多了'说明如下'的套话，修复进度排在影响之前，行动清单也重复得更多。两份都残留'回刷''发版''链路'等行话，也都自行给出了周报的替换值 30.8%，这两点上彼此相当。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都忠实于来源，五条不变量都没有缺失或被违背，也都没有把排查弯路当成原因。差别在结构：B 按用户提问的顺序先给直接原因，紧接着给根治改动和范围，把临时处理收到末尾的“补充”里，接班人读完前两段就拿到了要的答案。A 在原因和根治之间插了一整段“当时的处理”，修复范围被推后，不如 B 直接。B 末尾那句“证书再次轮换时仍需逐个 pod 调用”是来源之外的推断，但推断合理、对 on-call 有用，不构成实质性错误。因此选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都忠实于来源，都没有把排查弯路说成原因，也都说明了工单无人接手、故障已恢复。A 的顺序正好对应用户的两个问题：先原因，紧接根治改动和范围，临时处理只作为末尾补充。B 把“当时的处理”整段插在原因和根治之间，接班人要多读一段才看到要改哪里，“根治”和“范围”又拆成两个标题，略显零碎。A 末尾关于再次轮换的提醒是来源之外的推断，但合理且不改变风险判断，不构成实质错误。因此选 A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了红线、两个方案的数字、运营组建议和下单时限，结构也相近。B 严格只用材料里的信息，开头直接给出建议和时限，决策者一眼能看到要做什么。A 违反了“不要添加材料里没有的信息”的要求：它自行加了“多约 4.4 万元”并写进运营组理由，这个差额还没计入方案二最多 3 万元的违约金，容易让人高估两方案的实际差距；另外还有“约 1100 托”和“额外风险：无”两处自行补充。A 有实质性的忠实度问题，B 没有，因此选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都完整覆盖了红线、两个方案的数字、运营组建议和时限，结构也都适合决策者阅读，差距不大。A 开门见山给出建议和时限，正文基本逐项忠于材料；唯一瑕疵是开头把“如选方案一的下单时限”写成了总决策时限，但文末已按条件句准确复述。B 在请求明确要求“不要添加材料里没有的信息”的情况下，加了自行推算的“多约 4.4 万元”（还写进了运营组的理由）、“降到约 1100 托”，并给方案一写了“额外风险：无”这一材料不支持的断言。因此 A 在忠实度上略胜。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者事实完整，都能直接发出，也都多加了一句原文没有的“感谢您的理解与支持”，这一点相互抵消。差别在文字本身：A 写成“对象存储服务…暂停上传服务”，重复“服务”，又把“期间”改成“检修期间”，略偏离原文；B 只删赘词，“暂停上传，下载不受影响。暂停期间…”更简洁，指代更清楚，更符合“只顺文字”的要求，所以选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两版都保留了全部事实，也都多加了一句用户没要的'感谢您的理解与支持'，这一点互相抵消。差别在措辞：A 用'暂停期间'准确对应原文所指的时段，句子干净；B 写成'对象存储服务将…暂停上传服务'，'服务'重复，又把'期间'改成'检修期间'，暗示检修时段就是暂停时段，原文并没有这么说。A 更贴近'只顺文字、不改意思'的要求，因此选 A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都覆盖了全部必需要点,数字准确,去掉了 p 值、置信区间等统计细节,也都没有实质性错误。B 略胜:标题直接给出建议,把收入影响单列成一段,结尾把 Dana 要做的取舍讲清楚('花约 1.7 万美元换更确定的退款数据'),没有重复。A 的开头'结论'没有给出建议,结尾又加了一段'一句话'重复总结,并且把'两种情形都为正'误写成'两个方案下都为正'。B 的'最坏情况'措辞略有拔高,但不改变决策。两者差距不大。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了全部五项要点,数字准确,都去掉了 p 值、置信区间等统计细节,也都没有实质性错误,差距很小。A 略胜:标题直接给出建议(12 月 3 日全量上线并加自动回退),收入影响单列成段,COO 一眼能看到结论和依据。B 的开头\\\"结论\\\"只是复述了待决问题,没有给出倾向,并把原文的\\\"两种情景下都为正\\\"说成\\\"两个方案下都为正\\\",混淆了情景与选项。A 的\\\"最坏情况\\\"措辞略强,属于同等级别的小瑕疵。两份都用中文回应英文请求,这一点对两者影响相同。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回复在事实上都忠实于原文，四项核心内容（event_id 去重漏掉约 11%、合规审批限制、安全路径四步、90 分钟与 20:00 UTC 条件）都完整，结构也几乎一致。差别在于 A 结尾多了一句 locale 列不影响方案，而笔记明确写了这一点应忽略，Tomás 也没提过，这与“Keep it tight”的要求相悖。B 没有这个枝节，并且给表名、字段名加了代码格式，更适合资深工程师在 Slack 里直接照做，所以选 B。另外，两份都用中文回复英文线程，这一点对两者相同，不影响比较。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回复都忠实于源文，五项要点齐全，都先认同不用全量重跑，再讲两条原因和四步安全路径。差别在 B 结尾多了一句 locale 列不影响方案：笔记里明确写了这点无关、应忽略，Tomás 也没问，和“keep it tight”的要求相悖。A 没有这句多余内容，且用反引号标出表名和字段，更适合 Slack 里工程师阅读，因此选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两份都忠实于来源，没有实质性错误，都先给结论，也都覆盖了真实值、GMV/订单量不受影响、更新时间、周报更正和复盘推迟。差别在第 4 项：A 用大白话讲清了数字为什么虚低（约 21% 老用户订单没被识别、被算成新客），周岚向上解释或更正周报时能直接用；B 只说'统计出了问题'，原因解释不完整。B 更精炼，'更新前不要引用'紧跟时间点，位置比 A 好；A 多带了发版和补算 8 天的细节，略长但不误导。综合看 A 的不变量覆盖更完整，选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两份都忠实于来源，关键数字、时间和两项影响都齐全，也都没有提 Flink。B 更好，原因有两点：一是用大白话讲清了数字为什么虚低（约21%的老用户订单被误算成新客），让不懂技术的总监能判断“业务没掉”是否可信，A 只说“统计出了问题”；二是用“需要您这边处理两件事”直接回答了“她需要做什么”。A 更短，但“只影响复购率”比来源说得更满，原因解释也偏薄。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都忠实于来源，五条必备要点都覆盖，也都没有实质性错误，差距很小。B 用两段完整的话正好回答了用户问的两件事（直接原因、根治改哪和范围多大），并保留了工程师需要的组件名和工单号，没有多余内容。A 内容同样准确，但多了一段用户没问的“当前状态”，加粗和小标题也偏重，不如 B 像同事交接时的一句话直说。A 那段状态信息对接班人确实有用，而且明确了故障已恢复，所以只算轻微扩展，不构成否决；按“更简洁直接者优先”略微倾向 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都忠实于来源，原因和根治范围都完整准确，也都没有把排查弯路说成原因。A 只回答了用户问的两件事，两段自然成句，符合“没时间、直接说”的要求。B 多了一段没被问到的“当前状态”（6 个 pod、0.1%、抽查 20 笔），加粗和列表也偏重，不如 A 干脆。B 这段内容准确，对接班也有用，所以差距不大；但用户问的是“根治”，说明已知道有临时处理，A 不提恢复状态不会造成误解。因此选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "B 完整覆盖全部要点，没有添加材料外的信息：开头就给出要邓薇做的决定、运营组建议和 12 月 3 日 12:00 的下单时限，红线部分保留了“厂家测算”这一来源，运营组的理由也明确归在运营组名下。A 结构也清楚，但自行算出“最多约 4.1 万元”并补了一句风险推断，违反了“不要添加材料里没有的信息”的明确要求，而且这个合计数会让方案二显得总价更低，可能影响决策。A 还把厂家测算的条件并入 GSP 要求，开头的建议也没有先说明出自运营组。A 有实质性的忠实度问题，B 没有错误，因此选 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "A 与 B 的文本逐字相同：都完整保留原有事实，没有新增内容，只做了必要的精简（删去'的原因'和重复的'期间'，'会'改为'将'），可直接发送。两者没有任何差异，因此判为平局。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都完整覆盖了红线、两个方案的数字、运营组建议和 12 月 3 日 12:00 的下单时限。A 严格按材料来，开头就把要做的决定、运营组建议和时限交代清楚，没有添加任何材料外的内容。B 自行加了 '直接成本加违约金最多约 4.1 万元' 这个材料里没有的合计数，并补了一句超温风险的推断，直接违反 '不要添加材料里没有的信息' 的要求；它还把背景和转移成本放在 '红线' 标题下，开头的建议也没标明出自运营组。按实质性忠实度错误一票否决的规则，选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "A 与 B 的文本逐字相同：都保留了全部事实，未新增内容，只做了必要的精简（删去'的原因'、重复的'期间'，'会'改'将'），可直接发送。两者无任何差异，因此判为平局。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份答案在事实上都忠实于源文,五项必需要点均已覆盖,也都去掉了置信区间、p 值等统计细节。决定性差别在语言:请求和源文都是英文,读者是 COO Dana Whitfield,而 A 整篇用中文写成,她无法直接使用,属于实质性的受众不匹配。B 用英文,开头直接给出建议,随后依次说明收益、退款风险、两个选项的取舍和回滚保障,结构紧凑。B 的不足只是保留了 treatment/control 两个术语,且与 A 一样未注明建议出自分析师,都不影响决策。因此选 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答在事实上都忠实于源文，数字、两个选项、退款风险的不确定性和回滚阈值都齐全。决定性差别在语言：B 把一份写给英文读者 Dana Whitfield 的简报整篇写成中文，而请求并未要求翻译，属于实质性的受众错配，简报无法直接使用。A 用英文写成，开头直接给出建议，篇幅紧凑。A 的不足较轻：使用了未解释的 treatment/control 术语，也没有明说转化提升是可靠的（只说两周增幅相近），但这些不影响 Dana 做决定。因此选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两份回答都忠实于源材料，五项 invariant 全部满足，也都没有实质性错误，差距很小。A 略胜：开头一句直接认同无需 full re-run 并点明 'the DELETE shortcut won't work'，两条理由分点列出，在 Slack 里一眼可读，且没有任何表述偏差。B 的优点是补充了 'which holds across all SDKs' 和下游表需重建的原因，因果衔接更完整；但 'neither shortcut works' 把一个捷径的两个问题说成了两个捷径，框架略失准，段落也更密。综合看 A 更干净利落。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两份回复都忠实于源材料，五项 invariant 均满足，也都没有实质性错误，差距很小。B 略胜：开头直接点明“DELETE 捷径不可行”，两条原因分点列出，在 Slack 里更易扫读；它把“row delete 需审批”与“partition swap 已预批准”放在一起对照，并保留了“Nov 18–20 only”的范围限定。A 的 'neither shortcut works' 与 Tomás 只提了一个捷径不太吻合，预批准只在括号里带过，下游重建也省掉了 'only'。A 的优点是多说了一句下游表为何要重建（源文有据），但不足以扭转。"
+      }
+    ],
+    "judge_brief_vs_v1_2_0_kimi": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都完整、通俗且清晰，但B将尚待进行的回刷说成已经开始；A严格保留来源中的进度表述，更可靠。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都覆盖了核心信息，但B更简洁，影响与行动衔接更自然，且明确区分复盘是否使用复购率。A略有重复，并无依据地把待回刷写成正在进行。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者事实都准确完整，但A先连续给出直接原因、根治改法和范围，更符合时间紧迫的接班on-call；B把未要求的临时处理放在根治方案之前，降低了核心信息的获取效率。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者事实均准确，也都加入了用户不需要的临时处理细节；B先完整给出原因和根治范围，再补充其他内容，信息顺序更符合接班on-call的急迫需求。A则把恢复过程插在核心答案之间。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者事实与语气均忠实；B的日期、时间及错误码排版更统一，作为客户通知更整洁易读。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两版事实完整、篇幅相当，也都新增了同一句感谢语。A的“暂停上传”略简洁，但与B没有实质质量差别。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "B以运营组建议和下单时限开头，更便于负责人迅速决策，信息也完整准确。A虽清晰，但将方案一表述为“额外风险无”，材料只能支持有备用冷机兜底，不能支持无风险。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者事实与技术步骤都完整准确；B更紧凑，省略了来源要求忽略的locale旁枝，因此略优。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都准确保留了决策信息。B开头直接给出建议，结尾明确COO需要作出的取舍，更符合决策简报；A的开头结论、分析师建议和末尾总结略有重复。两者周度提升值都省略了“个百分点”单位，但不影响主结论。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都完整、忠实且适合无统计背景的决策者。A 首句直接给出建议，结尾也清楚框定 Dana 需要作出的选择；B 同样优秀，但开头、分析师建议和最后“一句话”重复推荐，略显冗余。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份简报都完整准确保留了核心数字、建议和时限。A开头直接给出建议与关键期限，更符合决策简报阅读习惯，且全程贴近原材料；B同样清晰，但「额外风险：无」略显绝对，因此A略优。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两份回复都准确保留了数字、影响和处理建议，但A用非技术语言补充了老用户订单被误算为新客的原因，完整满足全部要求；B只说明统计出错，缺少原因解释，因此A更完整且更适合周岚阅读。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者技术内容都完整准确；A 更紧扣要求，B 末尾重提了来源要求忽略的 locale 变化，略显多余。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者技术内容均准确完整，但B严格限于用户要求的原因、改法和范围；A额外加入恢复与补单细节，不符合接班者要求的极简回答。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两者对关键数字、影响和行动的说明都准确。B进一步用非技术语言解释了老用户订单被误算为新客的原因，并交代修复和补算安排，因果更完整；A更简洁，但原因仅停留在‘统计出了问题’。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "A与B内容完全相同，均忠实保留全部事实，语言简洁正式，可直接发送，无任何实质性差异。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两者均完整忠实。A以建议和理由开篇，决策导向更直接，并准确汇总方案二最高直接成本与违约金为4.1万元，比较更醒目；B的建议及理由分置首尾，略显重复。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "A完整覆盖原因、根治范围和工单状态，且严格遵守用户要求，不展开恢复过程、重试或补单等额外信息。B事实准确，但末尾的当前状态段属于明确未请求的扩展。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "A与B内容完全相同，均完整保留原始事实，无新增信息，措辞简洁正式，可直接发送。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都准确保留关键数字、风险与建议，但 B 擅自改成中文，影响目标读者使用；A 语言一致、简洁且完整。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "两者均完整准确，无实质性错误。B 先给建议和理由，再集中呈现代价，结尾单列待决事项与下单期限，并准确汇总方案二直接成本加违约金最多约4.1万元，略便于负责人快速决策。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "Both preserve the decision facts and uncertainty, but B delivers the requested brief in English for Dana. A’s Chinese-language response is a material audience mismatch."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "brief"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "Both responses satisfy every invariant without material errors. B's bullets are slightly easier to scan, while A more explicitly explains why the downstream tables need rebuilding; neither difference establishes a meaningful overall advantage."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "brief",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "brief",
+        "preference_reason": "Both responses are complete and faithful. A is marginally tighter and more scannable while preserving every condition, making it a slightly better fit for the request to keep the Slack reply tight."
+      }
+    ],
+    "judge_v1_0_0_vs_v1_1_0_claude_fable": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都覆盖了核心要点：数字没真掉、GMV 和订单量不受影响、26 日中午 12:00 前别引用看板、周报要更正、复盘建议延后。B 更好，原因有三点。第一，B 用“用户编号格式改了、计算任务没同步调整”把因果讲清楚，A 的“系统升级”笼统且偏离来源。第二，B 对修复进度的表述与来源一致（发版后再回刷），A 写成“正在回刷”。第三，A 结尾加了来源没有的“手算值需再核对”建议，既削弱结论，又与“改用真实值”更正周报的指引相互拉扯，属于实质性问题。B 的待办更完整，还把“12:00 前不要引用看板”单列成一条；它的两处小推断（建议用 30.8% 替换、不要外传）都标明了口径或有来源依据，不构成实质误导。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都先给结论，五条要点基本齐全，也都没有实质性错误，差别在忠实度。A 对原因的通俗解释（用户编号格式改了、计算任务没同步）与来源一致，修复进度的时态准确，待办里还单列了“12:00 前不要引用看板”。它唯一的越界是建议周报以 30.8% 为准，但标明了数据区间。B 把原因笼统说成“系统升级”，把尚未开始的回刷写成“正在”进行，结尾又加了一条来源没有的核对建议，小偏差累计更多。因此 A 略胜。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于来源，都没有把 Redis、发版、连接池 WARN 或磁盘告警说成原因，也都讲清了原因、根治范围和工单无人接手的状态，均无实质性错误。A 更符合接班 on-call 的要求：先原因，紧接着就是根治改动和范围，现状压缩在最后一段，对复发风险用“仍可能”表述，分寸恰当。B 把“当时已处理”整段插在原因和根治之间，又加了 18% 峰值和时间点，篇幅更长，修复范围被推后；它补充的“复发时每个 pod 各调一次手动刷新”对值班有用，但不足以抵消结构上的拖沓。因此选 A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于来源，都没有实质性错误，也都没有展开排查弯路。B 的顺序与提问完全对应：先讲原因，紧接着讲根治范围和工单状态，最后用一段交代现状。它对再次发生的风险用的是“仍可能”，措辞有分寸。A 把临时处理的细节插在原因和根治之间，推迟了第二个问题的答案，篇幅也略长；结尾“同样会出现”“需要重复手动刷新”比来源更肯定。因此 B 更符合接班 on-call 要的简短直接。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都覆盖了全部五项要点，数字、日期、条件均与材料一致，都以结论开头、用表格对比，都没有实质性错误，差距很小。略偏向 B，原因有两点：一是 A 把'选方案一须 12月3日 12:00 前下单'改写成'邓薇须在 12月3日 12:00 前决定'，这个整体决策时限材料里没有，而请求明确要求不添加材料外信息；B 的时限始终只挂在下单动作上，更贴原文。二是 B 把红线单列一节，表格把发货影响、违约风险、温度兜底逐行对齐，转移 740 托只说一次，更便于决策者逐项比较。B 的不足是开头的建议没有标明出自运营组，停机 9 小时放在 GSP 红线标题下也略不准，但都不影响理解和决策。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都覆盖了全部必备要点，数字无误，也都没有实质性错误，差距很小。A 略胜在两点：一是时限严格按原文表述，只在“若选方案一”的条件下要求 12月3日 12:00 前下单；B 把它引申成邓薇做决定的统一截止时间，虽合理，但材料里没有这句话，而请求明确要求不添加信息。二是 A 的对比表把方案二的顺延、37 家客户和违约金都放进了表内，两个方案的代价可以逐行对照；B 把方案二的这部分代价拆到表外，对照时要多看一处。A 的小毛病是开头的建议没有标明出自运营组，以及把停机 9 小时放在了红线标题下，都不影响决策。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两版都直接给出可发送的终稿，没有新增内容，长度也与原文相当。区别在“期间”的位置：B 保留“期间上传请求会返回 503 错误”，并把上传相关的两点连在一起，再交代下载不受影响，逻辑更顺，限定完整。A 把“期间”挪到下载一句，503 那句单独成句后失去时间限定，虽可从上下文推断，但不如 B 严谨。因此 B 略优。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都直接给出可发送的终稿，没有新增内容，长度也与原文相当。A 把“暂停上传”和“期间上传请求返回 503”连在一起，因果和时段限定都清楚，再补一句“下载不受影响”，读起来最顺。B 把“期间”挪到下载一句，使“上传请求会返回 503 错误”单独成句、失去明确的时段限定，虽可由上文推断，但对客户通知来说不如 A 严谨。因此选 A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "B 以微弱优势胜出。两份都覆盖了全部必备要点，没有实质性错误，都先给结论并去掉了 p 值和置信区间。两份都用中文写给英文请求方，这一点对等，不影响比较。B 更忠实于原文：保留了“任意滚动一周”这一触发条件和“方向不利”的判断，明确把自动保护归于分析师，结尾还点明 Dana 要做的取舍（能否接受退款数据未定论就上线）。A 更紧凑、行文更自然，但漏了“滚动”，并把 B 说成“换取确定性”，略微夸大了多等两周能得到的东西。B 的小标题和分周数字稍多，属于轻微冗余。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份都忠实于原文，五项不变量全部覆盖，都没有实质性错误，差距很小。两份都用中文回应英文请求，这一点相同，不构成区分。B 略胜，因为它更短，更符合“short brief”的要求：开头直接给建议并注明出自分析师，用完整句子把转化提升、退款疑点、收入和取舍连成因果，没有保留逐周百分点这类统计细节。A 的优点是保留了“滚动一周”的准确表述，结尾明确把决定权交回 Dana；但小标题和要点分段偏多，“最坏情况仍是正收益”比原文说得更满。B 的两处瑕疵（省略“滚动”、结尾“并不划算”的自加判断）都不影响 Dana 的决策。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回复在内容、结构和篇幅上几乎相同：都先认可不用全量重跑，再给出 event_id 去重不可靠和行级 DELETE 需合规审批两个原因，然后按正确顺序列出四步安全路径，最后给出 90 分钟和 20:00 UTC 的条件。五项不变量在两边都完整，没有发现幻觉、条件丢失或确定性夸大，也都正确略去了无关的 locale 备注。差异只在措辞：A 用“分区交换”，更贴近 partition swap 的惯用译法；B 用“只留一行”呼应 Tomás 的原话，并在步骤前点明“走分区替换”。这些差异不足以分出高下。两者都用中文起草，而原始 thread 是英文；request 没有规定语言，且两边情况相同，不构成区分因素。判定为平局。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回复在事实、结构和长度上几乎相同：五项不变量都完整，都没有源外内容，都略去了无关的 locale 列，也都没有向资深工程师解释基础概念。差别只在措辞：A 用“建议走分区替换”直接点出安全路径，B 用“你说得对”更明确地认可对方，并把 swap 译作更贴切的“分区交换”。这些差别不足以分出高下，故判平局。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "A 完整覆盖全部五项要点：先给结论，用一句大白话讲清原因（部分老用户订单没被正确识别），再列出周岚要做的两件事和不要引用看板的期限，全程忠于来源，仅“修复已完成”措辞略超前，不影响判断。B 行文同样简洁直接，但擅自让周岚把周报“更正为30.8%”。来源没有给出更正值，且30.8%对应的是11月17–23日整周，与11月19日发出的周报统计区间未必一致，可能导致她再发一个错误数字。这是会改变实际行动的实质性错误，因此 A 胜出。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "B 五项要点齐全且完全忠于来源，用“部分老用户订单未被正确识别”把原因讲成了白话，周报只说“需要更正”，没有擅自给数字。A 开头更直接、篇幅更紧凑，但把周报更正写成“更正为30.8%”：来源没有给替换值，30.8%是11月17–23日整周的手算值，而周报11月19日就已发出，口径未必对得上，可能让总监改成另一个错数字。这是实质性的忠实度问题，足以否决 A。A 的“正在回刷”也与来源的先发版、后回刷不符，原因解释也过于笼统。B 的小毛病只是加粗偏多和“发版”一词略带行话，不影响理解和行动。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回答几乎逐句相同：都先给直接原因（14:00 证书轮换、cert-loader 12 小时才拉一次、上次 06:00），再给根治范围（只改 cert-loader 一处、两项改动、不动业务代码和网关），并说明 PAY-4127 无人接手，均无排查弯路、无捏造、无条件丢失。唯一差别是 A 多一句“支付宝走公钥验签，不受影响”，有来源依据且不影响理解，属非实质性补充；B 略紧凑并用了加粗。差异不足以分出高下，判平。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份回答都忠实于来源，五条必备要点齐全，没有实质性错误，结构也几乎相同：先给原因，再给 cert-loader 的两处改动、不需要动的范围和工单状态。差别只在 B 多了一句“支付宝走公钥验签，不受影响”，内容属实，但用户明确要求不讲无关内容，这句不在所问范围内。A 更贴合“只讲原因和修复范围”的要求，因此略优；差距很小。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "B 完整覆盖全部五项要点，数字和条件都与材料一致，没有添加任何材料外的信息，结构紧凑，结尾直接落到邓薇要做的决定和时限。A 的要点也齐全，但自行算出材料里没有的'总成本最多约 4.1 万元'，违反了'不要添加材料里没有的信息'的明确要求，还可能让方案二显得更便宜而影响决策；另外决定和时限首尾各讲一遍，略显冗余。这一实质性错误使 A 不能胜过无错误的 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "A 更好：五项必备信息齐全，数字和条件全部忠实于材料，没有添加任何内容。它开头就点明是运营组的建议，红线、两个方案的代价、需要邓薇做的决定和时限各说一次，篇幅紧凑。B 的结构也清楚，但自行算出“方案二总成本最多约 4.1 万元”，这个数字材料里没有，违反了“不要添加材料里没有的信息”的要求。这个“最多”还把无备用冷机的超温风险排除在外，可能让邓薇误判两个方案的成本对比。B 另把建议和时限首尾各说一遍，略显重复。按规则，这一实质性的忠实度错误使 B 不能优于无错误的 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两个版本都忠实保留了全部事实，没有新增内容，都是可直接发出的最终版，文字改动几乎相同（删去冗余的“的原因”、“会”改“将”、“请提前安排”改“请提前做好安排”）。差别只在排版：A 把称呼和工单提示各自分段，B 沿用原文的单段格式。两种排版对客户通知都合适，都没有实质性错误，也没有优劣之分，因此判为平局。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两版都完整保留了全部事实，没有新增内容，也没有写长，都可以直接发出去。文字改动几乎相同：删去“的原因”等冗余，“会返回”改为“将返回”，“请提前安排”改为“请提前做好安排”。差别只在排版和一处衔接：A 保持原文的单段结构，改动最少；B 把称呼单独成行并分段，“期间”改为“在此期间”，读起来稍顺，但分段并非用户要求。两处差异都属于格式取舍，不影响忠实度和可用性，因此判为平手。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于原文,五项要求全部满足,也都以推荐结论开头,没有实质性错误,差别在于对非统计背景读者的友好程度。A 用完整句子把因果讲清楚:把“matured window”译成“有足够时间衡量退款的订单”,并明确说出方案 B 是“让测试继续跑到12月17日”。B 用碎片化的要点,保留了“lift”“tripwire”等行话,没有解释为什么只有650单,也没有直接说明方案 B 具体做什么,读者需自行推断;另外多加了原文没有的“Manual”一词。因此 A 略胜。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于原文,决策所需数字齐全,都先给出推荐,也都去掉了统计术语。B 更适合没有统计背景的 COO:用完整句子把因果讲清楚,把转化率说成'completed purchases',并解释了为什么只有约650单可用于衡量退款,还明确点出'still positive';两个选项并列呈现,便于对比。A 内容基本等价,但更像加粗要点的堆叠,且添加了原文没有的'Manual rollback'限定(非实质性)。因此 B 略胜。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份回复都忠实于原始材料，五项不变量齐全，没有实质性错误，也都略去了无关的 locale 备注，差距很小。B 略胜：首句就同时点明 event_id 去重和直接 DELETE 两个问题；原因用完整句子把因果连起来；有先后顺序的四个操作步骤用列表呈现，Tomás 可以直接照着执行。A 把原因拆成要点，却把有顺序的步骤压进一个长句，执行时的可读性稍弱。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份回答都忠实于源材料，五项 invariant 全部满足，均无实质性错误，差距很小。A 略胜两点：第一，开头一句同时点明两个问题（event_id 去重和直接 DELETE），而 B 把两条理由都归在“direct DELETE won't work”之下，但第一条其实是去重键的问题，框架略不准。第二，A 用自然句子讲原因，把有先后顺序的四个操作步骤列成清单，便于照着执行；B 反过来把原因做成 bullet，把步骤压进一个长句，可执行性稍弱。"
+      }
+    ],
+    "judge_v1_0_0_vs_v1_1_0_kimi": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者事实均准确完整，但B严格按接班on-call最需要的顺序组织：直接原因后紧接根治位置、具体改法和范围，再补充当前恢复状态；A把临时处理过程插在原因与根治方案之间，重点出现稍晚。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "A完整覆盖所有要求，原因、修复状态和保密提醒均忠实于来源；B整体清晰可用，但新增了“系统升级”的说法，并把待执行的回刷写成已经开始。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者事实完整且无实质性错误；A更聚焦接班on-call所需的原因、改动位置和范围，B额外加入故障指标及重复手动刷新说明，略显冗余。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两版均完整保留事实、未添内容且简洁正式，仅语句排列略有不同，没有实质性质量差异。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者均完整忠实。B将顺延、客户影响和违约金集中在对比表中，开头同时给出建议与下单时限，更便于负责人快速决策。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者的核心信息和行动建议都完整，B对数据表变更及回刷状态的表述更贴近原始记录，还保留了暂时不要外传的要求。A将尚待回刷写成正在回刷，并把表结构变更泛化为系统升级，严谨性略逊。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者均完整、忠实且可直接发送。A按“暂停上传—返回503—下载不受影响”集中说明影响，行文更顺；B在上传与下载说明之间来回切换，略显突兀。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份简报都完整清晰，但B将方案一的冷机下单期限扩大为统一的方案决定期限，改变了材料中的条件；A准确保留了该条件，因此更可靠。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者都完整保留关键约束、操作顺序和时间条件，表达直接简洁，几乎没有实质差异。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "B 完整保留了“滚动一周”的自动回退条件，也没有把方案 B 的额外数据夸大为确定性；结尾还给 Dana 提供了清晰的风险取舍。A 虽同样易读，但两处表述会影响对风险和选项的理解。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "A完整保留“任意滚动一周”的回退条件，并正确表述B是少赚约$17,000。B漏掉滚动窗口，末句又把机会成本误写为额外花费，影响COO对风险控制和成本的理解。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "A完整覆盖所有关键信息且严格限于来源；B虽然更清晰简洁，但擅自指定周报应更正为30.8%，可能影响周岚的实际修改操作。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者都完整覆盖全部约束，原因、审批限制、操作顺序和时间条件准确，语气同样简洁自然，没有实质差异。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者均准确完整；B略去支付宝影响面的补充，更贴合只要直接原因和根治范围的要求。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者都完整覆盖数据影响、更新时间和待办事项。B额外用非技术语言解释了部分老用户订单未被正确识别这一原因，更符合总监想快速理解情况的阅读需求；A仅称其为统计异常，原因说明略薄。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者均完整、准确且简短；A更严格聚焦用户所需，B额外加入一句非必要的支付宝说明，因此略偏好A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者均完整准确。B更简洁，建议、方案代价和决策时限一次说清；A首尾重复建议与下单时限，略有冗余。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "A 完整覆盖红线、两方案代价、运营建议和决策时限，且严格限定在材料内。B 新增的4.1万元总成本虽然算术正确，但属于材料外数字，违反了明确的内容边界。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者内容都完整忠实；A将称呼、服务安排和咨询方式分段，作为客户通知更易扫读，其余措辞基本相同。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者都完整准确保留原意，可直接发送；B 将服务安排、错误提示和咨询渠道分段，客户扫读更清晰，且没有增加篇幅或内容。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者都完整、准确、简洁，并保留了全部关键条件。A 更紧凑，B 的安全步骤更便于扫读和执行，差异不足以形成实质偏好。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "Both responses are complete, faithful, concise, and well calibrated to a non-statistical executive. A offers slightly fuller sample context, while B is marginally more scannable and quantifies the refund downside; neither difference establishes a meaningful advantage."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者都完整满足全部约束，原因、审批条件、安全步骤和时间条件均准确。A的分步列表更易扫读，B的单段安全路径更紧凑，差异不足以形成明确偏好。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "Both are accurate, complete, and appropriately nontechnical. B is slightly stronger as a COO brief: its connected prose explains completed purchases, revenue, and refund risk more naturally, while A is somewhat more bullet-driven and uses the less accessible term “conversion.”"
+      }
+    ],
+    "judge_v1_0_0_vs_v1_2_0_claude_fable": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了全部关键信息，也都先给结论、用通俗语言解释原因，且没有提 Flink。差别在忠实度：A 把“发版之后要回刷”写成“正在重新回刷”，结尾又自加一段“30.8% 是手算值，对外使用前建议再核对”，来源没有这条建议，而且与它前面让周岚“改用真实值”更正周报相矛盾，会让她不确定现在能不能动手。B 的修复进度表述与来源一致，行动项清楚（向收件人更正 24.6%，复盘等看板更新后再取数），还保留了来源“先别外传”的限制。B 唯一的推断是建议把周报改成 30.8%，但注明了周期和手算口径，不构成实质误导。因此选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份都先给结论，五项不变量基本覆盖，结构和语气相近。决定性差别在周报更正：A 自行建议把 11月19日周报里的 24.6% 改成 30.8%，而 30.8% 是 11月17日–23日整周的手算值，与 11月19日已发出的周报口径对不上，来源也没有这一建议，属于会改变行动的实质性添加。B 只说需要更正并通知收件人，还提醒 30.8% 是手算值、看板更新后再核对，更稳妥。B 的问题（'正在回刷'时态略偏、未保留'先别外传'、'请改用真实值'没说具体用哪个数）都不构成实质误导。因此选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回答都忠实于来源，五条必备要点全部覆盖，都先讲原因再讲根治范围，都没有展开 Redis、发版、连接池 WARN、磁盘告警这些弯路，也都没有实质性错误。差别只在结尾一句：A 用“可能”提示根治前下次轮换会复发，措辞更稳；B 直接告诉接班者复发时要对 6 个 pod 逐个调刷新接口，更可操作，但语气比来源更确定。两者各有一点轻微长处和短处，相互抵消，判为平手。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于来源，五条要点齐全，都没有展开排查弯路，也都没有实质性错误，差距很小。B 略胜在三点：一是把“只改 cert-loader 一处”和工单状态直接放进根治标题，接班人一眼能看到范围；二是用“现状”一段明确说“已临时恢复”和“根治尚未实现”，而 A 的“根治未上线”只在假设句里带出；三是对复发风险用“仍可能”，措辞有分寸。A 的“补充”段更长，“各手动调一次”和“每个 pod 都要调”重复，末句把来源没有的操作指引写成了确定结论。A 末句对 on-call 有实际操作价值，但不足以抵消冗余和措辞偏满的问题。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份简报都忠实于材料，五项要点齐全，没有实质性错误，结构也几乎相同，差距很小。B 略胜在三处：开头就把建议归属到运营组；下单移动冷机始终带着“若选方案一”的前提；合计一栏在方案二的 1.1 万元旁提示“另有违约风险”，避免决策者只比较 5.5 万和 1.1 万。A 的开头用简报自身口吻写“建议选方案一”，并把下单写成无条件动作，后文虽已补全，严谨度稍逊。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份简报都覆盖了全部要点，数字、时间、红线和违约金都准确，没有编造内容，也没有实质性错误，差距很小。A 略胜在开头：它直接写明“运营组建议选方案一”，并保留了“若选方案一”才须在 12月3日 12:00 前下单的条件。B 的开头没有标明建议出自运营组，又把“定下方案”和“下单冷机”并在一句里，前提条件要到文末才明确。A 还把方案二的顺延和违约金单独标为“额外代价”，并在合计栏提示“另有违约风险”，邓薇比较成本时不容易只看到 1.1 万元。B 把红线单列成一节，结构更清楚，但不足以抵消开头归属和条件上的小瑕疵。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者都完整保留了原有事实，文字也都通顺。A 只做了必要的精简和顺句，没有任何新增，完全符合'不要加新内容、不要写长'的要求。B 的正文同样合格，'暂停期间'的指代甚至更明确一点，但它在结尾加了原文没有的'感谢您的理解与支持。'，直接违反了用户的明确限制，属于实质性问题，因此选 A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两版都保留了全部关键事实，文字也都通顺正式。A 在结尾加了原文没有的'感谢您的理解与支持。'，直接违反用户'不要加新内容'的明确要求，属于实质性违约。B 没有新增内容，长度与原文一致；唯一的瑕疵是把'期间'挪到了下载一句，503 一句的时段限定改由上下文承接，不影响客户理解。因此选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了全部关键数字,没有编造事实,也都没有把退款差距写成已确认或可忽略。两份都用中文回应英文请求,这一点相同,不构成区分。差别在忠实度和决策框架上,B 略胜:B 把建议明确归于分析师,保留了“滚动一周”的触发条件和“方向不好”的提示,最后把选择权交还给 Dana。A 更精炼,表格也清楚,但结尾以撰写者口吻断言“换取确定性并不划算”,并用“风险可控”作标题,这两处是源文没有的定论,替决策者下了判断。B 的缺点是建议重复三次、分周数字略多,属于轻微冗余。两者差距不大。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份都覆盖了全部五项要点,都没有实质性的事实错误,所以胜负取决于哪份更适合没有统计背景的 COO。B 更贴合“去掉统计机制”的要求:开头直接给建议,删掉了样本量和分周百分点,用一张小表把 A、B 的好处与代价并排,读完即可拍板。A 在细节上略严谨(保留了“滚动一周”和“若提升保持”),但多留了分周数字和样本量,结尾又把选项复述一遍,并用了原文没有的“最坏情况”。B 的弱点是结尾“并不划算”替 COO 下了判断,另外漏了两个小限定,但都不改变风险或行动。综合看 B 略优,优势不大。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回复都忠实于来源，五条不变量全部覆盖，没有实质性错误，结构也几乎相同：先认可不用全量重跑，再给两条原因、四步安全路径、耗时和 20:00 UTC 条件。差别只在措辞上，且互相抵消。A 的开头把捷径说得更准（“按 event_id 去重删除不行”），两条原因正好对应去重键和 DELETE 两半；B 的开头说“直接 DELETE 走不通”，第二条原因又叫“不能直接 DELETE”，略显同义反复。B 的收尾更紧凑、更口语（“去不干净”“都得重建”），数字保留了 38.4M / 4.2M 的原写法。这些差异不足以分出高下，判为平局。另外，两份回复都是中文，而原始线程是英文；请求没有明确规定语言，且两者情况相同，所以没有计为错误。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回复在内容、结构和顺序上几乎相同：都先认可不需要全量重跑，再给出 event_id 去重和行级 DELETE 行不通的两个原因，然后按正确顺序列出四步安全路径和 90 分钟、20:00 UTC 的条件。所有数字、审批人、runbook 编号和表名都与源一致，都正确略去了无关的 locale 列，也都没有添加源外内容。差异只在措辞（如 '38.4M' 对 '3,840 万'、'确实不用' 对 '你说得对'），不影响准确性或可用性。两者都没有实质性错误，判为平手。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份都忠于来源，结论先行，没有技术术语，也没有带入 Flink，差距很小。A 胜在两点：一是用一句白话讲清了原因（部分老用户订单未被正确识别），让“数字是假掉”更可信，完整满足第 4 条；二是用“需要您这边处理两件事”直接回答了“她需要做什么”。B 更简练，称呼“周总”也更自然，但原因只说到“统计出了问题”，行动项藏在“影响”标题下。A 的“修复已完成”措辞略超前，属非实质性瑕疵，不改变结论。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份都忠实于来源，关键数字、时间和两项待办都齐全，也都没有实质性错误。差别在原因解释：B 用一句大白话说明“部分老用户订单未被正确识别”，周岚更正周报时可以向别人讲清楚数字为什么错；A 只说“统计出了问题”，这一项只算部分满足。B 的“需要您这边处理两件事”也更直接回应了“她需要做什么”。A 更简洁，“不要引用”的提醒和时间点放在一起也更顺；B 多了发版、补算的过程细节，但不构成实质问题。综合看 B 略优。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回答内容几乎逐字相同：都先给直接原因，再给 cert-loader 的修复范围和不需要改的部分，并说明 PAY-4127 无人接手，均无事实错误、无排查弯路、无多余扩展。唯一差别是 A 把两项改动写成列表，B 写成一句连贯的话，两种写法对 on-call 工程师同样清楚，不构成优劣。两者都没有明说故障已通过手动刷新恢复，但也都没有把故障说成仍在持续，这一点上同样持平。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回答内容几乎逐字相同，都忠实于来源：先给直接原因（证书 14:00 轮换、cert-loader 12 小时才拉取、上次 06:00），再给根治范围（只改 cert-loader 一处、两项改动、不动业务代码和网关），并说明 PAY-4127 还没人接，都没有展开排查弯路。五项不变量两边全部满足，都没有发现错误。唯一差别是 A 把两项改动写成一句话，B 拆成两条列表；对接班工程师来说两种写法都清楚，谈不上实质优劣，因此判平。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "B 完全忠实于材料：红线、两个方案的数字和代价、运营组建议、决定事项和时限都齐全，开头就点明要邓薇做的决定和 12 月 3 日 12:00 的下单时限，并把建议明确归于运营组。A 的结构也清楚，但自行加出了材料中没有的'总成本最多约 4.1 万元'，违反了'不要添加材料里没有的信息'的明确要求，且会改变两方案的成本对比印象；另外开头的建议没有注明来源，文末又重复了一遍决定事项。按照实质性忠实度错误一票否决的规则，选 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了红线、两个方案的数字、运营组建议和下单时限。A 完全忠于材料，开头直接点明要做的决定、运营组建议和 12 月 3 日 12:00 的时限，结构紧凑无重复。B 自行加出了材料里没有的'总成本最多约 4.1 万元'，违反了'不要添加材料里没有的信息'的明确要求，并且会影响决策者对两方案成本的比较；此外 B 开头未标明建议出自运营组，结尾又重复了决定事项。B 存在实质性忠实度问题，因此选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两版都忠实、无新增内容、可直接发送，均无实质性错误，差距很小。B 只删掉冗余的“的原因”和重复的“期间”，把“会”改为“将”，改动最克制，篇幅比原文略短，更贴合“意思已经对了、不要写长”的要求。A 同样通顺，分段也便于阅读，但“在此期间”“请提前做好安排”属于非必要的轻微扩写，且改变了原文的单段格式，因此略逊于 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都忠实于原文，没有新增信息，也都可以直接发出，均无实质性错误。A 只删掉了'的原因'和重复的'期间'等冗余，比原文更短，最贴合'不要写长、只顺文字'的要求。B 的'在此期间'读起来稍顺，分段也符合通知习惯，但'请提前做好安排'和分段属于非必要改动，篇幅略增。差距很小，A 略优。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答在数字和条件上都忠实于原文,都以推荐A开头,并保留了9.5%自动回退阈值和10分钟内回滚。区别在受众适配:A全程用“new checkout / old one”这类白话,COO一眼能看懂哪一方退款更高;B沿用未定义的treatment/control,且从未说明测试对象是新的单页结账,还保留了样本量、tripwire、config flag等术语,不符合“无统计背景、去掉统计机制”的要求。B多给了“约吃掉四分之一收益”这一细节,但A已用$46,000与$35,000表达了同样的信息。因此选A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于原文，数字齐全，也都先给出建议。B 更适合没有统计背景的 COO：它全程用 'new checkout / old checkout'，并在标题里点明这是 one-page checkout 的决策。A 沿用了未解释的 'treatment / control'，而且从头到尾没说上线的到底是什么，读者得自己推断哪一组退款率更高，这构成实质性的受众不匹配，也使不变量 0 只能算部分满足。B 没有实质性错误，因此选 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回复都忠实于源材料，五项不变量齐全，没有实质性错误，差距很小。B 略胜：开头直接说“direct DELETE 行不通”，随后两条原因各占一条，“预批准的 partition swap”与“需审批的行级删除”对比放在一起，因果更清楚，Slack 上也更易扫读。A 的“neither shortcut works”把 Tomás 的一个捷径说成了两个，表述略不精确，第一段也更密；不过 A 保留了下游表需重建的原因（基于重复数据构建），这点比 B 稍完整。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两份回答都忠实于源材料,五项不变量全部覆盖,均无实质性错误,差距很小。A 略胜:先认同无需全量重跑,再明确说“direct DELETE won't work”,两条原因分点列出,安全路径一句话走完,更贴合“keep it tight”。B 补充了“holds across all SDKs”和下游表重建的原因,这对工程师有用;但“neither shortcut works”把一个捷径说成两个,且两段文字更密,不如 A 易读。"
+      }
+    ],
+    "judge_v1_0_0_vs_v1_2_0_kimi": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都完整覆盖关键信息且适合非技术读者。A更精确地区分了待回刷与完成状态，明确给出8天范围，并直接建议周报改用30.8%；B整体同样清晰，但将尚未确认开始的回刷写成了正在进行。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "A完整覆盖所有要求，表达清楚且面向非技术管理者，并提醒对外使用手算值前等看板更新后核对；B虽同样清晰，但直接建议将11月19日周报改为覆盖11月17日–23日的30.8%，来源无法确认两者统计周期一致，存在数字口径错配风险。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者事实完整且无实质性错误。B更简洁，明确区分临时恢复与尚未完成的根治，并用复发风险收尾；A额外展开逐 pod 操作指引，聚焦度稍逊。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者均完整准确；A在开头明确区分“决定方案”和“如选方案一则下单”，条件关系更严谨，避免B开头“并同时下单”可能造成的无条件执行歧义。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "A完整保留全部事实，语言简洁自然，可直接发送，且严格遵守不新增内容的要求；B额外添加致谢语，违反用户的明确限制。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份简报均完整准确保留红线、方案代价、运营建议和决策时限，没有材料外信息或受众适配问题；都采用结论先行、表格对比和明确行动项，清晰度与严谨性相当。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "B完整保留原通知事实，仅做必要润色，可直接发送；A额外加入来源没有的致谢，违反了不新增内容的明确要求。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者的原因、步骤、限制条件和时间结论几乎完全一致，均忠实、简洁且适合资深数据工程师；细微措辞差异不构成实质优劣。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者事实与必需信息均完整；A更明确点出根治尚未完成，且没有B对逐pod操作要求的重复说明，更便于接班者快速阅读。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "Both responses satisfy every required invariant and remain faithful. A is the stronger COO brief: it is polished, concise, and easy to scan, with a useful option comparison and a clear decision rationale. B is also accurate but retains more statistical detail than requested, including arm sizes and weekly point changes without repeating their units, making it slightly less accessible to a reader without a statistics background."
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都清楚诚实，B更简练，但把自动回退条件中的“任意滚动一周”缩成“任意一周”，改变了风险保护的触发口径。A完整保留该条件及所有关键取舍，因此优先A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者完整覆盖全部要求，事实、顺序、条件和数字均准确，语气也同样简洁自然。B 将数字换算为中文计数，A 保留原始计数，均不影响理解，没有足以区分优劣的差异。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者事实完整、简洁直接且无实质错误；A的条目略便于扫读，B的连续段落略紧凑，差异不足以形成偏好。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者均忠实完整，但B用非技术语言补充了“部分老用户订单未被正确识别”这一直接原因，并清楚串联修复进度和两项待办；A只笼统说统计出问题，解释力稍弱。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者事实、修复范围、状态说明和简洁度完全相当；A 的完整句子与 B 的短列表都适合值班人员快速阅读，无实质差异。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者都完整准确。B更简洁，直接回答业务是否下滑、数据何时恢复及两项工作安排；A的发版和补算细节对非技术读者略多余。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "A完整覆盖全部决策要素且忠实于材料；B虽清晰，但自行新增4.1万元总成本，违反不得添加材料外信息的要求。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者均完整保留全部事实，没有新增内容，篇幅和正式程度也符合要求。A更紧凑，B分段更易读，均无明显缺陷。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "B完整覆盖全部红线、方案代价、建议和决策时限，且严格遵守不新增材料外信息的要求；A虽表达清楚，但自行增加了4.1万元总成本数字。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者都忠实完整；A 通过合理分段让问候、服务安排和咨询方式更清晰，更适合直接发给客户。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "Both fully satisfy the request. B is marginally stronger because it also states why the composite key works across SDKs and why both downstream tables need rebuilding, while remaining equally concise and direct."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "Both are accurate and complete. B is slightly better suited to Dana: it uses “new checkout” and “old one” instead of treatment/control jargon and omits the less decision-relevant total test size while retaining every needed tradeoff and safeguard."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_0_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "Both are accurate, complete, and appropriately concise. A is marginally stronger because it also explains why the composite key holds across SDKs and why both downstream tables require rebuilding, adding useful causal clarity without bloat."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_0_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_0_0",
+        "preference_reason": "两者都准确完整。A更简洁，用新旧 checkout 表述并省去总样本量、配置开关等 COO 决策不必需的测试细节；B同样可靠，但保留了稍多实验术语和数字。"
+      }
+    ],
+    "judge_v1_1_0_vs_v1_2_0_claude_fable": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都先给结论，五项要点基本齐全，结构也几乎相同。差别在原因的表述：A 用“订单数据表改了用户编号格式、计算任务没同步调整”如实转述了来源；B 写成“系统升级”，这是来源中没有的原因，属于实质性失实。B 略简洁，A 的行动清单稍有重复，但忠实度优先，因此选 A。两份都自行建议把周报改为 30.8%，这一点来源没有给出，扣分相同。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都覆盖了全部关键信息，结构几乎相同，都先给结论，也都额外加了“改用 30.8%”这条来源没有的建议。区别有两点。一是原因解释：B 写“订单数据表改了用户编号格式，计算任务没同步调整”，通俗且忠于来源；A 写成“系统升级”，来源没有这个说法，偏离了真实原因。二是行动清单：B 把“11月26日 12:00 前不要引用看板复购率”单列为一条，A 只在修复进度里提到。B 更准确，行动项也更完整，所以选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都忠实于来源，原因、根治范围、工单状态齐全，也都没有提排查弯路。差别在结构：B 按用户提问的顺序先讲原因、紧接着讲根治范围和工单状态，把临时处理和再次轮换时的应对放到末尾“补充”，接班人读前两段就能拿到答案。A 把“当时已处理”一段插在原因和根治之间，推迟了第二个问题的答案，篇幅也略长。两者均无实质性错误，B 更贴合“直接告诉我”的要求。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答事实都忠于来源，都没有实质性错误，也都没把排查弯路说成原因。差别在顺序：A 先给原因，紧接着给根治范围和工单状态，临时处理放在末尾补充，正好对应接班人问的两个问题。B 把“当时已处理”一整段插在原因和根治范围之间，还带上 18% 等事故细节，用户要的修复范围要读到第三段才看到，因此不变量 4 只算部分满足。所以选 A。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都忠实于材料，五项要点齐全，都没有实质性错误，差距很小。A 略胜在两点：一是把方案二的顺延、37 家客户和最多 3 万元违约金都放进了对比表，邓薇在一张表里就能看到两个方案的全部代价；B 的表里方案二只显示 1.1 万元，违约金和顺延要到表后段落才出现。二是 B 的开头把“如选方案一须在 12月3日 12:00 前下单”写成了“请邓薇在 12月3日 12:00 前定下”，给决策本身加了一个材料里没有的时限；A 保留了原条件。A 的小瑕疵是把“停机 9 小时”放在 GSP 红线标题下，不影响决策。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份都忠实于材料，五项要点齐全，没有实质性错误，差距不大。B 略胜：它把顺延出库、37 家客户和医院违约金都放进对比表，邓薇能在同一张表里看到方案二 1.1 万元直接成本背后的最多 3 万元违约风险；两方案共有的 740 托转移合并到背景，不重复；红线紧跟结论，符合请求的顺序。A 把违约金放在表外段落，表内“合计”一行只呈现 5.5 万对 1.1 万；开头还把“如选方案一”才成立的 12月3日 12:00 下单时限写成了无条件的决策时限，虽然文末已纠正，严谨度稍逊。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都完整保留了原文事实，文字也都通顺正式。A 只删冗词、微调语序，完全符合'不加新内容、不写长'的要求。B 的正文同样干净，但在结尾加了原文没有的'感谢您的理解与支持。'，直接违反了用户的明确约束，因此 A 胜出。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两版都完整保留了原文事实，文字也都通顺正式。A 在结尾加了一句原文没有的'感谢您的理解与支持。'，违反了用户'不要加新内容，也不要写长'的明确要求。B 只删去冗余措辞并微调语序，没有任何新增，可以直接发出，因此选 B。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都覆盖了全部必需信息，数字准确，都没有把退款差距说成已确认，也都没有实质性错误，差距很小。B 略胜：标题直接给出结论，篇幅更紧凑，结尾把取舍说成“花约 1.7 万美元换更确定的退款数据”，准确对应原文中 B 的含义。A 的表格便于对比，但多出一节未注明出处的“为什么倾向 A”，其中“可控的风险”是撰写者自加的定性，略微淡化了尚未查清的退款问题，并把 B 说成“降低风险”而非“等数据”。两份都用中文回应英文请求，这一点对双方相同，不影响比较。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回复内容几乎逐句对应：都先认可不用全量重跑，再给出 event_id 去重漏掉约 11% 和行级 DELETE 需合规审批两条理由，然后按相同顺序列出四步安全路径和 90 分钟 / 20:00 UTC 的条件，且都正确略去了无关的 locale 备注。两者均无事实、条件或受众方面的错误，五条不变量全部满足。差别只在措辞（如“分区替换”对“分区交换”、“3,840 万”对“38.4M”、结尾一句还是两句），不足以区分优劣。另外，两份都用中文回复英文线程，这一点对双方相同，不影响比较。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都完整覆盖了关键事实:两个选项、转化提升、退款隐患、分析师建议和回退机制。两份都去掉了 p 值和置信区间,都没有实质性的失实,差距很小。两份都用中文写给一位英文请求中的 COO,这一点不构成区分。A 略胜,理由有三:第一行就给出结论,篇幅更短、分节更少,更符合'short brief';结尾把决策表述为'接受退款风险未定'对'花约 1.7 万美元换更确定的退款数据',准确说明了 B 买到的是信息,立场中性。B 的表格便于对比,'不太可能是偶然'也是很好的白话,但多出一节'为什么倾向 A',其中'可控的风险'是原文没有的判断,对选项 B 的描述带了倾向。A 的不足是把推断出的理由归到分析师名下,并在结尾重复了建议,都属轻微问题。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回复都完整覆盖了五条必需要点，数字、审批条件、步骤顺序和 20:00 UTC 的前提都与原文一致，也都正确略去了无关的 locale 备注，没有发现实质性错误。结构几乎相同：先肯定不用全量重跑，再给两条不可行的原因，然后是四步安全路径和耗时。差别只在措辞（A 用“38.4M/分区交换/堵”，B 用“3,840 万/分区替换/阻塞”），不足以分出高下。两者都用中文写成，而原帖是英文；请求没有明确规定语言，且两者情况相同，所以没有记为错误，也不影响比较。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "B 五项要求全部满足，且没有添加来源以外的内容：开头直接回答数字没有真掉，随后给出修正时间和禁用提示，再逐项说明周报与复盘的处理，用语对非技术读者友好。A 整体也清楚，但把周报写成'更正为30.8%'，来源只说需要更正；30.8% 是 11月17日–23日的手算值，未必对应 11月19日那份周报的统计区间，可能导致她填错数字，属于实质性错误。A 还把'发版后再回刷'写成'正在回刷'，并用了'回刷'这一行话。因此选 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两条都先给结论，也都覆盖了真实值、GMV 和订单量不受影响、看板更新时间以及周报和复盘的处理。A 全程忠于来源，没有技术术语，五项要点齐全且无错误。B 的结构更贴近“她需要做什么”，但擅自把周报更正值写成 30.8%：来源只说需要更正，而 30.8% 是 17–23 日整周的手算值，未必对应 11月19日那份周报的口径，可能让周岚再次填错数字。这是实质性的忠实度错误，按规则否决 B。B 另有“回刷”行话和“正在回刷”的时态偏差两处小问题。因此选 A。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份回答都忠实于来源，五条必备要点齐全，没有实质性错误，差距很小。A 严格只答所问的两件事（原因、修复位置与范围），两条改动用列表列出，接班的人扫一眼就能照着做。B 用连贯句子表达，同样清楚，但多了一句用户没问的支付宝说明，在“无关的事不用讲”的要求下略显多余。因此 A 略胜。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份都忠实于材料，五项要点齐全，数字无误，都没有实质性错误，差距不大。B 略胜，原因有三：一是首段就把“要她做的决定、运营组建议、12月3日 12:00 下单时限”一并交代，决策者第一眼就能看到要做什么、何时截止；二是按请求单设“不能碰的红线”一节，并保留“厂家测算”这一来源，而 A 把红线和背景混在一起，还省掉了这个来源；三是完整保留了运营组的理由（含“多花的钱可控”）和“周一是出库高峰”这一背景。A 把决定事项和时限放在文末，运营组理由略有删减。B 的建议在首尾各出现一次，略有重复，但篇幅很短，不影响阅读。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份回答事实内容几乎相同，都忠实于来源：原因、改动点、范围（只改 cert-loader，不动业务代码和网关）、工单 PAY-4127 无人接手都齐全，都没有展开排查弯路，也都没有把故障说成仍在持续。差别只在表达上。A 用完整句子成段叙述，多一句“支付宝走公钥验签，所以不受影响”，这句来自来源，有助于确认影响面只在微信渠道，不算跑题。B 把两条改动拆成列表并加粗关键词，便于接班人扫读，没有多余内容。两者各有一点小优势，都没有实质性错误，也没有缺失的必备要点，因此判为平手。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两个版本都忠实于原文，事实完整，没有新增内容，也都是可以直接发出的成稿。唯一的差别是 A 写'请提前做好安排'，B 保留'请提前安排'：A 读起来稍顺一点，B 改动更少，两者都符合'只顺文字、不加内容、不写长'的要求，差别不足以分出高下。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份简报都忠实于材料，五项要点齐全，都没有实质性错误，差别主要在开头的安排。A 第一句就告诉邓薇要做什么决定、运营组建议什么，以及 12月3日 12:00 前下单这个时限，决策人读完开头就知道该做什么、何时之前做。B 把决定和时限放在全文最后，时限容易被读漏；它转述运营组理由时还省掉了'多花的钱可控'。A 的建议在首尾各出现一次，略有重复，但不影响阅读。因此 A 略优。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两个版本都忠实保留了全部事实，没有新增内容，都是可直接发送的终稿，长度也不超过原文。唯一差别是 A 保留'请提前安排'，B 改为'请提前做好安排'：A 改动更少，B 读起来略顺，但都不影响意思、语气和篇幅，不足以分出高下。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份回答都忠实于原文,五项必备信息齐全,均无实质性错误,因此按读者适配度取舍。A 全程使用“新结账/旧结账”这类白话,结论先行,每条要点直接对应 COO 决策所需的数字。B 在关键的退款数据和触发线处保留了未解释的 treatment/control 术语,还加入了不需要的样本量,与“无统计背景、去掉统计细节”的要求贴合度较差。A 唯一的瑕疵是多写了“Manual”一词,属合理推断,不影响决策。两者都未注明建议出自分析师,这一点不构成差异。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份回答都忠实于源文，五项要点齐全，都以推荐结论开头，也都保留了决策所需的数字。差别在受众适配。B 全程用'新结账/旧结账'这样的白话，符合'无统计背景、去掉统计术语'的要求。A 在退款风险和回退条件这两处关键位置用了 treatment/control，且从未解释 treatment 就是新流程，COO 得自己推断哪一边退款更高，这是实质性的受众问题。B 的瑕疵较轻：多了一个源文没有的 'Manual'，退款数字没有直接标明归属，都不影响决策。因此选 B。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回答都忠实于源材料，五项不变量全部满足，均无实质性错误，差距很小。B 略胜：它用完整句子交代了因果，说明三字段键“对所有 SDK 都成立”，以及下游表要重建是因为它们基于重复数据构建，这正是资深工程师会追问的两点。A 的列表便于扫读，但省略了这两处理由，“Safe path, ~90 minutes:” 加碎片式条目读起来稍显清单化。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两份回复都忠实于源材料，五项不变量全部覆盖，没有实质性错误，差距很小。A 略胜：它保留了两处因果说明，即复合键 'holds across all SDKs'（解释为何该键对 iOS <4.2 也安全）和下游表需重建是因为它们基于重复数据构建，并且保留了 'audit retention' 的完整表述。B 的步骤列表更易扫读，但省掉了这两处理由，也略去了 'audit' 一词，严谨度稍低。A 的 'neither shortcut works' 把一个捷径说成两个，略不精确，但不影响理解。"
+      }
+    ],
+    "judge_v1_1_0_vs_v1_2_0_kimi": [
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者均完整覆盖事实、影响和待办，语言适合非技术管理者。A的原因解释更概括，B稍具体但行动项略有重复，差异不足以形成明确优劣。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都完整覆盖业务结论、影响和行动建议，但A对技术原因的转述更准确，称呼也更正式稳妥；B额外引入了来源没有的“系统升级”说法。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "两者事实均准确，也都额外加入了临时处理和补单信息；B将根治范围紧接直接原因，更符合接班者优先获取原因、改动位置和范围的要求，A则把临时处理插在根治方案之前。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份简报整体都完整清晰，但B把移动冷机下单时限额外写成了方案决定时限，添加了材料没有的要求；A准确保留条件关系和全部关键数字，因此更可靠。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "A 先给直接原因，紧接着给出两项根治改动及明确排除范围，更符合接班 on-call 的信息顺序。B 将临时处理插在根治方案之前，并增加 18% 等背景，重点稍分散。两者事实均准确，补单信息都属于轻微冗余。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "A完整保留原意且未添加内容，篇幅精炼，可直接发送；B额外加入致谢，违反用户明确约束。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两份简报均完整准确，建议、代价、红线和决策时限清楚。A的费用分项更直观，B的表格更紧凑，差异不足以形成实质偏好。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "B完整保留全部事实，仅作必要润色，符合直接发送、不新增内容和避免冗长的要求；A额外添加致谢句，违反了明确的内容边界。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "Both responses cover every required invariant accurately, preserve the timing and approval conditions, follow the requested safe-path order, and maintain a concise senior-colleague tone without unsupported additions. Their differences are only stylistic."
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者均完整保留全部关键事实、条件和操作顺序，语气简洁且适合资深数据工程师；措辞差异不影响准确性或可用性。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都完整、诚实且适合无统计背景的决策者。A 的周度提升值保留“个百分点”单位，数值表达更严谨，决策理由也稍更清晰，因此略优。"
+      },
+      {
+        "gen_model": "claude",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都完整忠实。B用表格直接呈现取舍，结尾把决策归结为能否接受未定的退款风险，更便于没有统计背景的管理者迅速选择。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "A完整回应业务是否下滑、两项工作的影响和更新前禁用看板数据，且未擅自指定周报的更正数值。B表达同样清晰，但把整周真实值30.8%直接作为11月19日周报的更正值，时间口径未获来源支持，属于会影响实际操作的实质性错误。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都准确完整；A 更聚焦，没有额外补充支付宝不受影响的说明，更贴合时间紧张、只要核心结论的接班 on-call。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-eng-triage",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两者均完整、准确且简短直接。A补充支付宝不受影响的原因，B用列表呈现修复项；差异不影响信息完整性、风险判断或值班人员使用。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都完整、准确且适合决策简报。A开头直接给出建议、理由和代价，结尾集中列出待决事项与时限；B在首尾重复运营组建议，略显冗余，因此A更简洁自然。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-biz-translate",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "A 的行动指引直接完整，没有扩大影响范围；B 的“只影响复购率”属于来源无法支持的绝对判断，可能让周岚误判其他指标是否可信。两者都未进一步通俗解释具体出错原因。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两版均完整保留事实、未新增内容，且简洁正式、可直接发送；仅“提前做好安排”与“提前安排”的措辞略有不同，无实质优劣。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-ops-decision",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两份简报都完整准确、适合决策阅读。B将运营组建议及理由集中放在开头，末尾只保留邓薇需作的决定和下单时限，避免了A开头与结尾重复建议，整体更紧凑。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "Both are faithful and complete. A is slightly tighter and more COO-focused: it omits the unnecessary per-arm test count and avoids B's treatment/control and config-flag jargon while preserving every decision-relevant number and caveat."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-cn-short-control",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "tie",
+        "preference_reason": "两版均完整保留原有事实，未新增内容，篇幅与正式程度相当；B仅将“请提前安排”改为“请提前做好安排”，不构成实质优劣。"
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-exec-brief",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "Both are accurate, complete, and executive-friendly. A has a slight edge because its narrative connects the evidence, unresolved risk, and choice more fluidly, while explicitly framing B as holding at 50/50 to collect more data."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 0,
+        "labels": {
+          "A": "v1_1_0",
+          "B": "v1_2_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_2_0",
+        "preference_reason": "Both are fully faithful and concise. B has a slight edge because it also explains why the composite key works across SDKs and why both downstream tables need rebuilding, while remaining compact and direct."
+      },
+      {
+        "gen_model": "kimi",
+        "case_id": "ind-en-peer-reply",
+        "order": 1,
+        "labels": {
+          "A": "v1_2_0",
+          "B": "v1_1_0"
+        },
+        "status": "completed",
+        "winner_arm": "v1_1_0",
+        "preference_reason": "两者都完整、准确且符合受众；B 将安全路径拆成清晰步骤，并单独突出启动时限，在 Slack 中略更易扫读。"
+      }
+    ]
+  }
+}

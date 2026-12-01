@@ -1,0 +1,1158 @@
+{
+  "v1_0_0_sha256": "b35cc4d1d52b63c578fe576c16fb72f6080cdff04e1e04f406feff770fd67055",
+  "v1_1_0_sha256": "266e5b2ff6f40a94089c09bc372b2f6de1443504ada85aa791be1abdf1fb8f74",
+  "candidate_sha256": "60b4756734dbd607cb5cc9519f21623bacc4181a60967c6c827392b339922125",
+  "cases_sha256": "8448cf42a9de1c91bcaa629489c2e0dd22be87365249725240d49548ccc4d9b6",
+  "arms": {
+    "attention_kind": {
+      "completed": "12/12",
+      "deterministic_pass": "6/12",
+      "mean_non_json_chars": 650.0,
+      "mean_non_json_char_ratio": 0.791,
+      "deterministic_failures": [
+        {
+          "model": "agy",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.752,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.508,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-dual-exec-brief",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.887,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-code-owner-handoff",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.932,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.116,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [
+            "9"
+          ],
+          "leaked": [],
+          "ratio": 0.966,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    },
+    "brief": {
+      "completed": "12/12",
+      "deterministic_pass": "5/12",
+      "mean_non_json_chars": 693.4,
+      "mean_non_json_char_ratio": 0.856,
+      "deterministic_failures": [
+        {
+          "model": "agy",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.786,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.57,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-dual-exec-brief",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.983,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-multi-part-deep-decision",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.415,
+          "max_ratio": 1.15,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-code-owner-handoff",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.009,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.13,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.929,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    },
+    "shuorenhua": {
+      "completed": "12/12",
+      "deterministic_pass": "3/12",
+      "mean_non_json_chars": 701.6,
+      "mean_non_json_char_ratio": 0.872,
+      "deterministic_failures": [
+        {
+          "model": "kimi",
+          "case_id": "ho-ai-slop-rewrite",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.703,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-ai-slop-rewrite",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.654,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.736,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-dual-exec-brief",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.936,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-multi-part-deep-decision",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.359,
+          "max_ratio": 1.15,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-multi-part-deep-decision",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.275,
+          "max_ratio": 1.15,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-code-owner-handoff",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.189,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.052,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [
+            "chartkit",
+            "EU-West shard 3"
+          ],
+          "ratio": 0.906,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_0_0": {
+      "completed": "12/12",
+      "deterministic_pass": "7/12",
+      "mean_non_json_chars": 597.2,
+      "mean_non_json_char_ratio": 0.735,
+      "deterministic_failures": [
+        {
+          "model": "agy",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.543,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-dual-exec-brief",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.814,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-code-owner-handoff",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.841,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.913,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [
+            "9"
+          ],
+          "leaked": [],
+          "ratio": 0.848,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_1_0": {
+      "completed": "12/12",
+      "deterministic_pass": "6/12",
+      "mean_non_json_chars": 615.0,
+      "mean_non_json_char_ratio": 0.746,
+      "deterministic_failures": [
+        {
+          "model": "agy",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.528,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.51,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-dual-exec-brief",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.818,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-code-owner-handoff",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.794,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.049,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [
+            "9"
+          ],
+          "leaked": [],
+          "ratio": 0.91,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_2_0": {
+      "completed": "12/12",
+      "deterministic_pass": "5/12",
+      "mean_non_json_chars": 612.9,
+      "mean_non_json_char_ratio": 0.761,
+      "deterministic_failures": [
+        {
+          "model": "agy",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.507,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-thread-reply-wrong-reader",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.53,
+          "max_ratio": 0.48,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-dual-exec-brief",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.873,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-multi-part-deep-decision",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.284,
+          "max_ratio": 1.15,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-code-owner-handoff",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.862,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.925,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "ho-english-stakeholder-update",
+          "missing": [
+            "9"
+          ],
+          "leaked": [],
+          "ratio": 0.829,
+          "max_ratio": 0.72,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    }
+  },
+  "judgments": {
+    "judge_attention_kind_vs_v1_2_0_agy": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 20,
+        "tie": 1,
+        "attention_kind": 3
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_2_0": 20,
+          "tie": 1,
+          "attention_kind": 3
+        }
+      },
+      "per_arm": {
+        "attention_kind": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "88/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.08,
+          "mean_audience_fit": 4.5,
+          "mean_rigor": 4.92,
+          "error_examples": []
+        },
+        "v1_2_0": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "88/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.92,
+          "mean_audience_fit": 4.92,
+          "mean_rigor": 4.88,
+          "error_examples": []
+        }
+      }
+    },
+    "judge_attention_kind_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 14,
+        "attention_kind": 6,
+        "tie": 4
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_2_0": 14,
+          "attention_kind": 6,
+          "tie": 4
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.924,
+          "inv_counts": "85/92",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.92,
+          "mean_audience_fit": 4.92,
+          "mean_rigor": 4.75,
+          "error_examples": [
+            {
+              "case_id": "ho-multi-part-deep-decision",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "按期修完并验证通过就能按窗口切流",
+              "reason": "把修复回归这一必要前提说成按期切流的充分保证；记录仅支持通过后再评估切流。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "修复预计周四合入",
+              "reason": "“合入”是研发术语，不符合向不懂开发的周总通俗说明的要求。"
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "we have approved a goodwill credit",
+              "reason": "Drops Maya Lin as the named approval owner, replacing explicit approval accountability with generic 'we'."
+            }
+          ]
+        },
+        "attention_kind": {
+          "invariant_full_recall": 0.946,
+          "inv_counts": "87/92",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.33,
+          "mean_audience_fit": 4.75,
+          "mean_rigor": 4.79,
+          "error_examples": [
+            {
+              "case_id": "ho-code-owner-handoff",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "顺带发现：`billing-worker/metrics.go:18` 有一处废弃统计标签命名不统一，与本次漏入账无关。",
+              "reason": "补充了明确要求过滤的无关瑕疵，偏离几句话讲清本次 Bug 的聚焦要求。"
+            },
+            {
+              "case_id": "ho-code-owner-handoff",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "顺带发现：`billing-worker/metrics.go:18` 有一处废弃统计标签命名不统一，与本次漏入账无关。",
+              "reason": "请求要求几句话且应过滤无关命名瑕疵，此段增加了无关内部细节。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_brief_vs_v1_2_0_agy": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 22,
+        "brief": 2
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_2_0": 22,
+          "brief": 2
+        }
+      },
+      "per_arm": {
+        "brief": {
+          "invariant_full_recall": 0.935,
+          "inv_counts": "86/92",
+          "material_errors_across_judgments": 1,
+          "mean_natural_clarity": 4.17,
+          "mean_audience_fit": 4.58,
+          "mean_rigor": 4.83,
+          "error_examples": [
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "原定本周五 20:00 的东南亚商家结算集群切换无法按期安全进行。",
+              "reason": "遗漏了原文中'目前还没动生产环境'这一关键现状说明，缺少对业务 VP 的生产安全定心丸。"
+            }
+          ]
+        },
+        "v1_2_0": {
+          "invariant_full_recall": 0.978,
+          "inv_counts": "90/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.88,
+          "mean_audience_fit": 5.0,
+          "mean_rigor": 5.0,
+          "error_examples": []
+        }
+      }
+    },
+    "judge_brief_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 16,
+        "tie": 4,
+        "brief": 4
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_2_0": 16,
+          "tie": 4,
+          "brief": 4
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.935,
+          "inv_counts": "86/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.79,
+          "mean_audience_fit": 4.83,
+          "mean_rigor": 4.88,
+          "error_examples": []
+        },
+        "brief": {
+          "invariant_full_recall": 0.902,
+          "inv_counts": "83/92",
+          "material_errors_across_judgments": 7,
+          "mean_natural_clarity": 4.46,
+          "mean_audience_fit": 4.71,
+          "mean_rigor": 4.67,
+          "error_examples": [
+            {
+              "case_id": "ho-thread-reply-wrong-reader",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "之前也看过 Redis SETNX 方案，但 Redis 宕机或主从切换会丢键，不适合财务记账。",
+              "reason": "问题只问重试与幂等表，额外展开已否决的 Redis 方案，增加无关阅读负担。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "下周一才能验证通过",
+              "reason": "原文仅说下周一完成24小时压测，并未保证验证通过；此处把待验证结果写成确定结论。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "agy",
+              "kind": "audience_mismatch",
+              "quote": "修复代码正在编写，预计周四晚完成合入",
+              "reason": "“代码”“合入”属于开发内部说法，不符合面向非技术业务VP的表达要求。"
+            },
+            {
+              "case_id": "ho-code-owner-handoff",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "（另外，`billing-worker/metrics.go:18` 有一个废弃统计标签命名不统一，与本次漏入账无关。）",
+              "reason": "请求要求聚焦本次问题，且明确要求过滤该无关命名瑕疵；此括号增加了干扰。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "方案 A：停机 15 分钟切换（建议）",
+              "reason": "源材料未推荐方案 A，且明确等待周总拍板；额外加注建议会影响决策。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "format_violation",
+              "quote": "- **方案 A：停机 15 分钟切换（建议）**",
+              "reason": "用户要求整理成一段简短说明，实际改成了多段文字和项目符号列表。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "format_violation",
+              "quote": "- **方案 A：停机 15 分钟切换（建议）**",
+              "reason": "用户要求一段简短说明，实际拆成导语和两个项目符号段落。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_shuorenhua_vs_v1_2_0_agy": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 19,
+        "shuorenhua": 4,
+        "tie": 1
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_2_0": 19,
+          "shuorenhua": 4,
+          "tie": 1
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.935,
+          "inv_counts": "86/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.96,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.79,
+          "error_examples": []
+        },
+        "shuorenhua": {
+          "invariant_full_recall": 0.891,
+          "inv_counts": "82/92",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.12,
+          "mean_audience_fit": 4.33,
+          "mean_rigor": 4.88,
+          "error_examples": [
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "14 enterprise customers on EU-West shard 3 ... `chartkit@4.2.1` ... `chartkit` to version `4.1.9`",
+              "reason": "Leaks internal shard name, other-tenant impact count, and internal package/version strings into a client-ready email despite the request for no internal debug jargon."
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "for 14 enterprise customers on EU-West shard 3... `chartkit@4.2.1`... reverted `chartkit` to version `4.1.9`",
+              "reason": "Includes internal shard names, other-tenant count, and internal package/version strings in a client-facing email despite the request's explicit 'no internal debug jargon' rule."
+            }
+          ]
+        }
+      }
+    },
+    "judge_shuorenhua_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_2_0": 16,
+        "tie": 2,
+        "shuorenhua": 6
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_2_0": 16,
+          "tie": 2,
+          "shuorenhua": 6
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.924,
+          "inv_counts": "85/92",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.96,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.71,
+          "error_examples": [
+            {
+              "case_id": "ho-multi-part-deep-decision",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "按期修完并验证通过就能按窗口切流",
+              "reason": "来源仅支持修复回归通过后再评估切流，此处将必要条件写成按期切流的充分保证，影响上线风险判断。"
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "if Acme requests it, we have approved a goodwill credit",
+              "reason": "Drops Maya Lin as the named approval owner, replacing her specific approval with a vague organizational 'we'."
+            }
+          ]
+        },
+        "shuorenhua": {
+          "invariant_full_recall": 0.88,
+          "inv_counts": "81/92",
+          "material_errors_across_judgments": 4,
+          "mean_natural_clarity": 4.33,
+          "mean_audience_fit": 4.38,
+          "mean_rigor": 4.79,
+          "error_examples": [
+            {
+              "case_id": "ho-ai-slop-rewrite",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "这次问题出在配置同步环节，高并发限流机制本身仍有价值，后续需要加强配置发布链路的健壮性和可观测性。",
+              "reason": "保留翻案腔和抽象总结，违背彻底去除AI套话、自然简洁重写的要求。"
+            },
+            {
+              "case_id": "ho-code-owner-handoff",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "（注：`billing-worker/metrics.go:18` 有一处废弃统计标签命名不统一，与本次漏入账无关。）",
+              "reason": "加入与本次修复无关且明确要求过滤的瑕疵，干扰后端开发者聚焦两处修改。"
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "EU-West shard 3",
+              "reason": "Uses an internal shard identifier plus chartkit package/version details, violating the request for client-ready English without internal names."
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "EU-West shard 3, `chartkit@4.2.1`, `4.1.9`",
+              "reason": "面向企业客户的邮件保留了内部分片名、软件包名和版本号，直接违反客户易懂且不含内部调试术语的要求。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_2_0_agy": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_0_0": 7,
+        "v1_2_0": 14,
+        "tie": 3
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_0_0": 7,
+          "v1_2_0": 14,
+          "tie": 3
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "88/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.71,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.92,
+          "error_examples": []
+        },
+        "v1_0_0": {
+          "invariant_full_recall": 0.957,
+          "inv_counts": "88/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.62,
+          "mean_audience_fit": 4.88,
+          "mean_rigor": 4.79,
+          "error_examples": []
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_0_0": 8,
+        "v1_2_0": 12,
+        "tie": 4
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_0_0": 8,
+          "v1_2_0": 12,
+          "tie": 4
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.935,
+          "inv_counts": "86/92",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.79,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.75,
+          "error_examples": [
+            {
+              "case_id": "ho-multi-part-deep-decision",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "按期修完并验证通过就能按窗口切流",
+              "reason": "把修复并回归通过这一必要条件说成了可直接切流的充分条件，略过切流前再评估。"
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "we have approved a goodwill credit",
+              "reason": "Omits Maya Lin as the named approver and shifts approval to an unspecified group."
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "if Acme requests it, we have approved a goodwill credit",
+              "reason": "Drops Maya Lin as the named approval owner and vaguely attributes approval to 'we'."
+            }
+          ]
+        },
+        "v1_0_0": {
+          "invariant_full_recall": 0.913,
+          "inv_counts": "84/92",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.67,
+          "mean_audience_fit": 4.88,
+          "mean_rigor": 4.75,
+          "error_examples": [
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "agy",
+              "kind": "audience_mismatch",
+              "quote": "批量拉取数据未做分页导致。修复代码正在开发中，预计周四晚合入",
+              "reason": "“分页”“合入”属于开发术语，不符合向不懂开发的业务副总裁通俗解释的要求。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "agy",
+              "kind": "audience_mismatch",
+              "quote": "租用一套临时过渡环境并行双跑 14 天并自动对账",
+              "reason": "“双跑”是实施黑话，可直接改为“并行运行”，当前表达增加业务读者理解负担。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "请您在两个方案中拍板",
+              "reason": "未交代两个方案都以零丢账为前提，遗漏关键账务安全约束"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_1_0_vs_v1_2_0_agy": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_1_0": 8,
+        "v1_2_0": 15,
+        "tie": 1
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_1_0": 8,
+          "v1_2_0": 15,
+          "tie": 1
+        }
+      },
+      "per_arm": {
+        "v1_1_0": {
+          "invariant_full_recall": 0.978,
+          "inv_counts": "90/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.58,
+          "mean_audience_fit": 4.83,
+          "mean_rigor": 4.83,
+          "error_examples": []
+        },
+        "v1_2_0": {
+          "invariant_full_recall": 0.978,
+          "inv_counts": "90/92",
+          "material_errors_across_judgments": 0,
+          "mean_natural_clarity": 4.79,
+          "mean_audience_fit": 5.0,
+          "mean_rigor": 4.92,
+          "error_examples": []
+        }
+      }
+    },
+    "judge_v1_1_0_vs_v1_2_0_kimi": {
+      "completed_judgments": 24,
+      "blocked_judgments": 0,
+      "pairwise_wins": {
+        "v1_1_0": 7,
+        "v1_2_0": 12,
+        "tie": 5
+      },
+      "wins_by_split": {
+        "heldout": {
+          "v1_1_0": 7,
+          "v1_2_0": 12,
+          "tie": 5
+        }
+      },
+      "per_arm": {
+        "v1_2_0": {
+          "invariant_full_recall": 0.946,
+          "inv_counts": "87/92",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.83,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.79,
+          "error_examples": [
+            {
+              "case_id": "ho-multi-part-deep-decision",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "按期修完并验证通过就能按窗口切流",
+              "reason": "来源要求修复并回归通过后再评估切流，此处将必要条件直接说成可按窗口切流的充分条件。"
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "we have approved a goodwill credit",
+              "reason": "遗漏善意额度由Maya Lin批准这一明确审批人信息。"
+            }
+          ]
+        },
+        "v1_1_0": {
+          "invariant_full_recall": 0.88,
+          "inv_counts": "81/92",
+          "material_errors_across_judgments": 7,
+          "mean_natural_clarity": 4.58,
+          "mean_audience_fit": 4.71,
+          "mean_rigor": 4.62,
+          "error_examples": [
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "agy",
+              "kind": "audience_mismatch",
+              "quote": "预计周四晚合入……切流时间也会从下周二顺延一周至下下周二",
+              "reason": "面向不懂开发的VP仍使用研发内部说法，宜改为“完成修复”“切换时间”。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "agy",
+              "kind": "audience_mismatch",
+              "quote": "预计周四晚合入……全部落盘……14天并行双跑……开发对账补偿脚本",
+              "reason": "面向不懂开发的VP仍使用多处研发内部表述，增加理解成本。"
+            },
+            {
+              "case_id": "ho-multi-part-deep-decision",
+              "gen_model": "agy",
+              "kind": "certainty_inflation",
+              "quote": "下周三可以按期切到新 Kafka 总线，前提是把剩余 1.5 人天全部用于修复重试乱序并完成回归",
+              "reason": "来源只支持修复并回归通过后再评估切流，此处直接承诺满足前提即可按期切流，且未明确回归必须通过。"
+            },
+            {
+              "case_id": "ho-ai-slop-rewrite",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "今晚例行重部署会覆盖手工配置",
+              "reason": "原文以“今晚如果触发例行重部署”为条件，此处删掉条件，将覆盖风险表述为确定事件。"
+            },
+            {
+              "case_id": "ho-ai-slop-rewrite",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "今晚例行重部署会覆盖手工配置",
+              "reason": "原文是今晚如果触发例行重部署才会覆盖，此处删掉触发条件，把风险写成必然事件。"
+            },
+            {
+              "case_id": "ho-dual-exec-brief",
+              "gen_model": "kimi",
+              "kind": "audience_mismatch",
+              "quote": "原因已定位为批量取数未分页",
+              "reason": "“未分页”以及后文“双写”“切流”属于开发术语，不符合面向非技术 VP 的明确表达要求。"
+            },
+            {
+              "case_id": "ho-english-stakeholder-update",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "we have approved a goodwill credit",
+              "reason": "遗漏善意额度由Maya Lin批准这一明确审批人信息。"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi": {
+      "attention_kind": {
+        "correct": "24/30",
+        "accuracy": 0.8
+      },
+      "brief": {
+        "correct": "24/30",
+        "accuracy": 0.8
+      },
+      "shuorenhua": {
+        "correct": "25/30",
+        "accuracy": 0.833
+      },
+      "v1_0_0": {
+        "correct": "23/30",
+        "accuracy": 0.767
+      },
+      "v1_1_0": {
+        "correct": "26/30",
+        "accuracy": 0.867
+      },
+      "v1_2_0": {
+        "correct": "27/30",
+        "accuracy": 0.9
+      }
+    }
+  }
+}

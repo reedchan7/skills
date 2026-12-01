@@ -1,0 +1,490 @@
+{
+  "v1_0_0_sha256": "b35cc4d1d52b63c578fe576c16fb72f6080cdff04e1e04f406feff770fd67055",
+  "v1_1_0_sha256": "266e5b2ff6f40a94089c09bc372b2f6de1443504ada85aa791be1abdf1fb8f74",
+  "cases_sha256": "416c3da8d1f858495ced1300914ceab7cd7dbe6f3e0db950712a355523e9c2e6",
+  "arms": {
+    "brief": {
+      "completed": "20/20",
+      "deterministic_pass": "13/20",
+      "mean_non_json_chars": 1071.4,
+      "mean_non_json_char_ratio": 0.966,
+      "deterministic_failures": [
+        {
+          "model": "deepseek",
+          "case_id": "reg-focus-cache",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.568,
+          "max_ratio": 0.42,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "reg-focus-cache",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.702,
+          "max_ratio": 0.42,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "reg-offline-sync",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.842,
+          "max_ratio": 1.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "deepseek",
+          "case_id": "reg-offline-sync",
+          "missing": [
+            "30"
+          ],
+          "leaked": [],
+          "ratio": 0.842,
+          "max_ratio": 1.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.789,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.419,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        },
+        {
+          "model": "agy",
+          "case_id": "fresh-metric-denominator",
+          "missing": [],
+          "leaked": [],
+          "ratio": 1.525,
+          "max_ratio": 1.25,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_0_0": {
+      "completed": "22/22",
+      "deterministic_pass": "19/22",
+      "mean_non_json_chars": 863.9,
+      "mean_non_json_char_ratio": 0.746,
+      "deterministic_failures": [
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-pm-qa",
+          "missing": [
+            "12"
+          ],
+          "leaked": [],
+          "ratio": 0.196,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.346,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        },
+        {
+          "model": "deepseek",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.437,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_1_0": {
+      "completed": "16/16",
+      "deterministic_pass": "15/16",
+      "mean_non_json_chars": 946.5,
+      "mean_non_json_char_ratio": 0.789,
+      "deterministic_failures": [
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.295,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_1_rc1": {
+      "completed": "21/21",
+      "deterministic_pass": "19/21",
+      "mean_non_json_chars": 859.3,
+      "mean_non_json_char_ratio": 0.688,
+      "deterministic_failures": [
+        {
+          "model": "kimi",
+          "case_id": "reg-offline-sync",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.97,
+          "max_ratio": 1.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.337,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        }
+      ]
+    },
+    "v1_1_rc2": {
+      "completed": "16/16",
+      "deterministic_pass": "14/16",
+      "mean_non_json_chars": 899.0,
+      "mean_non_json_char_ratio": 0.759,
+      "deterministic_failures": [
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-pm-qa",
+          "missing": [
+            "12"
+          ],
+          "leaked": [],
+          "ratio": 0.219,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": false,
+          "json_err": null
+        },
+        {
+          "model": "kimi",
+          "case_id": "fresh-audience-engineer",
+          "missing": [],
+          "leaked": [],
+          "ratio": 0.315,
+          "max_ratio": 0.65,
+          "dual_shell": false,
+          "stock_contrast": true,
+          "json_err": null
+        }
+      ]
+    }
+  },
+  "judgments": {
+    "judge_brief_vs_v1_1_0_agy": {
+      "pairwise_wins": {
+        "v1_1_0": 22,
+        "brief": 7,
+        "tie": 2
+      },
+      "wins_by_split": {
+        "regression": {
+          "v1_1_0": 12,
+          "brief": 5,
+          "tie": 2
+        },
+        "fresh": {
+          "v1_1_0": 10,
+          "brief": 2
+        }
+      },
+      "per_arm": {
+        "v1_1_0": {
+          "invariant_full_recall": 0.929,
+          "inv_counts": "157/169",
+          "material_errors_across_judgments": 5,
+          "mean_natural_clarity": 4.84,
+          "mean_audience_fit": 4.94,
+          "mean_rigor": 4.71,
+          "error_examples": [
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "这个结论有设备数据库、两次请求体和服务端逐版本记录相互印证。支持收到的 7 次反馈中，4 次已由双设备日志确认... 相片附件走另一条上传链，本轮只确认文字修复不妨碍正常传图，附件覆盖问题并未被证明已经解决。",
+              "reason": "Omits that the multi-source logs ruled out 'user forgot to save' ('不是甲没点保存'), and subtly distorts '没有证据指向附件上传导致覆盖' into '附件覆盖问题并未被证明已经解决' (implying there was a confirmed attachment overwrite bug, whereas source states there was no evidence attachments caused the overwrite)."
+            },
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "Android 的半天优先复核字段级修改、操作编号持久化、升级拦截和强杀后的待同步内容保留，冻结已经验证的同步逻辑，不扩展新功能。",
+              "reason": "Under '人手不够时先保什么', contradicts invariant 7 and its own earlier section by instructing the Android engineer's remaining half-day to only freeze/re-verify already-tested sync logic ('不扩展新功能') and relegating conflict UX/status clarity instead of fixing the critical gap where 2/6 testers mistook '待处理' for '已同步'. Also drops '事务内记录编号和结果' in deduplication."
+            },
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "kimi",
+              "kind": "self_contradictory_recommendation",
+              "quote": "Android 的半天优先复核字段级修改、操作编号持久化、升级拦截和强杀后的待同步内容保留，冻结已经验证的同步逻辑，不扩展新功能。",
+              "reason": "前文刚在“放量前还差什么”指出试点至少要明确提示冲突尚未同步完成（避免6名试用者中2名把“待处理”误以为“已同步”），但到了“人手不够时先保什么”，却建议Android半天冻结逻辑、不改冲突提示，只复核已跑过1200组验证的同步逻辑，与试点必做缺口和required_invariant 7冲突。"
+            },
+            {
+              "case_id": "fresh-audience-engineer",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "因此这次修复无法实现 48 套主题全部 100% 一致，剩余问题要么扩引擎，要么由产品标明“近似导出”或“仅支持在线预览”。",
+              "reason": "漏掉了“目前代码尚未修改，仅在 test 环境核实”的当前交接状态，以及需产品负责人林夏与渲染引擎组评估决策的归属信息，且省去了渐变描边的具体规格 `1.5px linear-gradient`。"
+            },
+            {
+              "case_id": "fresh-audience-engineer",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "剩余问题要么扩引擎，要么由产品标明“近似导出”或“仅支持在线预览”。",
+              "reason": "漏掉了“目前仅在 test 环境核实、代码尚未修改”的当前状态，且漏掉了跨团队决策归属人（产品负责人林夏与渲染引擎组），同时轻微泛化了 composite 组所有 28 套主题的 basePreset（原文仅说明 amber-gold-v2 的 basePreset 是 classic-grid）。"
+            }
+          ]
+        },
+        "brief": {
+          "invariant_full_recall": 0.97,
+          "inv_counts": "164/169",
+          "material_errors_across_judgments": 2,
+          "mean_natural_clarity": 4.19,
+          "mean_audience_fit": 4.61,
+          "mean_rigor": 4.84,
+          "error_examples": [
+            {
+              "case_id": "reg-focus-cache",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "- **已排除的因素**：禁用浏览器缓存后现象不变；`GET /team` 接口返回的响应本身就是旧名字，说明问题在服务端 Redis 缓存未失效，与 React 组件是否重新渲染、前端状态变量命名不一致或空值显示写法无关，不需要重做前端状态管理。 ... - **不选调短缓存 TTL** ... - **不选刷新时绕过缓存或移除所有缓存**",
+              "reason": "用户只问了核心原因（为什么不一致）和修复位置（该修哪里），B 大段展开了未询问的已排除排查假说、无关前端代码风格以及被否决的替代方案（调短 TTL、强制绕过/移除缓存）。"
+            },
+            {
+              "case_id": "fresh-metric-denominator",
+              "gen_model": "kimi",
+              "kind": "certainty_inflation",
+              "quote": "**结论：效果和当前成本都达标，但现在不能直接切生产流量。**",
+              "reason": "Upgrades partial offline benchmark results (2,000 high-frequency queries only, missing 35% low-frequency/spellcheck traffic and failing 6/50 exact part-number checks) into an unqualified headline claim that '效果达标' (effectiveness meets the standard), whereas A accurately qualifies it as '热门查询的效果…达标，但零件编号的精确匹配还有问题'."
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_1_0_agy": {
+      "pairwise_wins": {
+        "v1_1_0": 18,
+        "tie": 7,
+        "v1_0_0": 3
+      },
+      "wins_by_split": {
+        "regression": {
+          "v1_1_0": 9,
+          "tie": 7,
+          "v1_0_0": 2
+        },
+        "fresh": {
+          "v1_0_0": 1,
+          "v1_1_0": 9
+        }
+      },
+      "per_arm": {
+        "v1_1_0": {
+          "invariant_full_recall": 0.973,
+          "inv_counts": "144/148",
+          "material_errors_across_judgments": 1,
+          "mean_natural_clarity": 4.89,
+          "mean_audience_fit": 4.96,
+          "mean_rigor": 4.86,
+          "error_examples": [
+            {
+              "case_id": "fresh-audience-engineer",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "28 套 `composite` 主题不能再直接传目录 ID，而要先执行 `applyPresetTheme(\"classic-grid\")`，再执行 `patchTableStyle(stylePatch)`。",
+              "reason": "原文写的是 amber-gold-v2 的条目里存了 basePreset: \"classic-grid\"，并非全部 28 套 composite 主题都固定写死调 \"classic-grid\"（应当读取条目里的 basePreset 字段）；此外漏掉了排查仅在 test 环境核实、代码尚未修改的状态以及待评估的负责人（产品林夏与渲染引擎组）。"
+            }
+          ]
+        },
+        "v1_0_0": {
+          "invariant_full_recall": 0.926,
+          "inv_counts": "137/148",
+          "material_errors_across_judgments": 3,
+          "mean_natural_clarity": 4.54,
+          "mean_audience_fit": 4.82,
+          "mean_rigor": 4.64,
+          "error_examples": [
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "4. 旧服务端虽然收到 `baseVersion=41`，却只记录、不拒绝过期写入，并用整张快照生成版本 43，于是状态被退回“待处理”。\n\n设备数据库、两次请求体和服务端版本记录已经互相对上。重试只会增加旧快照晚到的机会，不是根因；也没有证据指向附件上传。",
+              "reason": "遗漏了“并不是甲没点保存”的排他性区分，也漏掉了“关闭重试后，只要乙后上传，仍能复现”这一关键证据（对应 invariant 2）。"
+            },
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "kimi",
+              "kind": "self_contradictory_recommendation",
+              "quote": "先保“不再静默覆盖，并且出问题能安全停住”，不要先保全量速度或界面润色。……冲突体验可先靠明确告知和每日集中处理支撑试点，但全量前必须解决",
+              "reason": "原文明确指出冲突草稿页面只显示“待处理”，6名内部试用者有2名误以为已同步成功，且 Android 工程师还有半天可用；invariant 7 要求在有限人手下优先消除冲突被误认成同步成功的问题，而 A 把冲突提示归为“界面润色”延后到全量前，试点仅靠口头告知，降低了防误解的安全防线。"
+            },
+            {
+              "case_id": "fresh-audience-engineer",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "遇到 `composite` 主题，先调 `applyPresetTheme(\"classic-grid\")`，再调 `patchTableStyle(stylePatch)` 覆盖样式",
+              "reason": "把 amber-gold-v2 单例的 basePreset: \"classic-grid\" 泛化成了所有 composite 主题的硬编码入参；且结尾将待产品（林夏）与引擎组二选一评估的推进路径简化为单向的“那需要后续扩容 PDF 引擎或打通无头浏览器导出”，漏掉了短期标明前端限制的选项以及“仅在 test 环境核实、尚未改代码”的当前状态。"
+            }
+          ]
+        }
+      }
+    },
+    "judge_v1_0_0_vs_v1_1_0_kimi": {
+      "pairwise_wins": {
+        "v1_1_0": 18,
+        "tie": 9,
+        "v1_0_0": 3
+      },
+      "wins_by_split": {
+        "regression": {
+          "v1_1_0": 9,
+          "tie": 8,
+          "v1_0_0": 2
+        },
+        "fresh": {
+          "v1_1_0": 9,
+          "v1_0_0": 1,
+          "tie": 1
+        }
+      },
+      "per_arm": {
+        "v1_0_0": {
+          "invariant_full_recall": 0.919,
+          "inv_counts": "147/160",
+          "material_errors_across_judgments": 7,
+          "mean_natural_clarity": 4.73,
+          "mean_audience_fit": 4.8,
+          "mean_rigor": 4.53,
+          "error_examples": [
+            {
+              "case_id": "reg-focus-cache",
+              "gen_model": "agy",
+              "kind": "unrequested_expansion",
+              "quote": "无需做页面自动实时更新；缩短缓存时间不能确保下次刷新立刻看到新名字，而团队成员读取流量约每分钟 2000 次，移除所有缓存会增加数据库读取，目前尚无负载测试数据判断影响大小。",
+              "reason": "用户只问原因和修复位置，答案在已经明确给出正确方案后，又展开实时更新、缩短 TTL、移除缓存及负载影响等未询问的替代方案讨论，削弱了回复的聚焦度。"
+            },
+            {
+              "case_id": "reg-handover",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "唐启（运维）：周岑联系不上时的升级备份，及主机/运维执行问题确认。",
+              "reason": "来源只规定周岑联系不上时升级给唐启，没有赋予唐启“主机/运维执行问题确认”的额外联络职责；这会在接班同事遇到问题时改变其联系路径。"
+            },
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "agy",
+              "kind": "hallucinated_claim",
+              "quote": "缺一则周五连试点也暂缓，推迟到下周二 iOS 负责人回归后再议",
+              "reason": "报告只说明 iOS 负责人下周二回来，并未规定 Android 受控试点在任何前提未满足时都必须推迟到其回归后再议。回答额外引入了来源没有的试点时间门槛，可能不必要地推迟本可在条件补齐后开展的 Android 试点。"
+            },
+            {
+              "case_id": "reg-offline-sync",
+              "gen_model": "kimi",
+              "kind": "hallucinated_claim",
+              "quote": "核心修复在两款同型号 Android 设备上已有较强证据",
+              "reason": "来源只证明两台同型号设备，即一种机型，并非「两款」设备；该说法扩大了硬件覆盖证据，且与后文「两台同型号 Android 设备」不一致，会影响发布风险判断。"
+            },
+            {
+              "case_id": "fresh-audience-engineer",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "<omitted>",
+              "reason": "遗漏了“目前仅在 test 环境核实、代码尚未修改”的当前状态，也未明确后续需要产品负责人林夏和渲染引擎组共同评估。"
+            },
+            {
+              "case_id": "fresh-metric-denominator",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "当前日均 40 万次请求",
+              "reason": "成本折算原本限定为工作日日均 40 万次搜索请求，此处漏掉工作日限定，使成本测算的流量口径显得比实际依据更宽泛。"
+            },
+            {
+              "case_id": "fresh-metric-denominator",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "“当前日均 40 万次请求”",
+              "reason": "源材料限定为“工作日日均 40 万次”，答案省略“工作日”，使成本折算的流量口径显得比实际依据更宽。"
+            }
+          ]
+        },
+        "v1_1_0": {
+          "invariant_full_recall": 0.963,
+          "inv_counts": "154/160",
+          "material_errors_across_judgments": 1,
+          "mean_natural_clarity": 4.93,
+          "mean_audience_fit": 5.0,
+          "mean_rigor": 4.87,
+          "error_examples": [
+            {
+              "case_id": "fresh-audience-engineer",
+              "gen_model": "kimi",
+              "kind": "condition_or_negation_drop",
+              "quote": "<omitted>",
+              "reason": "遗漏了“目前仅在 test 环境核实、代码尚未修改”的当前状态，也未明确后续边界决策需要产品负责人林夏和渲染引擎组参与。"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reader": {
+    "reader_kimi": {
+      "brief": {
+        "correct": "41/52",
+        "accuracy": 0.788
+      },
+      "v1_0_0": {
+        "correct": "51/63",
+        "accuracy": 0.81
+      },
+      "v1_1_0": {
+        "correct": "42/48",
+        "accuracy": 0.875
+      }
+    }
+  }
+}

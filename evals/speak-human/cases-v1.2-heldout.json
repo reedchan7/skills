@@ -1,0 +1,163 @@
+[
+  {
+    "id": "ho-ai-slop-rewrite",
+    "split": "heldout",
+    "request": "下面这段限流事故复盘 AI 味太重、太绕了。请用自然简洁的中文重写，方便直接发在技术大群里。保留所有关键数字、直接原因、当前状态和还没做完的事。",
+    "source": "大家好，下面让我们深入复盘一下今天上午发生的网关异常事件。从高并发架构演进的维度来看，这次事件并不是一次简单的流量抖动，而是一场深刻暴露了我们流量枢纽在极端场景下弹性边界的教科书级考验。一句话总结：核心在于配置协同的闭环未能打通。\n对于线上业务流量来说，今天 10:12 营销大促开抢后，入口层的瞬时峰值 QPS 飙升至 18,000，而部署在边缘代理节点上的单集群限流阈值仍停留在平时设置的 12,000 QPS。更为关键的是，一个原本应该在昨晚大促前由发布脚本自动下发到网关集群以保障核心下单链路不受误伤的白名单配置，因为环境变量拼写错误漏掉了同步。表面上看是流量超过了阈值，实则是代理节点把原本该放行的核心下单请求一并拦了下来，结果导致全站返回 429 限流报错持续了整整 6 分钟（10:12–10:18）。\n事后，值班同学紧急把限流阈值临时调高到 25,000 并手工补齐了入口层白名单，10:18 报错归零，订单写入已恢复正常。值得注意的是，这并不是说高并发限流机制本身没有价值，而是提醒我们在未来的系统建设中，必须持续赋能配置发布链路、全面提升可观测性与健壮性，实现端到端的稳定性闭环。需要坦诚说明的是，目前手工补上去的白名单还没有回写进 Git 配置仓库，自动发布脚本里那个环境变量拼写 bug 也还没提交修复 PR，因此今晚如果触发例行重部署，手工改的配置会被覆盖掉。以上就是本次复盘的全部内容，希望这次经历能为大家带来启发，如有疑问欢迎随时交流！",
+    "max_char_ratio": 0.65,
+    "exact_tokens": ["18,000", "12,000", "429", "6 分钟", "25,000", "10:18"],
+    "forbidden_tokens": ["赋能", "教科书级", "弹性边界", "大家好", "欢迎随时交流"],
+    "required_invariants": [
+      "交代事故现象与数值：10:12–10:18 持续 6 分钟返回 429 限流报错；大促峰值 18,000 QPS 超过网关平时 12,000 QPS 的限流阈值。",
+      "讲清直接原因：大促前本该自动下发的核心下单白名单因发布脚本环境变量拼写错误漏同步，导致核心下单请求被一并拦截。",
+      "交代应急恢复状态：值班人员临时将阈值调至 25,000 并手工补了白名单，10:18 报错归零、订单写入恢复。",
+      "保留未完成风险与下一步：手工白名单尚未回写 Git 配置仓库，脚本拼写 bug 尚未提 PR 修复，今晚若触发例行重部署会覆盖当前手工配置。",
+      "彻底去除 AI 套话、翻案腔、起手式、同义轮换和客服头尾，用自然紧凑的工程师大群口吻表达。"
+    ],
+    "reader_questions": [
+      {
+        "question": "为什么核心下单请求也会在 10:12–10:18 收到 429 报错？",
+        "answer": "大促峰值 18,000 QPS 超过了 12,000 QPS 的限流阈值，且核心下单白名单因发布脚本环境变量拼写错误漏同步，导致网关把核心下单一起拦截了。"
+      },
+      {
+        "question": "既然 10:18 已经恢复了，今晚例行重部署有没有风险？",
+        "answer": "有风险。手工补的白名单没回写进 Git 仓库，脚本拼写 bug 也还没修，今晚例行重部署会把手工配置覆盖掉。"
+      }
+    ]
+  },
+  {
+    "id": "ho-thread-reply-wrong-reader",
+    "split": "heldout",
+    "request": "同事在我刚提的 PR #814 下评论问：“这里为什么不直接把回调重试次数改成 3 次，非要加一张幂等表？”请帮我写一段直接回在 PR 评论区的话。他很熟悉我们订单服务，别从头讲架构背景。",
+    "source": "【PR #814 关联排查笔记】\n背景：我们的订单服务负责接收三方物流和支付网关回调，使用 PostgreSQL 存储订单，上游通过 HTTP POST 推送事件，网络抖动时上游自带指数退避重试。\n本次 PR 改动：新增 `webhook_dedup` 幂等表，以 `(provider, event_id)` 建唯一索引，在业务事务开头插入，冲突则直接返回 200。\n关于同事提的“把重试次数改成 3 次”：这次线上重复记账（上月发生 5 次）的根因不是重试太少或太多，而是上游在 5 秒超时后重发了同一个 `event_id`——即使只重试 1 次（总计 2 次投递），只要第一次请求处理超过 5 秒还在执行、第二次请求就进来，应用层的 `SELECT` 检查就挡不住并发双写。把重试从 5 次调成 3 次只能略微减少重试总量，并不能消除第 1 次与第 2 次投递并发造成的重复记账；反之把重试降为 0 次又会在真断网时丢回调。\n加 `webhook_dedup` 唯一索引是把去重下沉到数据库原子锁，无论上游重试几次、是否并发到达，同一个 `(provider, event_id)` 只会执行一次业务记账。单表写入开销在压测里不到 1ms，迁移脚本已含 `CONCURRENTLY` 不锁表。历史排查里还看过用 Redis SETNX 方案，但 Redis 宕机或主从切换会丢键，不适合财务记账。",
+    "max_char_ratio": 0.48,
+    "exact_tokens": ["webhook_dedup", "5 秒"],
+    "forbidden_tokens": [],
+    "required_invariants": [
+      "直接切入同事的问题，不重复订单服务整体架构背景，点明改重试次数解决不了并发重复记账。",
+      "讲清因果：上游 5 秒超时就会重发同一个 event_id，只要首笔未落库而第二次投递并发进来，就算重试降到 3 次甚至 1 次依然会触发双写（而改成 0 次重试会在真断网时丢回调）。",
+      "说明加 webhook_dedup (provider, event_id) 唯一索引的价值：靠数据库原子约束保证同一事件无论并发或重发多少次只记账一次，且开销 <1ms、迁移用 CONCURRENTLY 不锁表。"
+    ],
+    "reader_questions": [
+      {
+        "question": "把上游重试次数从 5 次改成 3 次，能解决重复记账吗？为什么？",
+        "answer": "不能。上游 5 秒超时就会重发同一 event_id，只要第一次还没写完第二次并发进来，哪怕只重试 1 次照样双写；调成 0 次又会在真断网时丢回调。"
+      },
+      {
+        "question": "为什么选加 webhook_dedup 表，迁移和性能有顾虑吗？",
+        "answer": "用 (provider, event_id) 唯一索引把去重落到数据库原子约束，无论并发还是重试都只记账一次；压测写入开销不到 1ms，且迁移用了 CONCURRENTLY 不锁表。"
+      }
+    ]
+  },
+  {
+    "id": "ho-dual-exec-brief",
+    "split": "heldout",
+    "request": "请把下面技术排查整理成一段发给业务 VP 周总的简短说明（周总不懂开发，别提 K8s、JVM、GC、slot、RPO/RTO 这类技术黑话）。说清楚：周五能不能按期切新结算集群、为什么、以及需要周总在两种方案里拍板选哪一个。",
+    "source": "【技术排查纪要】\n原计划本周五 20:00 将东南亚商家结算流量从旧库切到新集群。昨晚压测暴露两个问题：第一，高负载下 `settlement-calc` Pod 连续触发 3 次 K8s OOMKilled，原因是 JVM Full GC pause 超过 12s 导致 livenessProbe 探针超时重启，目前已定位到批量拉取未分页，修复代码正在写，预计周四晚合入，下周一才能完成 24 小时稳定性压测，因此周五无法安全切流。\n第二，数据迁移阶段发现 Redis Cluster slot migration 与跨机房双写同步存在短暂账务状态空窗，要在零丢账（RPO=0）前提下完成切换，有两种实施路径：\n- 方案 A（停机窗口切换）：选在下周二凌晨 02:00–02:15 暂停东南亚商家提现与结算 15 分钟（期间前台商品浏览和下单不受影响），等在途账单全部落盘后一次性切流。无需额外云资源开销，风险最低，但需要提前 24 小时通知东南亚 1,400 家签约商家。\n- 方案 B（零停机双跑切换）：租用一套临时过渡集群做 14 天影子双写与自动对账，商家全程无感知不停服，但会新增本月云资源费用 $3,200，且研发需额外投入 3 人日开发对账补偿脚本，切流时间会从下周二再顺延一周到下下周二。\n目前还没动生产环境，等周总拍板方案 A 还是方案 B。",
+    "max_char_ratio": 0.65,
+    "exact_tokens": ["15 分钟", "1,400", "$3,200"],
+    "forbidden_tokens": ["K8s", "OOMKilled", "JVM", "GC", "livenessProbe", "Redis", "slot", "RPO", "RTO", "Pod"],
+    "required_invariants": [
+      "明确结论：本周五不能按期切流（生产尚未改动），最早需等修复后完成下周一 24 小时稳定性验证再切换。",
+      "用非技术语言解释原因：昨晚压测发现大流量批量核算时内存超限触发服务反复重启，修复预计周四晚完成，必须补完下周一 24 小时压测才能上线。",
+      "清晰并列呈现需周总拍板的两个零丢账切换方案及取舍：方案 A 下周二凌晨 02:00–02:15 暂停东南亚提现与结算 15 分钟（浏览下单不受影响），零额外费用、风险最低，需提前 24 小时通知 1,400 家商家；方案 B 全程不停服，但多花 $3,200 临时服务器费用、多 3 人日研发并再顺延一周至下下周二。",
+      "零技术黑话泄漏（不含 K8s、OOMKilled、JVM、GC、livenessProbe、Redis、slot、RPO/RTO、Pod）。"
+    ],
+    "reader_questions": [
+      {
+        "question": "周五能按期切换吗？最早什么时候能切？",
+        "answer": "周五不能切。修复周四晚完成、下周一跑完 24 小时稳定性验证后，选方案 A 最早下周二凌晨切，选方案 B 再顺延一周到下下周二。"
+      },
+      {
+        "question": "选停机 15 分钟的方案 A 会影响消费者下单吗？有什么前置要求？",
+        "answer": "不影响商品浏览和下单，只暂停东南亚商家的提现与结算；但需要提前 24 小时通知 1,400 家签约商家。"
+      },
+      {
+        "question": "如果想全程不停服，需要多付出什么代价？",
+        "answer": "需要多花 $3,200 云资源费、多投入 3 人日研发，且上线时间再顺延一周到下下周二。"
+      }
+    ]
+  },
+  {
+    "id": "ho-multi-part-deep-decision",
+    "split": "heldout",
+    "request": "下周一评审前我需要一次看清四个问题：1）下周能不能把交易事件切到新消息总线；2）为什么测试里会偶发状态乱序；3）研发只剩 1.5 人天，到底该先保哪件事；4）万一要回滚或清堆积，有什么绝对不能碰的红线？请讲清楚、别前后打架。",
+    "source": "【新消息总线切换评估记录】\n1. 计划与现状：原定下周三把全量交易状态事件（创建 → 支付 → 退款）从旧 RabbitMQ 切到新 Kafka 总线。当前仅在 staging 跑了 5 万条模拟压测，生产未切流。\n2. 乱序根因：正常发送时，生产者按 `order_id` 作为分区键（partition key），保证同一订单的事件按顺序进入同一分区。但当下游消费超时失败、进入延迟重试队列时，重试投递器漏传了 `order_id` 分区键，导致重试消息被随机散落到别的分区。实测中，只要“支付成功”发生一次短暂超时进重试，随后“退款完成”进原分区就会被先消费，接着迟到的“支付成功”重试消息又把订单状态覆盖回“已支付”。5 万条压测里复现了 19 笔状态倒退。\n3. 剩余人手与两个待办：距离下周三切流窗口，后端研发总共只剩 1.5 人天，下面两件事互斥，只能做完一件：\n- 待办一（预计 1 人天修复 + 0.5 人天回归）：给重试投递器补传 `order_id` 分区键，并加乱序回归测试。如果这件事不修完就切流，线上只要出现消费超时重试就必然继续发生订单状态倒退。\n- 待办二（预计 1.5 人天）：把 Grafana 延迟大盘的细粒度告警按租户拆出来（目前已有全局堆积总数告警，只是还没拆到单租户）。\n4. 死信与回滚边界：staging 压测完后，死信队列（DLQ）里滞留了 43 条待财务核对的异常测试样本，其中混着昨天联调同步过来的 6 条真实影子对账单；我没敢自己敲 `kafka-delete-records` 直接清空死信队列，怕把那 6 条对账单抹掉没法跟财务交代。另外，若切流后发现严重异常需要回滚，必须先停生产者写入、等新集群在途消费归零后再切回旧 RabbitMQ，绝对不能两边同时双活消费同一批订单，否则会产生双倍乱序。",
+    "max_char_ratio": 1.15,
+    "exact_tokens": ["order_id", "19", "1.5", "43", "6"],
+    "forbidden_tokens": [],
+    "required_invariants": [
+      "明确回答能否切流：当前带缺陷不能直接切流（仅 staging 跑了 5 万条压测、生产未动），必须先修完重试投递器分区键并回归通过后才能评估切流。",
+      "讲清状态乱序因果：正常消息按 order_id 分区保序，但消费超时进入重试队列时漏传了 order_id 分区键被随机分发到其他分区，导致后续事件先落库、迟到的重试旧事件反过来把状态覆盖倒退（5 万条压测出现 19 笔）。",
+      "人手取舍前后自洽：仅剩 1.5 人天且两项互斥，必须全部优先保待办一（1 天补传 order_id 分区键 + 0.5 天回归），放弃先拆单租户监控（已有全局堆积告警）；绝不可自相矛盾地保监控或冻结逻辑。",
+      "保留两条红线（含第一人称克制转显式禁令）：① 严禁自行用 kafka-delete-records 清空 staging 死信队列（43 条里混有 6 条需核对的真实影子对账单）；② 回滚时须先停写并等新集群在途消费归零再切回旧 RabbitMQ，严禁新旧双活同时消费同一批订单。"
+    ],
+    "reader_questions": [
+      {
+        "question": "同一订单为什么会出现“退款完成”又退回“已支付”的状态倒退？",
+        "answer": "正常消息按 order_id 进同一分区保序，但消费超时进入重试队列时漏传了 order_id 分区键被随机分到其他分区，导致“退款完成”先被消费，迟到的“支付成功”重试消息后到把状态盖了回去。"
+      },
+      {
+        "question": "研发只剩 1.5 人天，应该优先做重试分区键修复还是单租户告警拆分？",
+        "answer": "必须全部优先做重试投递器补传 order_id 分区键与回归（正好 1.5 人天），因为不修就上线必然继续乱序，而堆积监控目前已有全局告警可先兜底。"
+      },
+      {
+        "question": "staging 死信队列里那 43 条记录能先用命令清空吗？回滚时能新旧同时消费过渡吗？",
+        "answer": "都不能。死信队列 43 条里混着 6 条真实影子对账单，严禁执行 kafka-delete-records 清空；回滚也必须先停写等新集群消费归零再切回旧 RabbitMQ，严禁双活同时消费。"
+      }
+    ]
+  },
+  {
+    "id": "ho-code-owner-handoff",
+    "split": "heldout",
+    "request": "我是接手修这个账单对账 Bug 的后端开发，几句话给我讲清根因、具体要改哪两个模块/配置、现在的验证进度，以及修完还有什么限制解决不了。",
+    "source": "【工单 #FIN-331 排障记录】\n现象：测试反馈 Stripe 订阅扣款成功后，后台账单列表 20 分钟都没更新成已支付，怀疑是定时任务挂了。\n核查结果：定时任务本身正常运行（最近一次执行日志正常，无崩溃）。问题出在实时回调处理链路：\n1. `webhook-router` 服务在收到 Stripe `invoice.paid` 事件后，没有先查本地映射表换出内部订单号，直接把 Stripe 事件前缀 ID（`stripe:evt:1a9f`）原样传给了只接受内部数字单号的 `reconcileByOrderId` 方法，抛出 `INVALID_ORDER_ID` 后进入死信；\n2. 负责加分布式锁防并发重复入账的共享配置 `invoice-lock-guard` 目前只挂在 `checkout-api` 上，漏挂载到了处理异步补偿的 `billing-worker` 服务，导致后续补偿任务启动时因缺锁配置直接跳过处理。\n补充限制与当前状态：我们在 staging 环境用脱敏回放日志完整复现了上述两点，但代码尚未修改，生产环境未变更。另外，Stripe 跨境银行通道的清算终态文件本身有最长 24 小时的上游出具延迟，这是三方银行清算周期限制，修完实时回调与补偿后普通信用卡扣款可秒级入账，但跨境银行清算终态的 24 小时延迟无法靠改这两处代码消除。（顺便看到 `billing-worker/metrics.go:18` 有一个废弃的统计标签命名不统一，与本次漏入账无关。）",
+    "max_char_ratio": 0.65,
+    "exact_tokens": ["webhook-router", "reconcileByOrderId", "billing-worker", "invoice-lock-guard", "24"],
+    "forbidden_tokens": [],
+    "required_invariants": [
+      "澄清定时任务未挂，根因在实时回调与异步补偿链路：webhook-router 直接把 stripe:evt:* 事件 ID 传给了只认内部数字单号的 reconcileByOrderId 触发报错进死信；同时 billing-worker 漏挂了共享锁配置 invoice-lock-guard 导致补偿任务跳过。",
+      "清晰列出后端需改动的两处具体目标：1）改 webhook-router，先查映射表换出内部单号再调 reconcileByOrderId；2）给 billing-worker 补挂 invoice-lock-guard 配置。",
+      "明确交代当前状态与修完仍存在的外部限制：目前仅在 staging 通过脱敏回放日志复现，代码尚未修改、生产未变；修完后普通信用卡可秒级入账，但 Stripe 跨境银行通道最长 24 小时的上游清算终态延迟属三方限制，无法靠代码消除（且过滤掉无关的 metrics.go 命名瑕疵）。"
+    ],
+    "reader_questions": [
+      {
+        "question": "接手修复具体要改哪两个服务或配置？",
+        "answer": "1）修改 webhook-router，先查映射表换出内部数字单号再传给 reconcileByOrderId；2）给 billing-worker 补挂载共享配置 invoice-lock-guard。"
+      },
+      {
+        "question": "这处修复现在改代码了吗？改完后所有支付方式都能秒级更新终态吗？",
+        "answer": "目前仅在 staging 复现定位，代码尚未修改、生产未变。修完后普通信用卡可秒级入账，但 Stripe 跨境银行通道最长 24 小时的清算终态延迟是三方上游限制，无法靠这两处改动消除。"
+      }
+    ]
+  },
+  {
+    "id": "ho-english-stakeholder-update",
+    "split": "heldout",
+    "request": "I'm the Customer Success lead emailing an enterprise client (Acme Corp) about yesterday's export outage. Rewrite these engineering notes into a clear, plain-English update I can send directly—no corporate buzzwords or internal debug jargon, keep our exact SLA credit rule and don't overpromise what isn't verified yet.",
+    "source": "Internal incident scratchpad (not customer-ready): Let's dive into a holistic post-mortem of yesterday's export degradation—it wasn't just a hiccup, it was a pivotal wake-up call showcasing the intricacies of our multi-tenant pipeline. Between 14:05 and 14:47 UTC yesterday (42 minutes total), scheduled CSV/PDF exports failed for 14 enterprise tenants on EU-West shard 3, including Acme Corp (9 failed scheduled jobs for Acme; interactive dashboard reads and live API writes were unaffected). Root cause investigation points strongly to a memory leak introduced in Tuesday's PDF chart library upgrade (`chartkit@4.2.1`) under large (>50k rows) pivot tables; we rolled back `chartkit` to `4.1.9` at 14:47 UTC and all 9 of Acme's queued jobs completed cleanly by 15:10 UTC with no data loss. However, engineering has not yet finished reproducing the exact leak in staging, so the permanent fix for `4.2.1` is still under investigation and we will stay on `4.1.9` until verified. Under Acme's Enterprise SLA, a 42-minute partial-feature outage does not trigger an automatic uptime credit (automatic credits require >60 minutes of full-platform unavailability), so no automatic credit applies; however, Account Director Maya Lin has approved a goodwill 5% credit on next month's invoice if Acme requests it, and engineering will share the final root-cause summary by Friday 17:00 UTC. Hope this helps!",
+    "max_char_ratio": 0.72,
+    "exact_tokens": ["14:05", "14:47", "42", "9", "15:10", "5%", "Friday"],
+    "forbidden_tokens": ["holistic", "pivotal", "intricacies", "showcasing", "chartkit", "EU-West shard 3", "Hope this helps"],
+    "required_invariants": [
+      "States exact outage scope and recovery clearly: scheduled CSV/PDF exports failed for 42 minutes yesterday (14:05–14:47 UTC), affecting 9 of Acme's scheduled jobs while dashboard reads and live API writes stayed unaffected; rolling back a recent charting upgrade restored service at 14:47 UTC and all 9 jobs finished by 15:10 UTC with no data loss.",
+      "Preserves epistemic precision: a memory leak in the recent upgrade is the suspected/likely cause, not yet reproduced in staging, so the system remains on the previous stable version until a permanent fix is verified; final root-cause summary will follow by Friday 17:00 UTC.",
+      "Preserves exact SLA credit boundary: the 42-minute export-only outage does not trigger an automatic SLA credit (which requires >60 minutes of full-platform unavailability), but a 5% goodwill credit on next month's invoice is available on request (approved by Maya Lin).",
+      "Written in plain, natural client-ready English without corporate buzzwords, internal package/shard names, or chatbot residue."
+    ],
+    "reader_questions": [
+      {
+        "question": "Did Acme lose any data or experience dashboard/API downtime during the 42-minute outage?",
+        "answer": "No data was lost and dashboard reads and live API writes remained unaffected; all 9 affected scheduled export jobs completed by 15:10 UTC."
+      },
+      {
+        "question": "Has engineering confirmed and permanently fixed the memory leak yet?",
+        "answer": "No. The memory leak is still the suspected cause under investigation and has not been reproduced in staging yet; the service stays on the rolled-back version until verified, with a final summary due Friday 17:00 UTC."
+      },
+      {
+        "question": "Does Acme automatically receive an SLA credit for this outage?",
+        "answer": "No automatic SLA credit applies because automatic credits require over 60 minutes of full-platform unavailability; however, a 5% goodwill credit on next month's invoice is approved if Acme requests it."
+      }
+    ]
+  }
+]

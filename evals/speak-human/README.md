@@ -1,6 +1,31 @@
 # Speak human evaluation
 
-The current release is 1.0.0, as requested by the user after development: select necessary content first, then use paragraphs,
+The current release is **1.1.0** ([`skills/speak-human/SKILL.md`](../../skills/speak-human/SKILL.md), 49 lines / 671 words / 5,007 bytes vs. `1.0.0`'s 93 lines / 781 words / 5,429 bytes). Its normative rules match frozen [`snapshots/v1.1.0.md`](./snapshots/v1.1.0.md) verbatim; the only post-audit hygiene change replaces the L43 worked example (which previously overlapped `reg-focus-cache`) with an unrelated timezone-export example plus an explicit illustrative-only disclaimer.
+
+## Independent held-out & historical benchmarks (`run_eval_v11.py`)
+
+[`run_eval_v11.py`](./run_eval_v11.py) runs a 3-gate benchmark (boundary-aware deterministic checks, counterbalanced dual-model blind judging, and cross-model proxy-reader QA) reading strictly from frozen snapshots with SHA-256 verification on `--resume`, per-model aggregation, and `--include-evidence` full answer/judgment export:
+
+1. **Primary evidence — Unprimed independent held-out ([`cases-v1.2-independent.json`](./cases-v1.2-independent.json))**: 6 brand-new cases authored by an isolated `claude-fable-5-2` session (`--safe-mode --tools ""` in `/tmp`, no access to `SKILL.md` or prior fixtures) with strictly question-scoped `reader_questions`. Tracked export with full answers and judgments: [`results/v1.2.0-independent.json`](./results/v1.2.0-independent.json). On this suite (`claude` + `kimi` generators, `claude_fable` + `kimi` dual judges, `0 blocked`), `v1.1.0` beat both `v1.0.0` (23W–14L–11T, pair consensus 12–7) and the trimmed 618-word `v1.2.0` experiment (21W–15L–12T, pair consensus 11–6) with the fewest material errors, which is why `1.1.0` remains the shipped release.
+2. **Historical author-authored dev/targeted suites** (not independent blind held-outs): [`cases-v1.1.json`](./cases-v1.1.json) ([`results/v1.1.0-benchmark.json`](./results/v1.1.0-benchmark.json), [`results/v1.2.0-regression.json`](./results/v1.2.0-regression.json)) and [`cases-v1.2-heldout.json`](./cases-v1.2-heldout.json) ([`results/v1.2.0-heldout-contenders.json`](./results/v1.2.0-heldout-contenders.json)). Note that these earlier JSON summaries omit raw answer bodies and `agy` runs included user profile rules; see full caveats in [current results](../../docs/research/speak-human-current.md).
+
+Reproduce the independent held-out suite:
+
+```sh
+python3 evals/speak-human/run_eval_v11.py generate \
+  --cases evals/speak-human/cases-v1.2-independent.json \
+  --models claude kimi \
+  --arms brief v1_0_0 v1_1_0 v1_2_0 \
+  --output evals/speak-human/runs/new-v11-independent --jobs 6
+python3 evals/speak-human/run_eval_v11.py judge --run evals/speak-human/runs/new-v11-independent --models claude kimi --baseline v1_0_0 --candidate v1_1_0 --judge-model claude_fable --jobs 2
+python3 evals/speak-human/run_eval_v11.py judge --run evals/speak-human/runs/new-v11-independent --models claude kimi --baseline v1_0_0 --candidate v1_1_0 --judge-model kimi --jobs 4
+python3 evals/speak-human/run_eval_v11.py reader --run evals/speak-human/runs/new-v11-independent --models claude kimi --arms brief v1_0_0 v1_1_0 v1_2_0 --reader-model kimi --grader-model claude --jobs 4
+python3 evals/speak-human/run_eval_v11.py summary --run evals/speak-human/runs/new-v11-independent --models claude kimi --include-evidence --output evals/speak-human/results/new-v11-independent.json
+```
+
+## Historical 1.0.0 notes
+
+The initial 1.0.0 release selected necessary content first, then used paragraphs,
 labelled points, or sections according to its complexity. The 1.0.1 concision
 comparisons remain evidence for those development snapshots, not new tests of the current release.
 The v11/1.0.0 judgments below are historical, not current user acceptance. Historical version labels and hashes are unchanged; use the hashes to distinguish snapshots from the release.
@@ -11,9 +36,10 @@ the question-specific meanings replace the earlier tendency to require every sou
 Start with [current results](../../docs/research/speak-human-current.md) and
 [final confirmation protocol](./PROTOCOL-final.md).
 
-The current release's [installation record](./results/install-current.json) contains
-the exact source hash, 21 agent directory checks plus the shared hub, nine native
-runtime discovery results, and Claude's successful load of the exact release body.
+The current release's [installation record](./results/install-current.json) records
+the exact `1.1.0` source hash (`0de0091e...`) and verifies SHA-256 parity across 21
+agent directory entries plus the shared hub (filesystem link/hash checks only; earlier
+`1.0.0` native runtime discovery checks live in git history).
 Installation checks establish availability, separately from writing-quality tests.
 
 Fresh sessions alone do **not** isolate global instructions or installed skills.
